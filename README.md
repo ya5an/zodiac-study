@@ -32,9 +32,15 @@ timePrecision, calendarModel, rank) по 5.0 млн людей с дневной
 
 ```bash
 uv venv .venv && uv pip install -p .venv -r requirements.txt
-.venv/bin/python src/01_fetch_wikidata.py     # ~30-60 мин, ~1-2 GB трафика
-.venv/bin/python src/02_fetch_controls.py
-.venv/bin/python src/03_clean_merge.py
-.venv/bin/python -m pytest tests/
-.venv/bin/python src/05_analysis_primary.py
+.venv/bin/python -m pytest tests/            # 47 тестов: границы знаков, GCMH, ожидания
+.venv/bin/python src/01_fetch_wikidata.py    # ~15-30 мин, ~2 GB трафика (QLever)
+.venv/bin/python src/02_fetch_controls.py    # сезонный контроль (OWID/HMD)
+.venv/bin/python src/03_clean_merge.py       # очистка, юлианские даты, страны, знаки
+.venv/bin/python src/04_occupation_taxonomy.py  # P106 -> домены Pantheon
+.venv/bin/python src/05_analysis_primary.py  # конфирматорные H1-H4
+.venv/bin/python src/06_analysis_robustness.py  # подвыборки + H-RAE
+.venv/bin/python src/07_negative_controls.py # отрицательные контроли (~40 мин)
+.venv/bin/python src/08_verify_dates.py      # сверка дат с Nobel API
 ```
+
+Результаты: `results/REPORT.md`, таблицы в `results/tables/`, графики в `results/figures/`.
