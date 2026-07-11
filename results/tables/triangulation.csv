@@ -1,0 +1,8 @@
+test,n,obs,exp,excess_pct,z,p,odds_ratio,chi2,df
+TM_soccer_England_RAE,2033,679.0,509.0,33.4,8.7,,,,
+TM_soccer_Japan_RAE,860,279.0,213.3,30.79,5.19,,,,
+TM_soccer_Aries,26225,2601.0,2148.4,,10.19,2.1378918935193122e-24,1.2339,,
+Nobel_sign_x_category,951,,,,,0.3947,,57.16,55.0
+EP_politicians_Aries,19557,1732.0,1692.0,,1.02,0.30876619766092706,1.0259,,
+EP_politicians_Leo,19557,1695.0,1634.0,,1.58,0.11464199078975737,1.0409,,
+EP_politicians_Pisces,19557,1640.0,1703.3,,-1.6,0.1085503941000197,0.9595,,

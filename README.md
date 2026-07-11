@@ -41,6 +41,7 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python src/06_analysis_robustness.py  # подвыборки + H-RAE
 .venv/bin/python src/07_negative_controls.py # отрицательные контроли (~40 мин)
 .venv/bin/python src/08_verify_dates.py      # сверка дат с Nobel API
+.venv/bin/python src/09_triangulation.py     # Transfermarkt / Nobel / EveryPolitician
 ```
 
 Результаты: `results/REPORT.md`, таблицы в `results/tables/`, графики в `results/figures/`.
