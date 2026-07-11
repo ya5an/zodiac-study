@@ -65,10 +65,13 @@ def _seasonal() -> pd.DataFrame:
 
 @lru_cache(maxsize=4096)
 def control_sign_probs(iso3: str, decade: int) -> pd.Series | None:
-    """Вероятности знаков для страты iso3×decade; None если контроля нет."""
+    """Вероятности знаков для страты iso3×decade; None если контроля нет.
+
+    Условные на «не рождён 1 января» — аналитическая выборка исключает 1 января.
+    """
     s = _seasonal()
     sub = s[(s["iso3"] == iso3) & (s["decade"] == decade)]
     if len(sub) != 12:
         return None
     shares = sub.set_index("month")["share_of_year"]
-    return expected_sign_probs(shares)
+    return expected_sign_probs(shares, exclude_jan1=True)

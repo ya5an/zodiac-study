@@ -50,13 +50,16 @@ NAME_TO_ISO3 = {
 
 
 def month_share_probs(iso3: str, decade: int, months: list[int]) -> float | None:
-    """Ожидаемая доля рождений в заданных месяцах из сезонного контроля."""
+    """Ожидаемая доля рождений в заданных месяцах из сезонного контроля
+    (условно на «не рождён 1 января» — выборки исключают 1 января)."""
     from analysis_prep import _seasonal
+    from stats_lib import month_probs_exclude_jan1
     s = _seasonal()
     sub = s[(s["iso3"] == iso3) & (s["decade"] == decade)]
     if len(sub) != 12:
         return None
-    return float(sub[sub["month"].isin(months)]["share_of_year"].sum())
+    shares = month_probs_exclude_jan1(sub.set_index("month")["share_of_year"])
+    return float(shares[shares.index.isin(months)].sum())
 
 
 def rae_quarter_test(df: pd.DataFrame, iso3: str, cutoff: int) -> dict:

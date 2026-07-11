@@ -22,19 +22,34 @@ def sign_day_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def expected_sign_probs(month_shares: pd.Series) -> pd.Series:
+def expected_sign_probs(month_shares: pd.Series, exclude_jan1: bool = False) -> pd.Series:
     """Вероятности знаков из месячных долей рождений (равномерно по дням месяца).
 
     month_shares: Series index=1..12, сумма = 1.
+    exclude_jan1: условное распределение при «не рождён 1 января» — обязательно,
+    когда наблюдаемая выборка исключает рождённых 1 января (иначе ожидание Козерога
+    систематически завышено на ~1/29).
     Возвращает Series index=SIGNS, сумма = 1 (unit-тест: ±1e-9).
     """
     tbl = sign_day_table()
     days_in_month = tbl.groupby("month")["weight"].sum()
     tbl["p_day"] = tbl.apply(
         lambda r: month_shares[r["month"]] * r["weight"] / days_in_month[r["month"]], axis=1)
+    if exclude_jan1:
+        jan1 = (tbl["month"] == 1) & (tbl["day"] == 1)
+        tbl.loc[jan1, "p_day"] = 0.0
+        tbl["p_day"] /= tbl["p_day"].sum()
     probs = tbl.groupby("sign")["p_day"].sum().reindex(SIGNS)
     assert abs(probs.sum() - 1.0) < 1e-9
     return probs
+
+
+def month_probs_exclude_jan1(month_shares: pd.Series) -> pd.Series:
+    """Месячные доли рождений, условные на «не рождён 1 января»."""
+    shares = month_shares.copy().astype(float)
+    p_jan1 = shares[1] / 31.0
+    shares[1] = shares[1] - p_jan1
+    return shares / (1.0 - p_jan1)
 
 
 def gcmh(tables: list[np.ndarray]) -> dict:

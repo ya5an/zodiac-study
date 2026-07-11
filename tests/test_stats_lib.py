@@ -28,6 +28,21 @@ def test_expected_sign_probs_seasonal():
     assert probs["Aquarius"] > probs["Leo"]  # зимний пик рождений -> больше Водолеев
 
 
+def test_expected_sign_probs_exclude_jan1():
+    """Условное на «не 1 января» распределение: Козерог ниже, сумма = 1."""
+    from stats_lib import month_probs_exclude_jan1
+    uniform = pd.Series([1 / 12] * 12, index=range(1, 13))
+    full = expected_sign_probs(uniform)
+    cond = expected_sign_probs(uniform, exclude_jan1=True)
+    assert abs(cond.sum() - 1.0) < 1e-9
+    assert cond["Capricorn"] < full["Capricorn"]
+    assert cond["Leo"] > full["Leo"]  # прочие знаки чуть выше после ренормировки
+    # согласованность месячной версии
+    m = month_probs_exclude_jan1(uniform)
+    assert abs(m.sum() - 1.0) < 1e-9
+    assert m[1] < uniform[1] / uniform.sum() * (12 / 12)
+
+
 def test_gcmh_null():
     rng = np.random.default_rng(7)
     tables = [rng.multinomial(500, np.ones(12) / 12, size=4).T for _ in range(20)]

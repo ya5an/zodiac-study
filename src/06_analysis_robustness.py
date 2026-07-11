@@ -63,13 +63,14 @@ def run_robustness(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def month_probs(iso3: str, decade: int) -> pd.Series | None:
-    """Месячные доли рождений из контроля (для RAE не нужны знаки)."""
+    """Месячные доли рождений из контроля, условные на «не рождён 1 января»."""
     from analysis_prep import _seasonal
+    from stats_lib import month_probs_exclude_jan1
     s = _seasonal()
     sub = s[(s["iso3"] == iso3) & (s["decade"] == decade)]
     if len(sub) != 12:
         return None
-    return sub.set_index("month")["share_of_year"]
+    return month_probs_exclude_jan1(sub.set_index("month")["share_of_year"])
 
 
 def run_rae(df: pd.DataFrame) -> pd.DataFrame:
