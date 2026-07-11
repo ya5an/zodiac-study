@@ -32,10 +32,10 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 PEOPLE_QUERY = PREFIXES + """\
 SELECT ?person ?name ?dob ?calendar ?rank ?sitelinks
-       (GROUP_CONCAT(DISTINCT ?occ; SEPARATOR="|") AS ?occupations)
-       (GROUP_CONCAT(DISTINCT ?cit; SEPARATOR="|") AS ?citizenships)
-       (GROUP_CONCAT(DISTINCT ?pob; SEPARATOR="|") AS ?places_birth)
-       (GROUP_CONCAT(DISTINCT ?gen; SEPARATOR="|") AS ?genders)
+       (GROUP_CONCAT(DISTINCT STR(?occ); SEPARATOR="|") AS ?occupations)
+       (GROUP_CONCAT(DISTINCT STR(?cit); SEPARATOR="|") AS ?citizenships)
+       (GROUP_CONCAT(DISTINCT STR(?pob); SEPARATOR="|") AS ?places_birth)
+       (GROUP_CONCAT(DISTINCT STR(?gen); SEPARATOR="|") AS ?genders)
 WHERE {{
   ?person wdt:P31 wd:Q5 .
   ?person p:P569 ?st .

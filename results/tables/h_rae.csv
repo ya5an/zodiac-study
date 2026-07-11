@@ -1,0 +1,4 @@
+group,iso3,cutoff_month,n,obs_q1_after_cutoff,exp_q1_after_cutoff,excess_pct,z
+soccer_England,GBR,9,16642,5329,4031.5,32.19,23.48
+soccer_Japan,JPN,4,4993,1775,1225.2,44.87,18.08
+hockey_Canada,CAN,1,7403,2107,1815.6,16.05,7.87

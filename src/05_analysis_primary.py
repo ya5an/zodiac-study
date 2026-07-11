@@ -1,0 +1,129 @@
+"""Первичный конфирматорный анализ (PREREGISTRATION §1, §6).
+
+H1: GCMH знак × категория по стратам страна×декада.
+H2-H4: наблюдаемое vs ожидаемое (из сезонного контроля) число целевого знака,
+стратифицированно по iso3×decade.
+FDR Бенджамини-Хохберга по семейству {H1..H4}.
+
+Выход: results/tables/primary_results.csv, results/figures/h*_obs_vs_exp.png
+"""
+
+import sys
+from pathlib import Path
+
+import matplotlib
+import numpy as np
+import pandas as pd
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from analysis_prep import MIN_CATEGORY, MIN_STRATUM, control_sign_probs, load_analysis_frame
+from stats_lib import bh_fdr, cramers_v, gcmh
+from utils import SIGNS
+
+RESULTS = ROOT / "results"
+
+
+def run_h1(df: pd.DataFrame) -> dict:
+    cats = df["category_primary"].value_counts()
+    cats = cats[cats >= MIN_CATEGORY].index.tolist()
+    sub = df[df["category_primary"].isin(cats) & df["birth_country"].notna()]
+    strata_sizes = sub.groupby(["birth_country", "decade"]).size()
+    good = strata_sizes[strata_sizes >= MIN_STRATUM].index
+    sub = sub.set_index(["birth_country", "decade"]).loc[good].reset_index()
+
+    tables = []
+    for _, g in sub.groupby(["birth_country", "decade"]):
+        t = pd.crosstab(g["sign"], g["category_primary"]) \
+            .reindex(index=SIGNS, columns=cats, fill_value=0)
+        tables.append(t.to_numpy())
+    res = gcmh(tables)
+    pooled = pd.crosstab(sub["sign"], sub["category_primary"]) \
+        .reindex(index=SIGNS, columns=cats, fill_value=0).to_numpy()
+    res["cramers_v_pooled"] = cramers_v(pooled)
+    res["n"] = int(sub.shape[0])
+    res["n_categories"] = len(cats)
+    return res
+
+
+def strata_for_group(df: pd.DataFrame, mask: pd.Series, target_sign: str):
+    """Страты iso3×decade с контролем: n, obs целевого знака, ожидаемая вероятность."""
+    strata, skipped = [], 0
+    g = df[mask & df["iso3"].notna()]
+    for (iso3, decade), grp in g.groupby(["iso3", "decade"]):
+        probs = control_sign_probs(iso3, int(decade))
+        if probs is None:
+            skipped += len(grp)
+            continue
+        strata.append({"n": len(grp), "obs": int((grp["sign"] == target_sign).sum()),
+                       "p": float(probs[target_sign]),
+                       "probs_all": probs, "iso3": iso3, "decade": decade})
+    return strata, skipped
+
+
+def plot_group(df, mask, strata, name):
+    g = df[mask & df["iso3"].notna()]
+    covered = {(s["iso3"], s["decade"]) for s in strata}
+    g = g[[t in covered for t in zip(g["iso3"], g["decade"])]]
+    obs = g["sign"].value_counts().reindex(SIGNS, fill_value=0)
+    exp = sum(s["n"] * s["probs_all"] for s in strata)
+    x = np.arange(12)
+    fig, ax = plt.subplots(figsize=(10, 4))
+    ax.bar(x - 0.2, obs, 0.4, label="наблюдаемое")
+    ax.bar(x + 0.2, exp, 0.4, label="ожидаемое (сезонный контроль)")
+    ax.set_xticks(x, SIGNS, rotation=45, ha="right")
+    ax.set_title(name)
+    ax.legend()
+    fig.tight_layout()
+    (RESULTS / "figures").mkdir(parents=True, exist_ok=True)
+    fig.savefig(RESULTS / "figures" / f"{name}_obs_vs_exp.png", dpi=120)
+    plt.close(fig)
+
+
+def main() -> None:
+    from stats_lib import observed_vs_expected
+
+    df = load_analysis_frame()
+    print(f"аналитическая выборка: {len(df)}")
+
+    rows = []
+    h1 = run_h1(df)
+    print("H1:", h1)
+    rows.append({"hypothesis": "H1_sign_x_category_CMH", **{k: h1[k] for k in
+                 ("stat", "df", "p", "n", "n_strata", "cramers_v_pooled")}})
+
+    groups = [
+        ("H2_Leo_actors", "h2_actor", "Leo"),
+        ("H3_Aries_military", "h3_military", "Aries"),
+        ("H3_Aries_athletes", "h3_sports", "Aries"),
+        ("H4_Pisces_music_art", "h4_music_art", "Pisces"),
+    ]
+    for name, flag, sign in groups:
+        strata, skipped = strata_for_group(df, df[flag], sign)
+        if not strata:
+            print(f"{name}: нет страт с контролем")
+            continue
+        res = observed_vs_expected(strata)
+        res["skipped_no_control"] = skipped
+        print(name, res)
+        rows.append({"hypothesis": name, "stat": res["z"], "df": np.nan, "p": res["p"],
+                     "n": res["n"], "n_strata": len(strata),
+                     "odds_ratio": res["odds_ratio"],
+                     "or_ci": f"[{res['or_ci_lo']:.3f}, {res['or_ci_hi']:.3f}]",
+                     "obs": res["obs"], "exp": round(res["exp"], 1),
+                     "skipped_no_control": skipped})
+        plot_group(df, df[flag], strata, name)
+
+    tab = pd.DataFrame(rows)
+    tab["p_fdr"] = bh_fdr(tab["p"].tolist())
+    (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
+    tab.to_csv(RESULTS / "tables" / "primary_results.csv", index=False)
+    print(tab.to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,74 @@
+"""Общая подготовка данных для анализа (шаги 05-07).
+
+- Аналитическая выборка по критериям PREREGISTRATION §3: исключены born_jan1,
+  требуется category_primary и страна рождения.
+- Флаги профессиональных групп H2-H4/H-RAE (операционализация из §1).
+- Ожидаемые вероятности знаков по стратам iso3×decade из сезонного контроля.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+
+import pandas as pd
+
+from stats_lib import expected_sign_probs
+
+ROOT = Path(__file__).resolve().parent.parent
+PROCESSED = ROOT / "data" / "processed"
+RAW = ROOT / "data" / "raw"
+
+MIN_STRATUM = 200   # минимальный размер страты для H1 (PREREGISTRATION §6)
+MIN_CATEGORY = 5000  # минимальный размер категории (§4)
+
+H2_OCCS = {"ACTOR"}
+H3_MILITARY = {"MILITARY PERSONNEL"}
+H4_OCCS = {"MUSICIAN", "SINGER", "COMPOSER", "CONDUCTOR",
+           "PAINTER", "SCULPTOR", "PHOTOGRAPHER"}
+RAE_SOCCER = {"SOCCER PLAYER"}
+RAE_HOCKEY = {"HOCKEY PLAYER"}
+
+
+def load_analysis_frame() -> pd.DataFrame:
+    df = pd.read_parquet(PROCESSED / "dataset_categorized.parquet")
+    tax = pd.read_csv(PROCESSED / "occupation_taxonomy.csv", dtype=str)
+    qid_occ = tax.dropna(subset=["pantheon_occupation"]).set_index("qid")["pantheon_occupation"]
+    qid_domain = tax.dropna(subset=["domain"]).set_index("qid")["domain"]
+
+    iso = pd.read_parquet(RAW / "country_iso3.parquet")
+    qid_iso3 = iso.drop_duplicates("country").set_index("country")["iso3"]
+    df["iso3"] = df["birth_country"].map(qid_iso3)
+
+    occ_d, dom_d = qid_occ.to_dict(), qid_domain.to_dict()
+    flags = {"h2_actor": [], "h3_military": [], "h3_sports": [],
+             "h4_music_art": [], "rae_soccer": [], "rae_hockey": []}
+    for occs in df["occupations"].fillna(""):
+        qids = occs.split("|") if occs else []
+        occ_set = {occ_d[q] for q in qids if q in occ_d}
+        dom_set = {dom_d[q] for q in qids if q in dom_d}
+        flags["h2_actor"].append(bool(occ_set & H2_OCCS))
+        flags["h3_military"].append(bool(occ_set & H3_MILITARY))
+        flags["h3_sports"].append("SPORTS" in dom_set)
+        flags["h4_music_art"].append(bool(occ_set & H4_OCCS))
+        flags["rae_soccer"].append(bool(occ_set & RAE_SOCCER))
+        flags["rae_hockey"].append(bool(occ_set & RAE_HOCKEY))
+    for k, v in flags.items():
+        df[k] = v
+
+    df = df[~df["born_jan1"] & df["category_primary"].notna()].copy()
+    return df
+
+
+@lru_cache(maxsize=None)
+def _seasonal() -> pd.DataFrame:
+    return pd.read_parquet(PROCESSED / "seasonal_births.parquet")
+
+
+@lru_cache(maxsize=4096)
+def control_sign_probs(iso3: str, decade: int) -> pd.Series | None:
+    """Вероятности знаков для страты iso3×decade; None если контроля нет."""
+    s = _seasonal()
+    sub = s[(s["iso3"] == iso3) & (s["decade"] == decade)]
+    if len(sub) != 12:
+        return None
+    shares = sub.set_index("month")["share_of_year"]
+    return expected_sign_probs(shares)
