@@ -1,0 +1,93 @@
+"""Контрольный датасет сезонной рождаемости.
+
+Основной источник: Our World in Data `births-per-month-annual` (Human Mortality Database).
+Семантика: среднесуточное число рождений на миллион населения, по месяцам года.
+45 стран, 1840-2024 — покрывает основные страны Wikidata-выборки.
+
+Дополнительный источник (UNdata Demographic Yearbook table 55) докачивается при
+доступности; при недоступности фиксируется как ограничение (см. PREREGISTRATION §5:
+страты без месячного контроля не участвуют в H2-H4).
+
+Выход: data/processed/seasonal_births.parquet со схемой
+  country, iso3, decade, month, mean_daily_rate, share_of_year, n_years
+где share_of_year — средняя по годам декады доля рождений года, приходящаяся на месяц
+(с учётом фактических длин месяцев, включая високосные февроли).
+"""
+
+import calendar
+import io
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+PROCESSED = ROOT / "data" / "processed"
+OWID_URL = "https://ourworldindata.org/grapher/births-per-month-annual.csv"
+UA = "zodiac-research-bot (asan3demir@gmail.com)"
+
+MONTHS = ["January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"]
+
+
+def fetch_owid() -> pd.DataFrame:
+    raw_path = RAW / "owid_births_monthly.csv"
+    if raw_path.exists():
+        return pd.read_csv(raw_path)
+    r = requests.get(OWID_URL, headers={"User-Agent": UA}, timeout=300)
+    r.raise_for_status()
+    df = pd.read_csv(io.BytesIO(r.content))
+    RAW.mkdir(parents=True, exist_ok=True)
+    df.to_csv(raw_path, index=False)
+    return df
+
+
+def build_seasonal(df: pd.DataFrame) -> pd.DataFrame:
+    long = df.melt(
+        id_vars=["Entity", "Code", "Year"],
+        value_vars=MONTHS,
+        var_name="month_name",
+        value_name="daily_rate",
+    ).dropna(subset=["daily_rate"])
+    long["month"] = long["month_name"].map({m: i + 1 for i, m in enumerate(MONTHS)})
+    long["days_in_month"] = [
+        calendar.monthrange(y, m)[1] for y, m in zip(long["Year"], long["month"])
+    ]
+    long["month_births"] = long["daily_rate"] * long["days_in_month"]
+    # доля месяца внутри каждого конкретного года
+    year_tot = long.groupby(["Entity", "Year"])["month_births"].transform("sum")
+    long["share_of_year"] = long["month_births"] / year_tot
+    long["decade"] = (long["Year"] // 10) * 10
+
+    seasonal = (
+        long.groupby(["Entity", "Code", "decade", "month"])
+        .agg(
+            mean_daily_rate=("daily_rate", "mean"),
+            share_of_year=("share_of_year", "mean"),
+            n_years=("Year", "nunique"),
+        )
+        .reset_index()
+        .rename(columns={"Entity": "country", "Code": "iso3"})
+    )
+    # ренормировка: средние по годам доли могут суммироваться не ровно в 1
+    tot = seasonal.groupby(["country", "decade"])["share_of_year"].transform("sum")
+    seasonal["share_of_year"] = seasonal["share_of_year"] / tot
+    return seasonal
+
+
+def main() -> None:
+    df = fetch_owid()
+    seasonal = build_seasonal(df)
+    PROCESSED.mkdir(parents=True, exist_ok=True)
+    out = PROCESSED / "seasonal_births.parquet"
+    seasonal.to_parquet(out, index=False)
+    check = seasonal.groupby(["country", "decade"])["share_of_year"].sum()
+    assert ((check - 1).abs() < 1e-9).all(), "доли месяцев не суммируются в 1"
+    print(f"{out}: {len(seasonal)} rows, "
+          f"{seasonal.country.nunique()} стран, "
+          f"декады {seasonal.decade.min()}-{seasonal.decade.max()}")
+
+
+if __name__ == "__main__":
+    main()

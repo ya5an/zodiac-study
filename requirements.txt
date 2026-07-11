@@ -1,0 +1,11 @@
+pandas
+numpy
+scipy
+statsmodels
+pyarrow
+matplotlib
+seaborn
+requests
+jupyter
+convertdate
+pytest
