@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "zodiac-study: an empirical test of zodiac sign - profession associations"
+type: software
+authors:
+  # TODO: заполнить настоящее имя автора перед публикацией
+  - name: "zodiac-study authors"
+    email: asan3demir@gmail.com
+date-released: 2026-07-12
+version: "1.1"
+abstract: >-
+  Preregistered test of folk-astrology sign-profession claims on 2.5M
+  Wikidata biographies with seasonal-birth controls, relative age effect
+  positive control, negative controls, sensitivity analyses and
+  triangulation on Wikidata-independent sources. All astrological
+  hypotheses fail preregistered criteria; birth-date clustering in
+  athletes follows national age-cutoff dates, not zodiac boundaries.
+keywords:
+  - astrology
+  - zodiac
+  - Wikidata
+  - relative age effect
+  - birth seasonality
+  - preregistration
+license: MIT

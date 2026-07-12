@@ -1,11 +1,15 @@
-pandas
-numpy
-scipy
-statsmodels
-pyarrow
-matplotlib
-seaborn
-requests
-jupyter
-convertdate
-pytest
+# Точные версии окружения, на котором получены результаты (2026-07-12).
+# Для свежей установки достаточно тех же мажорных версий, но для
+# бит-в-бит воспроизведения используйте эти.
+pandas==3.0.3
+numpy==2.5.1
+scipy==1.18.0
+statsmodels==0.14.6
+pyarrow==25.0.0
+matplotlib==3.11.0
+seaborn==0.13.2
+requests==2.34.2
+convertdate==2.4.1
+pytest==9.1.1
+jupyter==1.1.1
+nbconvert==7.17.1
