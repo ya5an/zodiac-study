@@ -3,9 +3,15 @@
 Правила (PREREGISTRATION.md §3-4):
 - один человек = одна дата: предпочитается PreferredRank; несовпадающие даты равного
   ранга -> запись исключается;
-- юлианские даты (calendarModel Q1985786) конвертируются в григорианские;
-- фильтр: год рождения 1900-1990 (после конвертации);
-- страна: P19 -> P17, иначе P27 с флагом citizenship_proxy;
+- юлианские даты НЕ конвертируются: литерал timeValue в RDF-экспорте Wikibase (и в
+  QLever) уже нормализован в пролептический григорианский календарь, calendarModel
+  лишь помечает календарь ввода (проверено на Q765165: хранится 1906-12-06 julian,
+  RDF отдаёт 1906-12-19). Конверсия здесь была бы двойной (+13 дней) — баг,
+  исправленный ревизией 2026-07-12 (см. PREREGISTRATION Amendment 2);
+- фильтр: год рождения 1900-1990 (по григорианскому литералу);
+- страна: P19 -> P17, иначе P27 с флагом citizenship_proxy; при нескольких значениях
+  P19/P27/P21 берётся минимальный числовой QID — правило произвольное, но
+  детерминированное (порядок значений в GROUP_CONCAT SPARQL не гарантирован);
 - рождённые 1 января НЕ удаляются, а помечаются born_jan1 (анализ фильтрует сам);
 - метрики качества дат (доля 1 января и др.) -> results/tables/data_quality.csv.
 """
@@ -18,7 +24,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-from utils import date_to_sign, julian_to_gregorian
+from utils import date_to_sign
 
 INTERIM = ROOT / "data" / "interim"
 RAW = ROOT / "data" / "raw"
@@ -30,8 +36,32 @@ GREGORIAN = "Q1985727"
 GENDER_MAP = {"Q6581097": "male", "Q6581072": "female"}
 
 
+def qid_num(s: pd.Series) -> pd.Series:
+    """Числовая часть QID (для детерминированной сортировки)."""
+    return pd.to_numeric(s.str.lstrip("Q"), errors="coerce")
+
+
+def _min_qid(joined: str) -> str | float:
+    if not joined:
+        return np.nan
+    vals = joined.split("|")
+    if len(vals) == 1:
+        return vals[0]
+    return min(vals, key=lambda q: int(q[1:]) if q[1:].isdigit() else 10**15)
+
+
+def min_qid_of(col: pd.Series) -> pd.Series:
+    """Минимальный числовой QID из '|'-списка; NaN для пустых."""
+    return col.fillna("").map(_min_qid)
+
+
 def dedupe_persons(df: pd.DataFrame) -> pd.DataFrame:
-    """Одна строка на человека; конфликтующие даты равного ранга -> исключение."""
+    """Одна строка на человека; конфликтующие даты равного ранга -> исключение.
+
+    Даты в RDF нормализованы в григорианский календарь, поэтому statement'ы,
+    различающиеся только calendarModel, не конфликтуют; was_julian агрегируется
+    как «есть хотя бы один юлианский statement с итоговой датой».
+    """
     n0 = df["person"].nunique()
     pref = df[df["rank"] == "PreferredRank"]
     has_pref = set(pref["person"])
@@ -39,29 +69,24 @@ def dedupe_persons(df: pd.DataFrame) -> pd.DataFrame:
     df = pd.concat([pref, rest], ignore_index=True)
     # среди оставшихся: если у человека > 1 уникальной даты — выбросить
     ndates = df.groupby("person")["dob"].transform("nunique")
-    df = df[ndates == 1].drop_duplicates(subset="person", keep="first")
+    df = df[ndates == 1].copy()
+    df["was_julian"] = df["calendar"] == JULIAN
+    df["was_julian"] = df.groupby("person")["was_julian"].transform("any")
+    df = df.sort_values(["person", "calendar"]).drop_duplicates(subset="person", keep="first")
     print(f"  dedupe: {n0} персон -> {df['person'].nunique()} "
           f"(исключено с конфликтующими датами: {n0 - df['person'].nunique()})")
     return df
 
 
 def parse_dates(df: pd.DataFrame) -> pd.DataFrame:
+    """Литерал dob уже в пролептическом григорианском календаре (нормализация
+    Wikibase RDF) — никакой конверсии, только парсинг."""
     parts = df["dob"].str.extract(r"^(\d{4})-(\d{2})-(\d{2})T").astype("Int64")
     df["year"], df["month"], df["day"] = parts[0], parts[1], parts[2]
     df = df.dropna(subset=["year", "month", "day"]).copy()
     for c in ("year", "month", "day"):
         df[c] = df[c].astype(int)
-
-    julian_mask = df["calendar"] == JULIAN
-    if julian_mask.any():
-        conv = df.loc[julian_mask, ["year", "month", "day"]].apply(
-            lambda r: julian_to_gregorian(r["year"], r["month"], r["day"]), axis=1
-        )
-        df.loc[julian_mask, ["year", "month", "day"]] = pd.DataFrame(
-            conv.tolist(), index=conv.index, columns=["year", "month", "day"]
-        )
-    df["was_julian"] = julian_mask
-    print(f"  юлианских дат конвертировано: {julian_mask.sum()}")
+    print(f"  дат с юлианским calendarModel (без конверсии): {df['was_julian'].sum()}")
     return df
 
 
@@ -92,12 +117,14 @@ def main() -> None:
     df = df[(df.year >= 1900) & (df.year <= 1990)]
     print(f"  после фильтра 1900-1990: {len(df)}")
 
-    # страна рождения: первое P19 -> P17; иначе первое P27 (прокси)
+    # страна рождения: P19 -> P17; иначе P27 (прокси). При нескольких значениях —
+    # минимальный числовой QID: произвольно, но детерминированно (см. докстринг).
     pc = pd.read_parquet(RAW / "place_country.parquet")
+    pc = pc.assign(_n=qid_num(pc["country"])).sort_values(["place", "_n"])
     place_to_country = (pc.drop_duplicates(subset="place", keep="first")
                         .set_index("place")["country"])
-    first_pob = df["places_birth"].str.split("|").str[0].replace("", np.nan)
-    first_cit = df["citizenships"].str.split("|").str[0].replace("", np.nan)
+    first_pob = min_qid_of(df["places_birth"])
+    first_cit = min_qid_of(df["citizenships"])
     df["birth_country"] = first_pob.map(place_to_country)
     proxy = df["birth_country"].isna() & first_cit.notna()
     df.loc[proxy, "birth_country"] = first_cit[proxy]
@@ -106,7 +133,7 @@ def main() -> None:
         ["place_of_birth", "citizenship_proxy"], default="missing")
     print(df["country_source"].value_counts().to_string())
 
-    df["gender"] = (df["genders"].str.split("|").str[0]
+    df["gender"] = (min_qid_of(df["genders"])
                     .map(GENDER_MAP).fillna("other_or_unknown"))
     df["sign"] = [date_to_sign(m, d) for m, d in zip(df["month"], df["day"])]
     df["born_jan1"] = (df.month == 1) & (df.day == 1)
