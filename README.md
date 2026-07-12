@@ -61,6 +61,7 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python src/15_julian_spotcheck.py  # спот-чек юлианского загрязнения (сеть)
 .venv/bin/python src/16_taxonomy_validation.py  # валидация таксономии (100 QID)
 .venv/bin/python src/17_data_manifest.py     # перегенерация DATA_MANIFEST.md
+.venv/bin/python src/18_boundary_discontinuity.py  # разрывы на границах знаков + бейзлайн без спортсменов
 ```
 
 Результаты: `results/REPORT.md`, таблицы в `results/tables/`, графики в `results/figures/`.
