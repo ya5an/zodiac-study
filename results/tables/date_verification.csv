@@ -1,2 +1,2 @@
 source,n_matched,n_mismatch,discrepancy_rate,threshold,passed
-nobel_api,664,9,0.013554216867469826,0.02,True
+nobel_api,664,7,0.010542168674698815,0.02,True
