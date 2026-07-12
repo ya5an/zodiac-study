@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from stats_lib import expected_sign_probs
+from stats_lib import expected_sign_probs, expected_sign_var
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
@@ -28,7 +28,7 @@ RAE_SOCCER = {"SOCCER PLAYER"}
 RAE_HOCKEY = {"HOCKEY PLAYER"}
 
 
-def load_analysis_frame() -> pd.DataFrame:
+def load_analysis_frame(exclude_jan1: bool = True) -> pd.DataFrame:
     df = pd.read_parquet(PROCESSED / "dataset_categorized.parquet")
     tax = pd.read_csv(PROCESSED / "occupation_taxonomy.csv", dtype=str)
     qid_occ = tax.dropna(subset=["pantheon_occupation"]).set_index("qid")["pantheon_occupation"]
@@ -54,7 +54,10 @@ def load_analysis_frame() -> pd.DataFrame:
     for k, v in flags.items():
         df[k] = v
 
-    df = df[~df["born_jan1"] & df["category_primary"].notna()].copy()
+    keep = df["category_primary"].notna()
+    if exclude_jan1:
+        keep &= ~df["born_jan1"]
+    df = df[keep].copy()
     return df
 
 
@@ -63,15 +66,31 @@ def _seasonal() -> pd.DataFrame:
     return pd.read_parquet(PROCESSED / "seasonal_births.parquet")
 
 
-@lru_cache(maxsize=4096)
-def control_sign_probs(iso3: str, decade: int) -> pd.Series | None:
+@lru_cache(maxsize=8192)
+def control_sign_probs(iso3: str, decade: int,
+                       exclude_jan1: bool = True) -> pd.Series | None:
     """Вероятности знаков для страты iso3×decade; None если контроля нет.
 
-    Условные на «не рождён 1 января» — аналитическая выборка исключает 1 января.
+    По умолчанию условные на «не рождён 1 января» — аналитическая выборка
+    исключает 1 января; exclude_jan1=False для сенситивити S1 (пререг §3.5).
     """
     s = _seasonal()
     sub = s[(s["iso3"] == iso3) & (s["decade"] == decade)]
     if len(sub) != 12:
         return None
     shares = sub.set_index("month")["share_of_year"]
-    return expected_sign_probs(shares, exclude_jan1=True)
+    return expected_sign_probs(shares, exclude_jan1=exclude_jan1)
+
+
+@lru_cache(maxsize=8192)
+def control_sign_var(iso3: str, decade: int) -> pd.Series | None:
+    """Дисперсия оценки вероятности знака (межгодовая вариация контроля / n лет);
+    None если контроля нет или в seasonal нет колонки share_var (старый parquet)."""
+    s = _seasonal()
+    if "share_var" not in s.columns:
+        return None
+    sub = s[(s["iso3"] == iso3) & (s["decade"] == decade)]
+    if len(sub) != 12:
+        return None
+    sub = sub.set_index("month")
+    return expected_sign_var(sub["share_var"], sub["n_years"])

@@ -44,6 +44,30 @@ def expected_sign_probs(month_shares: pd.Series, exclude_jan1: bool = False) -> 
     return probs
 
 
+def sign_month_fractions() -> pd.DataFrame:
+    """Матрица F (знак × месяц): доля дней месяца m, приходящаяся на знак s.
+    p_sign = F @ month_shares. Используется для переноса межгодовой дисперсии
+    месячных долей на уровень знаков: Var(p_sign) ≈ Σ_m F² Var(share_m)
+    (ковариации месяцев игнорируются)."""
+    tbl = sign_day_table()
+    days = tbl.groupby("month")["weight"].sum()
+    F = (tbl.groupby(["sign", "month"])["weight"].sum().unstack(fill_value=0.0)
+         .div(days, axis=1).reindex(index=SIGNS, columns=range(1, 13), fill_value=0.0))
+    return F
+
+
+def expected_sign_var(month_share_var: pd.Series, n_years: pd.Series | int) -> pd.Series:
+    """Дисперсия оценки вероятности знака из межгодовой дисперсии месячных долей.
+
+    month_share_var: Series index=1..12 — var доли месяца по годам декады;
+    n_years: число лет усреднения (Series по месяцам или скаляр).
+    """
+    F = sign_month_fractions()
+    ny = n_years if np.isscalar(n_years) else n_years.reindex(range(1, 13))
+    var_mean = month_share_var.reindex(range(1, 13)).fillna(0.0) / ny
+    return (F ** 2) @ var_mean
+
+
 def month_probs_exclude_jan1(month_shares: pd.Series) -> pd.Series:
     """Месячные доли рождений, условные на «не рождён 1 января»."""
     shares = month_shares.copy().astype(float)
@@ -91,13 +115,17 @@ def observed_vs_expected(strata: list[dict]) -> dict:
     """Стратифицированный тест наблюдаемого числа знака против ожидаемого из контроля.
 
     strata: [{'n': размер группы в страте, 'obs': наблюдаемое число знака,
-              'p': ожидаемая вероятность знака из контроля}]
+              'p': ожидаемая вероятность знака из контроля,
+              'var_p': (опционально) дисперсия оценки p из контроля — межгодовая
+                       вариация сезонности / число лет; учитывается как
+                       дополнительный член n² var_p в дисперсии}]
     Возвращает z, p (двусторонний), OR (наблюдаемые шансы / ожидаемые шансы), 95% CI.
     """
     N = sum(s["n"] for s in strata)
     O = sum(s["obs"] for s in strata)
     E = sum(s["n"] * s["p"] for s in strata)
-    var = sum(s["n"] * s["p"] * (1 - s["p"]) for s in strata)
+    var = sum(s["n"] * s["p"] * (1 - s["p"]) + s["n"] ** 2 * s.get("var_p", 0.0)
+              for s in strata)
     z = (O - E) / np.sqrt(var) if var > 0 else np.nan
     p = 2 * stats.norm.sf(abs(z)) if np.isfinite(z) else np.nan
     orr = (O / (N - O)) / (E / (N - E)) if 0 < O < N and 0 < E < N else np.nan
@@ -107,6 +135,52 @@ def observed_vs_expected(strata: list[dict]) -> dict:
         if np.isfinite(orr) else (np.nan, np.nan)
     return {"n": N, "obs": O, "exp": E, "z": float(z), "p": float(p),
             "odds_ratio": float(orr), "or_ci_lo": float(lo), "or_ci_hi": float(hi)}
+
+
+def mh_or_expected(strata: list[dict]) -> dict:
+    """Mantel-Haenszel-стиль объединения стратных OR «наблюдаемое vs ожидаемое»
+    (инверсно-дисперсионно взвешенное среднее лог-OR; коррекция Холдейна 0.5
+    при нулевых клетках). Прямая реализация обещания PREREGISTRATION §6 —
+    в отличие от pooled-OR не подвержено парадоксу Симпсона.
+    """
+    logs, ws = [], []
+    for s in strata:
+        n, o, p = s["n"], s["obs"], s["p"]
+        e = n * p
+        if n < 2 or e <= 0 or e >= n:
+            continue
+        o_adj, corr = (o + 0.5, 1.0) if (o == 0 or o == n) else (o, 0.0)
+        n_adj = n + corr
+        log_or = np.log((o_adj / (n_adj - o_adj)) / (e / (n - e)))
+        # var(log odds) ≈ 1/(np(1-p)) по ожидаемым счётам
+        v = 1.0 / (n * p * (1 - p)) + s.get("var_p", 0.0) / (p * (1 - p)) ** 2
+        logs.append(log_or)
+        ws.append(1.0 / v)
+    if not ws:
+        return {"or_mh": np.nan, "or_mh_lo": np.nan, "or_mh_hi": np.nan, "n_strata": 0}
+    logs, ws = np.asarray(logs), np.asarray(ws)
+    m = float((logs * ws).sum() / ws.sum())
+    se = float(1.0 / np.sqrt(ws.sum()))
+    return {"or_mh": float(np.exp(m)), "or_mh_lo": float(np.exp(m - 1.96 * se)),
+            "or_mh_hi": float(np.exp(m + 1.96 * se)), "n_strata": int(len(ws))}
+
+
+def equivalence_verdict(ci_lo: float, ci_hi: float, sesoi: float = 1.10) -> str:
+    """Вердикт эквивалентности против SESOI (двусторонне: [1/sesoi, sesoi]).
+
+    'null_confirmed'  — весь 95% CI внутри зоны эквивалентности;
+    'effect'          — весь CI вне зоны (эффект >= SESOI);
+    'underpowered'    — CI пересекает границу зоны: нельзя ни подтвердить ноль,
+                        ни заявить эффект (правильный вердикт для малых групп).
+    """
+    if not (np.isfinite(ci_lo) and np.isfinite(ci_hi)):
+        return "underpowered"
+    lo_band, hi_band = 1.0 / sesoi, sesoi
+    if lo_band <= ci_lo and ci_hi <= hi_band:
+        return "null_confirmed"
+    if ci_lo >= hi_band or ci_hi <= lo_band:
+        return "effect"
+    return "underpowered"
 
 
 def bh_fdr(pvals: list[float]) -> list[float]:

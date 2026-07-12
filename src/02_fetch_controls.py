@@ -65,11 +65,13 @@ def build_seasonal(df: pd.DataFrame) -> pd.DataFrame:
         .agg(
             mean_daily_rate=("daily_rate", "mean"),
             share_of_year=("share_of_year", "mean"),
+            share_var=("share_of_year", "var"),  # межгодовая дисперсия доли месяца
             n_years=("Year", "nunique"),
         )
         .reset_index()
         .rename(columns={"Entity": "country", "Code": "iso3"})
     )
+    seasonal["share_var"] = seasonal["share_var"].fillna(0.0)  # декады с 1 годом
     # ренормировка: средние по годам доли могут суммироваться не ровно в 1
     tot = seasonal.groupby(["country", "decade"])["share_of_year"].transform("sum")
     seasonal["share_of_year"] = seasonal["share_of_year"] / tot

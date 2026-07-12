@@ -78,3 +78,49 @@ def test_observed_vs_expected_excess():
 def test_bh_fdr():
     adj = bh_fdr([0.01, 0.04, 0.03, 0.005])
     assert adj == pytest.approx([0.02, 0.04, 0.04, 0.02])
+
+
+def test_mh_or_expected_agrees_with_pooled_on_homogeneous_strata():
+    from stats_lib import mh_or_expected
+    strata = [{"n": 1000, "obs": 120, "p": 0.08} for _ in range(5)]
+    res = mh_or_expected(strata)
+    pooled = observed_vs_expected(strata)
+    assert res["or_mh"] == pytest.approx(pooled["odds_ratio"], rel=0.05)
+
+
+def test_mh_or_expected_resists_simpson():
+    """Pooled-OR искажается смесью страт с разной распространённостью знака,
+    MH — нет: в обеих стратах истинный OR = 1."""
+    from stats_lib import mh_or_expected
+    strata = [
+        {"n": 10000, "obs": 2000, "p": 0.20},  # высокая p, большая страта
+        {"n": 500, "obs": 25, "p": 0.05},      # низкая p, маленькая
+    ]
+    res = mh_or_expected(strata)
+    assert res["or_mh"] == pytest.approx(1.0, abs=0.02)
+
+
+def test_observed_vs_expected_var_p_widens_ci():
+    base = [{"n": 10000, "obs": 830, "p": 0.08} for _ in range(3)]
+    infl = [{**s, "var_p": 1e-5} for s in base]
+    r0, r1 = observed_vs_expected(base), observed_vs_expected(infl)
+    assert (r1["or_ci_hi"] - r1["or_ci_lo"]) > (r0["or_ci_hi"] - r0["or_ci_lo"])
+    assert abs(r1["z"]) < abs(r0["z"])
+
+
+def test_equivalence_verdict():
+    from stats_lib import equivalence_verdict
+    assert equivalence_verdict(0.98, 1.02) == "null_confirmed"
+    assert equivalence_verdict(1.15, 1.30) == "effect"
+    assert equivalence_verdict(0.95, 1.20) == "underpowered"
+    assert equivalence_verdict(0.80, 0.99) == "underpowered"  # дефицит за SESOI не исключён
+    assert equivalence_verdict(float("nan"), float("nan")) == "underpowered"
+
+
+def test_expected_sign_var_scales_with_years():
+    from stats_lib import expected_sign_var
+    var_m = pd.Series([1e-6] * 12, index=range(1, 13))
+    v1 = expected_sign_var(var_m, 1)
+    v10 = expected_sign_var(var_m, 10)
+    assert (v1 > 0).all()
+    assert v10.sum() == pytest.approx(v1.sum() / 10)
