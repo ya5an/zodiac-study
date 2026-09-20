@@ -1,6 +1,6 @@
 # DATA_MANIFEST
 
-Сгенерировано: 2026-07-12, git ddfb065,
+Сгенерировано: 2026-07-15, git 9205566,
 скриптом `src/17_data_manifest.py` (перегенерировать после любого
 изменения данных).
 
@@ -17,4 +17,4 @@ QLever-индекс обновляется; точное воспроизвед�
 | data/processed/seasonal_births.parquet | 5064 | `3db7d8419088cb1fa9b03324d23bd37075677b0c2aab01474326f5ad9ee4b30d` |
 | data/manual_occupation_map.csv | 202 | `42376024abed7a2278375499f5f7846447e34350490dfdd7dee10e7bf6fae41f` |
 | data/zodiac_profession_hypotheses.csv | 36 | `1c3d1a1151ea5765957ca97e8108d404339283ee92d6b522e3314d8812be0921` |
-| PREREGISTRATION.md | - | `5a2b580dc04962076512e1ff20a05b8a0839c38dfc142de60905eeef723a2c43` |
+| PREREGISTRATION.md | - | `8dbb8b9035bf8e36337d65799558afe5ec1169dc38ae15fd2d8f28d77ccbaca4` |

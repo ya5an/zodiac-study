@@ -11,7 +11,7 @@
 Выход: data/processed/seasonal_births.parquet со схемой
   country, iso3, decade, month, mean_daily_rate, share_of_year, n_years
 где share_of_year — средняя по годам декады доля рождений года, приходящаяся на месяц
-(с учётом фактических длин месяцев, включая високосные февроли).
+(с учётом фактических длин месяцев, включая високосные феврали).
 """
 
 import calendar

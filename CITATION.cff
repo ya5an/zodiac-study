@@ -3,7 +3,6 @@ message: "If you use this repository, please cite it as below."
 title: "zodiac-study: an empirical test of zodiac sign - profession associations"
 type: software
 authors:
-  # TODO: заполнить настоящее имя автора перед публикацией
   - name: "zodiac-study authors"
     email: asan3demir@gmail.com
 date-released: 2026-07-12
