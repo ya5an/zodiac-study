@@ -8,9 +8,15 @@
 сезонность/RAE — плавную волну со ступенькой только на административной
 отсечке. Два теста:
 
-1. Ступенька: log-OR членства в группе между соседними 15-дневными окнами
-   для КАЖДОГО из 365 возможных дней-разрезов (эмпирическая калибровка:
-   экстремален ли скачок в день границы знака на фоне остальных дней).
+1. Ступенька, два расчёта:
+   а) описательная диагностика формы: log-OR членства в группе между соседними
+      15-дневными окнами для КАЖДОГО из 365 дней-разрезов и ранг дня границы.
+      Разность окон реагирует и на плавный сезонный наклон, ранги не имеют
+      нулевого распределения — это не тест;
+   б) модель локального тренда и скачка (local_jump) в окне ±30 дней вокруг
+      заранее названных дат: скачок δ с 95% CI и вердиктом против SESOI.
+      Проверяется 7 дат; CI не поправлены на множественность (консервативно
+      для вывода «скачка нет», антиконсервативно для «скачок есть»).
    Дискриминирующий случай — спортсмены январских стран: астрология
    предсказывает ступеньку 21 марта (граница Овна), RAE — на отсечке
    (2 января; само 1 января исключено из выборки).
@@ -29,17 +35,20 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import statsmodels.api as sm
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import load_analysis_frame
+from stats_lib import equivalence_verdict
 
 anomaly_mod = importlib.import_module("11_anomaly_investigation")
 ib_mod = importlib.import_module("14_internal_baseline")
 
 RESULTS = ROOT / "results" / "tables"
 
+BANDWIDTH = 30  # дней по каждую сторону разреза; выбрано до подгонки модели, не подбиралось
 MONTH_OFF = np.concatenate([[0], np.cumsum([31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30])])
 
 
@@ -69,18 +78,44 @@ def jump_curve(is_group: np.ndarray, doy: np.ndarray, half: int = 15) -> np.ndar
     return out
 
 
-def boundary_rows(group: str, curve: np.ndarray, targets: list[tuple[str, int]]) -> list[dict]:
+def local_jump(is_group: np.ndarray, doy: np.ndarray, t0: int, bw: int = BANDWIDTH) -> dict:
+    """Модель локального тренда и скачка на дневных счётах в окне [t0-bw, t0+bw-1]:
+    logit P(группа | день) = a + b·x + c·x·1[x≥0] + δ·1[x≥0], x = день − t0
+    (свои линейные наклоны по обе стороны, закольцовка через 31 декабря).
+    δ — лог-OR скачка в день t0; SE умножается на √(Pearson χ²/df) — дневные
+    счёты сверхдисперсны (округление дат в источниках)."""
+    n_g = np.bincount(doy[is_group], minlength=366)[1:]
+    n_a = np.bincount(doy, minlength=366)[1:]
+    x = np.arange(-bw, bw)
+    days = (t0 - 1 + x) % 365
+    after = (x >= 0).astype(float)
+    X = np.column_stack([np.ones_like(x, dtype=float), x, x * after, after])
+    y = np.column_stack([n_g[days], n_a[days] - n_g[days]])
+    keep = n_a[days] > 0  # 1 января исключено из выборки
+    fit = sm.GLM(y[keep], X[keep], family=sm.families.Binomial()).fit()
+    scale = max(1.0, fit.pearson_chi2 / fit.df_resid)
+    d, se = float(fit.params[3]), float(fit.bse[3] * np.sqrt(scale))
+    return {"jump_or": np.exp(d), "jump_ci_lo": np.exp(d - 1.96 * se),
+            "jump_ci_hi": np.exp(d + 1.96 * se), "overdispersion": scale}
+
+
+def boundary_rows(group: str, curve: np.ndarray, targets: list[tuple[str, int]],
+                  is_group: np.ndarray, doy: np.ndarray) -> list[dict]:
     rows = []
     for label, t in targets:
         j = curve[t - 1]
         rank = int((np.abs(curve) >= abs(j)).sum())
+        lj = local_jump(is_group, doy, t)
         rows.append({"group": group, "boundary": label, "doy": t,
                      "jump_log_or": round(j, 4), "step_or": round(float(np.exp(j)), 4),
                      "rank_of_365": rank,
                      "pct_days_more_extreme": round(rank / 365 * 100, 1),
-                     "curve_sd": round(float(curve.std()), 4)})
+                     "curve_sd": round(float(curve.std()), 4),
+                     **{k: round(v, 4) for k, v in lj.items()},
+                     "equivalence": equivalence_verdict(lj["jump_ci_lo"], lj["jump_ci_hi"])})
         print(f"  {group} | {label}: OR ступеньки {np.exp(j):.3f}, "
-              f"топ-{rank}/365 ({rank / 365 * 100:.1f}% дней экстремальнее)")
+              f"топ-{rank}/365 ({rank / 365 * 100:.1f}% дней экстремальнее); "
+              f"модель скачка {lj['jump_or']:.3f} [{lj['jump_ci_lo']:.3f}, {lj['jump_ci_hi']:.3f}]")
     return rows
 
 
@@ -99,16 +134,18 @@ def main() -> None:
     leo = [("вход в Льва 23 июля", int(doy_nonleap(np.array([7]), np.array([23]))[0])),
            ("выход из Льва 23 августа", int(doy_nonleap(np.array([8]), np.array([23]))[0]))]
     rows = []
-    rows += boundary_rows("actors", jump_curve(d["h2_actor"].to_numpy(), dd), leo)
-    rows += boundary_rows("politicians", jump_curve(d["politician"].to_numpy(), dd), leo)
+    for group, flag in [("actors", "h2_actor"), ("politicians", "politician")]:
+        g = d[flag].to_numpy()
+        rows += boundary_rows(group, jump_curve(g, dd), leo, g, dd)
 
     jan1 = d[d["iso3"].notna() & ~d["iso3"].isin(list(ib_mod.NON_JAN_CUTOFF))]
-    curve = jump_curve(jan1["h3_sports"].to_numpy(),
-                       doy_nonleap(jan1["month"].to_numpy(), jan1["day"].to_numpy()))
-    rows += boundary_rows("athletes_jan1_countries", curve,
+    g_sp = jan1["h3_sports"].to_numpy()
+    dd_sp = doy_nonleap(jan1["month"].to_numpy(), jan1["day"].to_numpy())
+    rows += boundary_rows("athletes_jan1_countries", jump_curve(g_sp, dd_sp),
                           [("отсечка 2 января", 2),
                            ("граница Овна 21 марта", int(doy_nonleap(np.array([3]), np.array([21]))[0])),
-                           ("граница Рыб 19 февраля", int(doy_nonleap(np.array([2]), np.array([19]))[0]))])
+                           ("граница Рыб 19 февраля", int(doy_nonleap(np.array([2]), np.array([19]))[0]))],
+                          g_sp, dd_sp)
     pd.DataFrame(rows).to_csv(RESULTS / "boundary_discontinuity.csv", index=False)
 
     # 2. внутренний бейзлайн без спортсменов
