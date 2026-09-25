@@ -15,7 +15,7 @@ from stats_lib import expected_sign_probs, expected_sign_var
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
-RAW = ROOT / "data" / "raw"
+REFERENCE = ROOT / "data" / "reference"  # версионируемые справочники (см. data/reference/README.md)
 
 MIN_STRATUM = 200   # минимальный размер страты для H1 (PREREGISTRATION §6)
 MIN_CATEGORY = 5000  # минимальный размер категории (§4)
@@ -34,7 +34,7 @@ def load_analysis_frame(exclude_jan1: bool = True) -> pd.DataFrame:
     qid_occ = tax.dropna(subset=["pantheon_occupation"]).set_index("qid")["pantheon_occupation"]
     qid_domain = tax.dropna(subset=["domain"]).set_index("qid")["domain"]
 
-    iso = pd.read_parquet(RAW / "country_iso3.parquet")
+    iso = pd.read_parquet(REFERENCE / "country_iso3.parquet")
     qid_iso3 = iso.drop_duplicates("country").set_index("country")["iso3"]
     df["iso3"] = df["birth_country"].map(qid_iso3)
 

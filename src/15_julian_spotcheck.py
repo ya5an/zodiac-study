@@ -107,7 +107,7 @@ def classify(y: int, m: int, d: int, found: set) -> str:
 
 def main() -> None:
     df = pd.read_parquet(ROOT / "data" / "processed" / "dataset.parquet")
-    iso = pd.read_parquet(ROOT / "data" / "raw" / "country_iso3.parquet")
+    iso = pd.read_parquet(ROOT / "data" / "reference" / "country_iso3.parquet")
     qid_iso3 = iso.drop_duplicates("country").set_index("country")["iso3"]
     df["iso3"] = df["birth_country"].map(qid_iso3)
 

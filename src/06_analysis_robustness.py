@@ -16,7 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from analysis_prep import RAW, load_analysis_frame
+from analysis_prep import REFERENCE, load_analysis_frame
 
 import importlib
 
@@ -33,7 +33,7 @@ RAE_SPECS = [  # (имя, флаг, iso3, месяц отсечки)
 
 
 def run_robustness(df: pd.DataFrame) -> pd.DataFrame:
-    continent = pd.read_parquet(RAW / "country_continent.parquet")
+    continent = pd.read_parquet(REFERENCE / "country_continent.parquet")
     c_map = continent.drop_duplicates("country").set_index("country")["continent"]
     df = df.copy()
     df["continent"] = df["birth_country"].map(c_map).map(CONTINENT_NAMES)

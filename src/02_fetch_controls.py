@@ -14,6 +14,7 @@
 (с учётом фактических длин месяцев, включая високосные феврали).
 """
 
+import argparse
 import calendar
 import io
 from pathlib import Path
@@ -23,6 +24,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
+REFERENCE = ROOT / "data" / "reference"
 PROCESSED = ROOT / "data" / "processed"
 OWID_URL = "https://ourworldindata.org/grapher/births-per-month-annual.csv"
 UA = "zodiac-research-bot (asan3demir@gmail.com)"
@@ -31,16 +33,17 @@ MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
 
 
-def fetch_owid() -> pd.DataFrame:
-    raw_path = RAW / "owid_births_monthly.csv"
-    if raw_path.exists():
-        return pd.read_csv(raw_path)
+def fetch_owid(refresh: bool = False) -> pd.DataFrame:
+    """По умолчанию — версионируемый снимок OWID от 2026-07-11 (data/reference).
+    refresh=True скачивает текущую версию в data/raw: это новый сбор данных,
+    а не воспроизведение опубликованных результатов (OWID обновляется)."""
+    if not refresh:
+        return pd.read_csv(REFERENCE / "owid_births_monthly.csv")
     r = requests.get(OWID_URL, headers={"User-Agent": UA}, timeout=300)
     r.raise_for_status()
-    df = pd.read_csv(io.BytesIO(r.content))
     RAW.mkdir(parents=True, exist_ok=True)
-    df.to_csv(raw_path, index=False)
-    return df
+    (RAW / "owid_births_monthly.csv").write_bytes(r.content)
+    return pd.read_csv(io.BytesIO(r.content))
 
 
 def build_seasonal(df: pd.DataFrame) -> pd.DataFrame:
@@ -79,7 +82,10 @@ def build_seasonal(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    df = fetch_owid()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--refresh", action="store_true",
+                    help="скачать текущую версию OWID вместо зафиксированного снимка")
+    df = fetch_owid(refresh=ap.parse_args().refresh)
     seasonal = build_seasonal(df)
     PROCESSED.mkdir(parents=True, exist_ok=True)
     out = PROCESSED / "seasonal_births.parquet"

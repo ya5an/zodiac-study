@@ -7,18 +7,17 @@
 2. Nobel Prize API — независимый источник. Тест независимости знак × категория премии.
 3. EveryPolitician (архив 2019) — ЧАСТИЧНО независим (даты собирались из парламентских
    источников И Wikidata) — используется как вторичная проверка для политиков.
+   Единица наблюдения — человек (country, person_id), см. src/00_fetch_external.py.
 
 Сравнение с соответствующими Wikidata-результатами — в results/tables/triangulation.csv.
 """
 
 import json
 import sys
-import time
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +29,6 @@ from utils import date_to_sign
 
 RAW = ROOT / "data" / "raw"
 RESULTS = ROOT / "results" / "tables"
-UA = {"User-Agent": "zodiac-research-bot (asan3demir@gmail.com)"}
 
 # страна Transfermarkt/EveryPolitician -> iso3 сезонного контроля
 NAME_TO_ISO3 = {
@@ -130,32 +128,13 @@ def nobel_independence() -> dict:
     return {"n": len(df), "chi2": round(chi2, 2), "df": dof, "p": round(p, 4)}
 
 
-def fetch_everypolitician() -> pd.DataFrame:
-    cache = RAW / "everypolitician_persons.parquet"
-    if cache.exists():
-        return pd.read_parquet(cache)
-    idx = json.load(open(RAW / "everypolitician_countries.json"))
-    rows, failed = [], 0
-    for c in idx:
-        for leg in c["legislatures"]:
-            url = leg["popolo_url"].replace(
-                "https://cdn.rawgit.com/", "https://raw.githubusercontent.com/")
-            try:
-                r = requests.get(url, headers=UA, timeout=120)
-                r.raise_for_status()
-                pop = r.json()
-            except Exception as e:
-                failed += 1
-                print(f"  fail {c['name']}/{leg['slug']}: {e}", flush=True)
-                continue
-            for person in pop.get("persons", []):
-                bd = person.get("birth_date", "")
-                if len(bd) == 10:
-                    rows.append({"country": c["name"], "birth_date": bd})
-            time.sleep(0.1)
-    df = pd.DataFrame(rows).drop_duplicates()
-    df.to_parquet(cache, index=False)
-    print(f"everypolitician: {len(df)} персон с полными датами, {failed} легислатур недоступно")
+def load_everypolitician() -> pd.DataFrame:
+    """Одна строка на человека (country, person_id); собирается src/00_fetch_external.py."""
+    df = pd.read_parquet(RAW / "everypolitician_persons.parquet")
+    if "person_id" not in df.columns:
+        raise RuntimeError("устаревший кеш EveryPolitician без person_id: "
+                           "перезапустите src/00_fetch_external.py --force")
+    assert not df.duplicated(["country", "person_id"]).any()
     return df
 
 
@@ -183,7 +162,7 @@ def main() -> None:
     out.append({"test": "Nobel_sign_x_category", **nb})
     print("Nobel", nb)
 
-    ep = fetch_everypolitician()
+    ep = load_everypolitician()
     parts = ep["birth_date"].str.split("-", expand=True).astype(int)
     ep["year"], ep["month"], ep["day"] = parts[0], parts[1], parts[2]
     ep = ep[(ep["year"] >= 1900) & (ep["year"] <= 1990)]
