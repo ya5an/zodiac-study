@@ -6,8 +6,9 @@
 - Pantheon 2020 (шаг 04, таксономия профессий);
 - Transfermarkt players.csv, HF ngeorgea/transfermarkt-player-scores, ревизия
   от 2026-06-29 (шаг 09);
-- индекс EveryPolitician countries.json (шаг 09); popolo-файлы легислатур
-  адресуются в нём по конкретному коммиту, поэтому сборка политиков детерминирована.
+- индекс EveryPolitician countries.json, коммит e6dc9b4 (шаг 09); popolo-файлы
+  легислатур адресуются в нём по конкретному коммиту, поэтому сборка политиков
+  детерминирована и её результат тоже проверяется по SHA256.
 
 Живой источник:
 - Nobel Prize API (шаги 08, 09) — выгружается постранично целиком; хеш
@@ -39,9 +40,11 @@ PINNED = {
         "3bfb1a6c7bf95eaebb7c9950499ad6499e0bb279a21ff3f97287379dc53c43e3"),
     "everypolitician_countries.json": (
         "https://raw.githubusercontent.com/everypolitician/everypolitician-data/"
-        "master/countries.json",
+        "e6dc9b4adcd34af74aa9199bb98b2f43787d0b74/countries.json",  # последний коммит, 2019-07-02
         "368b46673874f492b73b1d90d20b7e7d222b10703d6b3063f6f3bade12fd0d25"),
 }
+# сборка из закреплённых popolo-файлов детерминирована: хеш результата известен
+EP_PERSONS_SHA256 = "2e65badf4cb800828a9521fa0e21e4519ad80413bc96761069940ec9004d128c"
 NOBEL_URL = "https://api.nobelprize.org/2.1/laureates"
 NOBEL_SHA256 = "354e74e82a1172cc1a00c6cdc8951fc00c199cc8306376105a6a0d04042c06dd"  # выгрузка 2026-09-25
 
@@ -102,8 +105,11 @@ def fetch_everypolitician(force: bool) -> None:
     с одинаковой датой рождения — каждый."""
     path = RAW / "everypolitician_persons.parquet"
     if path.exists() and not force:
-        print("everypolitician_persons.parquet: уже есть")
-        return
+        if sha256(path) == EP_PERSONS_SHA256:
+            print("everypolitician_persons.parquet: уже есть, хеш совпадает")
+            return
+        # например, кеш до v1.3 без person_id — пересобираем
+        print("everypolitician_persons.parquet: хеш не совпадает, пересборка")
     idx = json.load(open(RAW / "everypolitician_countries.json"))
     rows = []
     for c in idx:
@@ -125,6 +131,9 @@ def fetch_everypolitician(force: bool) -> None:
             .drop_duplicates(["country", "person_id"], keep="first")
             .reset_index(drop=True))
     df.to_parquet(path, index=False)
+    if sha256(path) != EP_PERSONS_SHA256:
+        raise RuntimeError("everypolitician_persons.parquet: сборка не совпала с манифестом "
+                           "(другая версия pandas/pyarrow или изменились исходники)")
     print(f"everypolitician_persons.parquet: {len(df)} персон, "
           f"{n_conf} с разными датами в разных легислатурах (взята первая)")
 
