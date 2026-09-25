@@ -11,9 +11,10 @@ S5  control_var     — CI H2–H4 с учётом неопределённос�
                       (межгодовая дисперсия / n лет).
 S6  h1_multinomial  — H1 мультиномиальной логистической регрессией знака на категорию
                       с фиксированными эффектами страна×декада (обещание §1). Эффект —
-                      условные OR знак×категория внутри страт (в отличие от pooled V),
-                      95% CI — параметрический бутстреп; вердикт против SESOI по каждой
-                      паре. Детали: results/tables/h1_multinomial.csv.
+                      все 1848 попарных условных OR «знак s vs t × категория c vs d»
+                      внутри страт (в отличие от pooled V), одновременные 95% CI
+                      (max-|t| бутстреп); вердикт против SESOI по каждому контрасту.
+                      Детали: results/tables/h1_multinomial.csv.
 
 Во всех сценариях H2–H4 рядом с pooled-OR считается стратифицированный OR
 (or_strat: биномиальная модель с offset logit p контроля, stats_lib.offset_logit_or).
@@ -36,7 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import control_sign_probs, control_sign_var, load_analysis_frame
 from stats_lib import (equivalence_verdict, homogeneous_association, observed_vs_expected,
-                       offset_logit_or)
+                       offset_logit_or, pairwise_log_or, simultaneous_ci)
 from utils import SIGNS
 
 primary = importlib.import_module("05_analysis_primary")
@@ -80,11 +81,11 @@ def h1_row(scenario, df):
             "effect_type": "cramers_v", "n_strata": r["n_strata"]}
 
 
-N_BOOT = 200
+N_BOOT = 1000
 
 
 def summary_verdict(verdicts: pd.Series) -> str:
-    """Сводный вердикт по всем парам: хотя бы один effect — effect; все в зоне
+    """Сводный вердикт по всем контрастам: хотя бы один effect — effect; все в зоне
     эквивалентности — null_confirmed; иначе underpowered."""
     if (verdicts == "effect").any():
         return "effect"
@@ -92,7 +93,14 @@ def summary_verdict(verdicts: pd.Series) -> str:
 
 
 def h1_multinomial(df):
-    """S6: условные OR знак×категория из мультиномиальной модели с FE страна×декада."""
+    """S6: условные OR знак×категория из мультиномиальной модели с FE страна×декада.
+
+    Эстиманд — все попарные условные OR (знак s против t в категории c против d,
+    внутри страты): 66 пар знаков × 28 пар категорий = 1848 контрастов
+    (stats_lib.pairwise_log_or). CI — одновременные (max-|t| по параметрическому
+    бутстрепу), поэтому вердикт по всему семейству учитывает множественность;
+    вердикт SESOI применяется к обычным OR, как в §6.
+    """
     sub, cats = primary.h1_subset(df)
     strata = sub.groupby(["birth_country", "decade"]).ngroup().to_numpy()
     s_idx = pd.Categorical(sub["sign"], categories=SIGNS).codes
@@ -100,6 +108,7 @@ def h1_multinomial(df):
     T = np.zeros((len(SIGNS), len(cats), strata.max() + 1))
     np.add.at(T, (s_idx, c_idx, strata), 1)
     res = homogeneous_association(T)
+    est, pairs = pairwise_log_or(res["beta"])
 
     # параметрический бутстреп из подогнанной модели: счёты знаков в каждой
     # клетке категория×страта ~ Multinomial(n_ck, μ_ck / n_ck)
@@ -113,19 +122,26 @@ def h1_multinomial(df):
         Tb_view = np.moveaxis(Tb, 0, -1)
         Tb_view[has] = rng.multinomial(n_ck[has].astype(np.int64), pvals)
         boot.append(homogeneous_association(Tb)["beta"])
-    boot = np.stack(boot)
-    lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+    boot, _ = pairwise_log_or(np.stack(boot))
+    lo, hi, q = simultaneous_ci(est, boot)
+    print(f"S6: {len(est)} контрастов, критическое значение max-|t| = {q:.2f}")
 
     detail = pd.DataFrame([
-        {"sign": sg, "category": ct, "cond_or": np.exp(res["beta"][i, j]),
-         "ci_lo": np.exp(lo[i, j]), "ci_hi": np.exp(hi[i, j]),
-         "equivalence": equivalence_verdict(np.exp(lo[i, j]), np.exp(hi[i, j]))}
-        for i, sg in enumerate(SIGNS) for j, ct in enumerate(cats)])
-    extreme = detail.loc[(np.log(detail["cond_or"])).abs().idxmax()]
+        {"sign_a": SIGNS[s], "sign_b": SIGNS[t], "category_a": cats[c], "category_b": cats[d],
+         "cond_or": np.exp(est[j]), "sim_ci_lo": np.exp(lo[j]), "sim_ci_hi": np.exp(hi[j]),
+         "equivalence": equivalence_verdict(np.exp(lo[j]), np.exp(hi[j]))}
+        for j, (s, t, c, d) in enumerate(pairs)])
+    # ориентация «OR ≥ 1» для читаемости: меняем местами знаки
+    flip = detail["cond_or"] < 1
+    detail.loc[flip, ["sign_a", "sign_b"]] = detail.loc[flip, ["sign_b", "sign_a"]].to_numpy()
+    detail.loc[flip, ["cond_or", "sim_ci_lo", "sim_ci_hi"]] = \
+        1 / detail.loc[flip, ["cond_or", "sim_ci_hi", "sim_ci_lo"]].to_numpy()
+    detail = detail.sort_values("cond_or", ascending=False).reset_index(drop=True)
+    extreme = detail.iloc[0]
     row = {"scenario": "S6_h1_multinomial", "hypothesis": "H1_sign_x_category_MNL_FE",
            "n": len(sub), "p": res["p"], "effect": extreme["cond_or"],
-           "effect_type": "max_abs_cond_or", "ci_lo": extreme["ci_lo"],
-           "ci_hi": extreme["ci_hi"], "n_strata": T.shape[2],
+           "effect_type": "max_pairwise_cond_or", "ci_lo": extreme["sim_ci_lo"],
+           "ci_hi": extreme["sim_ci_hi"], "n_strata": T.shape[2],
            "equivalence": summary_verdict(detail["equivalence"])}
     return row, detail
 

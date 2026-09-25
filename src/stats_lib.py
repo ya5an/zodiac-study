@@ -113,9 +113,9 @@ def homogeneous_association(table: np.ndarray, tol: float = 1e-10,
 
     table: массив S×C×K (знак × категория × страта).
     LR-тест β = 0 — против условной независимости [SK][CK], df = (S-1)(C-1).
-    beta: условные лог-OR, центрированные по знакам и категориям (Σ_s β = Σ_c β = 0);
-          exp(β_sc) — во сколько раз шансы знака s в категории c отличаются от среднего,
-          внутри страты.
+    beta: параметры взаимодействия знак×категория, центрированные по знакам и
+          категориям (Σ_s β = Σ_c β = 0). Отдельный β_sc — НЕ лог-OR (в таблице 2×2
+          β_11 = log OR / 4); условные OR — контрасты, см. pairwise_log_or.
     """
     T = np.asarray(table, dtype=float)
     m_sk, m_ck, m_sc = T.sum(1), T.sum(0), T.sum(2)
@@ -125,7 +125,10 @@ def homogeneous_association(table: np.ndarray, tol: float = 1e-10,
         mu *= np.divide(m_ck, mu.sum(0), out=np.zeros_like(m_ck), where=mu.sum(0) > 0)[None, :, :]
         fit_sc = mu.sum(2)
         mu *= np.divide(m_sc, fit_sc, out=np.zeros_like(m_sc), where=fit_sc > 0)[:, :, None]
-        if np.max(np.abs(mu.sum(1) - m_sk)) < tol * max(1.0, m_sk.max()):
+        # после шага [SC] его маргинал точен; сходимость — по двум другим
+        # (до v1.4 проверялся только [SK], и цикл мог остановиться с несошедшимся [CK])
+        gap = max(np.max(np.abs(mu.sum(1) - m_sk)), np.max(np.abs(mu.sum(0) - m_ck)))
+        if gap < tol * max(1.0, m_sk.max()):
             break
     else:
         raise RuntimeError("IPF не сошёлся")
@@ -146,6 +149,28 @@ def homogeneous_association(table: np.ndarray, tol: float = 1e-10,
     beta = np.median(L, axis=2)  # в модели одинаково во всех стратах; медиана — от шума IPF
     return {"lr": lr, "df": df, "p": float(stats.chi2.sf(lr, df)),
             "beta": beta, "fitted": mu}
+
+
+def pairwise_log_or(beta: np.ndarray) -> tuple[np.ndarray, list[tuple[int, int, int, int]]]:
+    """Все условные лог-OR модели однородной ассоциации: для знаков s<t и категорий c<d
+    log OR = β_sc − β_sd − β_tc + β_td — шансы знака s против t в категории c
+    против d, внутри страты (одинаковы во всех стратах). Работает и для массива
+    бутстреп-реплик (..., S, C). Возвращает (контрасты [..., n_pairs], индексы (s, t, c, d))."""
+    S, C = beta.shape[-2:]
+    idx = [(s, t, c, d) for s in range(S) for t in range(s + 1, S)
+           for c in range(C) for d in range(c + 1, C)]
+    s, t, c, d = (np.array(x) for x in zip(*idx))
+    b = np.asarray(beta)
+    return b[..., s, c] - b[..., s, d] - b[..., t, c] + b[..., t, d], idx
+
+
+def simultaneous_ci(est: np.ndarray, boot: np.ndarray, level: float = 0.95) -> tuple:
+    """Одновременные CI для вектора оценок по бутстрепу (max-|t|): границы
+    est ± q·se, где q — квантиль level от max_j |boot_j − est_j| / se_j по репликам.
+    Покрывают все компоненты сразу с вероятностью ≈ level."""
+    se = boot.std(axis=0, ddof=1)
+    q = float(np.quantile(np.max(np.abs(boot - est) / se, axis=1), level))
+    return est - q * se, est + q * se, q
 
 
 def cramers_v(table: np.ndarray) -> float:

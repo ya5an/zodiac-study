@@ -213,3 +213,44 @@ def test_homogeneous_association_recovers_beta_and_null():
     r0 = homogeneous_association(null)
     g = gcmh([null[:, :, k] for k in range(K)])
     assert r0["lr"] == pytest.approx(g["stat"], rel=0.05)
+
+
+def test_pairwise_log_or_is_true_conditional_or():
+    """Повторное ревью 2026-09-25: exp(β) — не OR. В 2×2 β_11 = log OR / 4
+    (1.21 → 1.0488); контраст pairwise_log_or даёт сам OR."""
+    from stats_lib import homogeneous_association, pairwise_log_or
+    T = np.array([[110000, 100000], [100000, 110000]], dtype=float)[:, :, None]
+    beta = homogeneous_association(T)["beta"]
+    assert np.exp(beta[0, 0]) == pytest.approx(1.21 ** 0.25, rel=1e-9)
+    lor, idx = pairwise_log_or(beta)
+    assert idx == [(0, 1, 0, 1)]
+    assert np.exp(lor[0]) == pytest.approx(1.21, rel=1e-9)
+
+
+def test_pairwise_log_or_matches_stratum_table_or():
+    """Без трёхфакторного взаимодействия контраст = OR 2×2 в каждой страте."""
+    from stats_lib import homogeneous_association, pairwise_log_or
+    rng = np.random.default_rng(5)
+    S, C, K = 4, 3, 6
+    beta = rng.normal(0, 0.2, size=(S, C))
+    alpha = rng.normal(0, 0.3, size=(S, K))
+    eta = alpha[:, None, :] + beta[:, :, None]
+    mu = 1000 * np.exp(eta) / np.exp(eta).sum(0, keepdims=True)  # точные ожидания
+    lor, idx = pairwise_log_or(homogeneous_association(mu)["beta"])
+    for j, (s, t, c, d) in enumerate(idx):
+        table_or = np.log(mu[s, c] * mu[t, d] / (mu[s, d] * mu[t, c]))  # по всем стратам
+        assert lor[j] == pytest.approx(table_or, abs=1e-6)
+
+
+def test_simultaneous_ci_covers_all_components():
+    from stats_lib import simultaneous_ci
+    rng = np.random.default_rng(6)
+    m, covered = 200, 0
+    se = rng.uniform(0.5, 2.0, size=m)
+    for _ in range(300):
+        est = rng.normal(0, se)
+        boot = est + rng.normal(0, se, size=(1000, m))
+        lo, hi, q = simultaneous_ci(est, boot)
+        covered += np.all((lo <= 0) & (0 <= hi))
+    assert 0.92 <= covered / 300 <= 0.98
+    assert q > 1.96  # шире поточечных
