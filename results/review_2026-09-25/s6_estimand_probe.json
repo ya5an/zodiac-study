@@ -1,0 +1,40 @@
+{
+  "synthetic": {
+    "table": [
+      [
+        110000.0,
+        100000.0
+      ],
+      [
+        100000.0,
+        110000.0
+      ]
+    ],
+    "ordinary_conditional_or": 1.2099999999999975,
+    "ordinary_conditional_or_ci95": [
+      1.1966290860797617,
+      1.2245138388857078
+    ],
+    "ordinary_equivalence_verdict": "effect",
+    "s6_reported_cond_or": 1.04880884817015,
+    "s6_reported_ci95": [
+      1.0458993394715912,
+      1.051939890896685
+    ],
+    "s6_reported_equivalence_verdict": "null_confirmed",
+    "bootstrap_iterations": 200,
+    "seed": 20260925
+  },
+  "actual_published_s6": {
+    "contrast": "Aquarius versus Sagittarius, SPORTS versus PUBLIC FIGURE, within stratum",
+    "ordinary_conditional_or": 1.1756191420229218,
+    "max_published_exp_centered_beta": 1.064990637118428,
+    "note": "Contrast is a demonstration of estimand mismatch, not an astrology finding. No contrast CI is inferred from marginal coefficient CIs."
+  },
+  "offset_logit_regression_check": {
+    "or": 3.8571428571428568,
+    "or_lo": 2.850493539445464,
+    "or_hi": 5.219289507073377,
+    "n_strata": 2
+  }
+}

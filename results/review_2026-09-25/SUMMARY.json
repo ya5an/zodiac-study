@@ -1,0 +1,11 @@
+{
+  "commit": "9aeb6896b9e44afa315077a9f818d41921768006",
+  "tests_passed": 82,
+  "tables_checked": 19,
+  "tables_numeric_equal": 19,
+  "tables_byte_equal": 17,
+  "seasonal_byte_equal": true,
+  "all_commands_passed": true,
+  "original_inputs_changed": [],
+  "broken_report_links": []
+}

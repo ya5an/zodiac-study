@@ -1,0 +1,21 @@
+{
+  "old_cache_network_calls": 0,
+  "old_cache_consumer_error": "устаревший кеш EveryPolitician без person_id: перезапустите src/00_fetch_external.py --force",
+  "excluded_country_years": [
+    {
+      "Entity": "Belgium",
+      "Year": 1914
+    },
+    {
+      "Entity": "Belgium",
+      "Year": 1918
+    },
+    {
+      "Entity": "Scotland",
+      "Year": 2020
+    }
+  ],
+  "seasonal_frame_equals": true,
+  "strata_month_count_not_12": 0,
+  "monthly_nyears_differ_within_stratum": 0
+}

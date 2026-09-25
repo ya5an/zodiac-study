@@ -1,0 +1,105 @@
+{
+  "tolerance": {
+    "rtol": 1e-09,
+    "atol": 1e-12
+  },
+  "tables": [
+    {
+      "file": "anomaly_capricorn_by_country.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "anomaly_capricorn_by_decade.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "anomaly_engineers_monthly.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "anomaly_group_summary.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "boundary_discontinuity.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "date_mismatches.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "date_verification.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "exploratory_battery.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "h1_multinomial.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "h_rae.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "internal_baseline.csv",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "internal_baseline_no_athletes.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "primary_results.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "rae_decomposition.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "robustness.csv",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "seasonality_population_shape.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "sensitivity.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "triangulation.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "wikidata_monthly_oe.csv",
+      "byte_equal": true,
+      "numeric_equal": true
+    }
+  ],
+  "seasonal_byte_equal": true,
+  "changed_original_inputs": []
+}

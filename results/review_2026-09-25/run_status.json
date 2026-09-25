@@ -1,0 +1,67 @@
+[
+  {
+    "step": "tests",
+    "exit_code": 0,
+    "seconds": 3.23
+  },
+  {
+    "step": "05_clean_tracked_primary",
+    "exit_code": 0,
+    "seconds": 26.86
+  },
+  {
+    "step": "06_clean_tracked_robustness",
+    "exit_code": 0,
+    "seconds": 159.66
+  },
+  {
+    "step": "17_manifest_check",
+    "exit_code": 0,
+    "seconds": 2.86
+  },
+  {
+    "step": "02_fetch_controls",
+    "exit_code": 0,
+    "seconds": 1.89
+  },
+  {
+    "step": "08_verify_dates",
+    "exit_code": 0,
+    "seconds": 1.37
+  },
+  {
+    "step": "09_triangulation",
+    "exit_code": 0,
+    "seconds": 3.7
+  },
+  {
+    "step": "10_exploratory_battery",
+    "exit_code": 0,
+    "seconds": 30.93
+  },
+  {
+    "step": "11_anomaly_investigation",
+    "exit_code": 0,
+    "seconds": 34.55
+  },
+  {
+    "step": "12_seasonality_shape",
+    "exit_code": 0,
+    "seconds": 11.87
+  },
+  {
+    "step": "13_sensitivity",
+    "exit_code": 0,
+    "seconds": 95.26
+  },
+  {
+    "step": "14_internal_baseline",
+    "exit_code": 0,
+    "seconds": 69.03
+  },
+  {
+    "step": "18_boundary_discontinuity",
+    "exit_code": 0,
+    "seconds": 28.76
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "pantheon_person_2020.csv.bz2": {
+    "ok": true,
+    "sha256": "c32c2034bd9f7bbf12ad4f27ab1e381b41568a509b46484e417825f390503e99",
+    "seconds": 0.29192167497240007
+  },
+  "transfermarkt_players.csv": {
+    "ok": true,
+    "sha256": "3bfb1a6c7bf95eaebb7c9950499ad6499e0bb279a21ff3f97287379dc53c43e3",
+    "seconds": 2.4401136978995055
+  },
+  "everypolitician_countries.json": {
+    "ok": true,
+    "sha256": "368b46673874f492b73b1d90d20b7e7d222b10703d6b3063f6f3bade12fd0d25",
+    "seconds": 0.0936009909491986
+  },
+  "nobel_laureates.json": {
+    "ok": true,
+    "sha256": "354e74e82a1172cc1a00c6cdc8951fc00c199cc8306376105a6a0d04042c06dd",
+    "seconds": 0.3709694119170308
+  },
+  "everypolitician_persons.parquet": {
+    "ok": true,
+    "sha256": "2e65badf4cb800828a9521fa0e21e4519ad80413bc96761069940ec9004d128c",
+    "seconds": 69.42680825619027
+  }
+}
