@@ -28,13 +28,19 @@ from utils import SIGNS
 RESULTS = ROOT / "results"
 
 
-def run_h1(df: pd.DataFrame) -> dict:
+def h1_subset(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """Выборка H1: категории >= MIN_CATEGORY, страты страна×декада >= MIN_STRATUM."""
     cats = df["category_primary"].value_counts()
     cats = cats[cats >= MIN_CATEGORY].index.tolist()
     sub = df[df["category_primary"].isin(cats) & df["birth_country"].notna()]
     strata_sizes = sub.groupby(["birth_country", "decade"]).size()
     good = strata_sizes[strata_sizes >= MIN_STRATUM].index
     sub = sub.set_index(["birth_country", "decade"]).loc[good].reset_index()
+    return sub, cats
+
+
+def run_h1(df: pd.DataFrame) -> dict:
+    sub, cats = h1_subset(df)
 
     tables = []
     for _, g in sub.groupby(["birth_country", "decade"]):

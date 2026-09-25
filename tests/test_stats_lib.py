@@ -159,3 +159,57 @@ def test_expected_sign_var_scales_with_years():
     v10 = expected_sign_var(var_m, 10)
     assert (v1 > 0).all()
     assert v10.sum() == pytest.approx(v1.sum() / 10)
+
+
+def _simulate_sck(rng, beta, n_ck, alpha):
+    """Счёты S×C×K из logit P(s|c,k) = alpha[s,k] + beta[s,c]."""
+    eta = alpha[:, None, :] + beta[:, :, None]
+    prob = np.exp(eta) / np.exp(eta).sum(0, keepdims=True)
+    S, C, K = prob.shape
+    T = np.zeros((S, C, K))
+    for c in range(C):
+        for k in range(K):
+            T[:, c, k] = rng.multinomial(n_ck[c, k], prob[:, c, k])
+    return T
+
+
+def test_homogeneous_association_matches_statsmodels_mnlogit():
+    """IPF-подгонка = ММП мультиномиальной логит-модели с дамми страт."""
+    import statsmodels.api as sm
+    from stats_lib import homogeneous_association
+    rng = np.random.default_rng(1)
+    S, C, K = 3, 2, 4
+    beta = np.array([[0.3, -0.3], [0.0, 0.0], [-0.3, 0.3]])
+    T = _simulate_sck(rng, beta, rng.integers(80, 150, size=(C, K)),
+                      rng.normal(0, 0.3, size=(S, K)))
+    res = homogeneous_association(T)
+    rows = [(s, c, k) for s in range(S) for c in range(C) for k in range(K)
+            for _ in range(int(T[s, c, k]))]
+    y = np.array([r[0] for r in rows])
+    X = np.column_stack([np.array([r[1] for r in rows]) == 1] +
+                        [np.array([r[2] for r in rows]) == k for k in range(K)]).astype(float)
+    fit = sm.MNLogit(y, X).fit(disp=0, tol=1e-12, maxiter=500)
+    fit0 = sm.MNLogit(y, X[:, 1:]).fit(disp=0, tol=1e-12, maxiter=500)
+    assert res["lr"] == pytest.approx(2 * (fit.llf - fit0.llf), rel=1e-6)
+    # β знаков 1, 2 против знака 0 для категории 1 против категории 0
+    b = res["beta"]
+    contrast = (b[1:, 1] - b[1:, 0]) - (b[0, 1] - b[0, 0])
+    assert contrast == pytest.approx(fit.params[0], rel=1e-5)
+
+
+def test_homogeneous_association_recovers_beta_and_null():
+    from stats_lib import gcmh, homogeneous_association
+    rng = np.random.default_rng(2)
+    S, C, K = 12, 4, 30
+    n_ck = rng.integers(300, 900, size=(C, K))
+    alpha = rng.normal(0, 0.2, size=(S, K))
+    beta = np.zeros((S, C))
+    beta[0, 0], beta[0, 1] = 0.2, -0.2
+    beta -= beta.mean(0, keepdims=True) + beta.mean(1, keepdims=True) - beta.mean()
+    res = homogeneous_association(_simulate_sck(rng, beta, n_ck, alpha))
+    assert res["df"] == 33 and res["p"] < 1e-6
+    assert res["beta"][0, 0] == pytest.approx(beta[0, 0], abs=0.06)
+    null = _simulate_sck(rng, np.zeros((S, C)), n_ck, alpha)
+    r0 = homogeneous_association(null)
+    g = gcmh([null[:, :, k] for k in range(K)])
+    assert r0["lr"] == pytest.approx(g["stat"], rel=0.05)

@@ -104,6 +104,50 @@ def gcmh(tables: list[np.ndarray]) -> dict:
     return {"stat": stat, "df": dim, "p": p, "n_strata": len(tables)}
 
 
+def homogeneous_association(table: np.ndarray, tol: float = 1e-10,
+                            max_iter: int = 5000) -> dict:
+    """Мультиномиальная логит-модель знака на категорию с фиксированными эффектами
+    страты: logit P(s | c, k) = α_sk + β_sc. Для дискретных предикторов она
+    эквивалентна лог-линейной модели однородной ассоциации [SK][CK][SC] на таблице
+    счётов (Agresti, Categorical Data Analysis §8.6.2); подгонка — IPF.
+
+    table: массив S×C×K (знак × категория × страта).
+    LR-тест β = 0 — против условной независимости [SK][CK], df = (S-1)(C-1).
+    beta: условные лог-OR, центрированные по знакам и категориям (Σ_s β = Σ_c β = 0);
+          exp(β_sc) — во сколько раз шансы знака s в категории c отличаются от среднего,
+          внутри страты.
+    """
+    T = np.asarray(table, dtype=float)
+    m_sk, m_ck, m_sc = T.sum(1), T.sum(0), T.sum(2)
+    mu = np.ones_like(T)
+    for _ in range(max_iter):
+        mu *= np.divide(m_sk, mu.sum(1), out=np.zeros_like(m_sk), where=mu.sum(1) > 0)[:, None, :]
+        mu *= np.divide(m_ck, mu.sum(0), out=np.zeros_like(m_ck), where=mu.sum(0) > 0)[None, :, :]
+        fit_sc = mu.sum(2)
+        mu *= np.divide(m_sc, fit_sc, out=np.zeros_like(m_sc), where=fit_sc > 0)[:, :, None]
+        if np.max(np.abs(mu.sum(1) - m_sk)) < tol * max(1.0, m_sk.max()):
+            break
+    else:
+        raise RuntimeError("IPF не сошёлся")
+    n_k = T.sum((0, 1))
+    mu0 = np.divide(m_sk[:, None, :] * m_ck[None, :, :], n_k,
+                    out=np.zeros_like(T), where=n_k > 0)
+
+    def g2(fit):
+        pos = T > 0
+        return 2 * float(np.sum(T[pos] * np.log(T[pos] / fit[pos])))
+
+    S, C, _ = T.shape
+    lr = g2(mu0) - g2(mu)
+    df = (S - 1) * (C - 1)
+    full = np.all(mu > 0, axis=(0, 1))  # страты, где все клетки подогнаны > 0
+    L = np.log(mu[:, :, full])
+    L = L - L.mean(0, keepdims=True) - L.mean(1, keepdims=True) + L.mean((0, 1), keepdims=True)
+    beta = np.median(L, axis=2)  # в модели одинаково во всех стратах; медиана — от шума IPF
+    return {"lr": lr, "df": df, "p": float(stats.chi2.sf(lr, df)),
+            "beta": beta, "fitted": mu}
+
+
 def cramers_v(table: np.ndarray) -> float:
     chi2 = stats.chi2_contingency(table, correction=False)[0]
     n = table.sum()

@@ -9,6 +9,11 @@ S4  no_julian_risk  — исключены страны×годы с риско�
                       экс-СССР до 1918, Греция до 1923, Сербия до 1919, Болгария до 1916.
 S5  control_var     — CI H2–H4 с учётом неопределённости сезонного контроля
                       (межгодовая дисперсия / n лет).
+S6  h1_multinomial  — H1 мультиномиальной логистической регрессией знака на категорию
+                      с фиксированными эффектами страна×декада (обещание §1). Эффект —
+                      условные OR знак×категория внутри страт (в отличие от pooled V),
+                      95% CI — параметрический бутстреп; вердикт против SESOI по каждой
+                      паре. Детали: results/tables/h1_multinomial.csv.
 
 Во всех сценариях H2–H4 рядом с pooled-OR считается стратифицированный OR
 (or_strat: биномиальная модель с offset logit p контроля, stats_lib.offset_logit_or).
@@ -16,7 +21,7 @@ S5  control_var     — CI H2–H4 с учётом неопределённос�
 Все строки получают эквивалентностный вердикт против SESOI (OR 1.10):
 null_confirmed / effect / underpowered (см. stats_lib.equivalence_verdict).
 
-Выход: results/tables/sensitivity.csv
+Выход: results/tables/sensitivity.csv, results/tables/h1_multinomial.csv
 """
 
 import importlib
@@ -30,7 +35,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import control_sign_probs, control_sign_var, load_analysis_frame
-from stats_lib import equivalence_verdict, observed_vs_expected, offset_logit_or
+from stats_lib import (equivalence_verdict, homogeneous_association, observed_vs_expected,
+                       offset_logit_or)
+from utils import SIGNS
 
 primary = importlib.import_module("05_analysis_primary")
 
@@ -71,6 +78,56 @@ def h1_row(scenario, df):
     return {"scenario": scenario, "hypothesis": "H1_sign_x_category_CMH",
             "n": r["n"], "p": r["p"], "effect": r["cramers_v_pooled"],
             "effect_type": "cramers_v", "n_strata": r["n_strata"]}
+
+
+N_BOOT = 200
+
+
+def summary_verdict(verdicts: pd.Series) -> str:
+    """Сводный вердикт по всем парам: хотя бы один effect — effect; все в зоне
+    эквивалентности — null_confirmed; иначе underpowered."""
+    if (verdicts == "effect").any():
+        return "effect"
+    return "null_confirmed" if (verdicts == "null_confirmed").all() else "underpowered"
+
+
+def h1_multinomial(df):
+    """S6: условные OR знак×категория из мультиномиальной модели с FE страна×декада."""
+    sub, cats = primary.h1_subset(df)
+    strata = sub.groupby(["birth_country", "decade"]).ngroup().to_numpy()
+    s_idx = pd.Categorical(sub["sign"], categories=SIGNS).codes
+    c_idx = pd.Categorical(sub["category_primary"], categories=cats).codes
+    T = np.zeros((len(SIGNS), len(cats), strata.max() + 1))
+    np.add.at(T, (s_idx, c_idx, strata), 1)
+    res = homogeneous_association(T)
+
+    # параметрический бутстреп из подогнанной модели: счёты знаков в каждой
+    # клетке категория×страта ~ Multinomial(n_ck, μ_ck / n_ck)
+    rng = np.random.default_rng(20260925)
+    n_ck = T.sum(0)
+    has = n_ck > 0
+    pvals = np.moveaxis(res["fitted"], 0, -1)[has] / n_ck[has][:, None]
+    boot = []
+    for _ in range(N_BOOT):
+        Tb = np.zeros_like(T)
+        Tb_view = np.moveaxis(Tb, 0, -1)
+        Tb_view[has] = rng.multinomial(n_ck[has].astype(np.int64), pvals)
+        boot.append(homogeneous_association(Tb)["beta"])
+    boot = np.stack(boot)
+    lo, hi = np.percentile(boot, [2.5, 97.5], axis=0)
+
+    detail = pd.DataFrame([
+        {"sign": sg, "category": ct, "cond_or": np.exp(res["beta"][i, j]),
+         "ci_lo": np.exp(lo[i, j]), "ci_hi": np.exp(hi[i, j]),
+         "equivalence": equivalence_verdict(np.exp(lo[i, j]), np.exp(hi[i, j]))}
+        for i, sg in enumerate(SIGNS) for j, ct in enumerate(cats)])
+    extreme = detail.loc[(np.log(detail["cond_or"])).abs().idxmax()]
+    row = {"scenario": "S6_h1_multinomial", "hypothesis": "H1_sign_x_category_MNL_FE",
+           "n": len(sub), "p": res["p"], "effect": extreme["cond_or"],
+           "effect_type": "max_abs_cond_or", "ci_lo": extreme["ci_lo"],
+           "ci_hi": extreme["ci_hi"], "n_strata": T.shape[2],
+           "equivalence": summary_verdict(detail["equivalence"])}
+    return row, detail
 
 
 def group_rows(scenario, df, exclude_jan1=True, with_var=False):
@@ -126,6 +183,12 @@ def main() -> None:
     print("S5 control_var")
     rows += group_rows("S5_control_var", df, with_var=True)
 
+    # S6: мультиномиальная регрессия H1 с FE страна×декада
+    print("S6 h1_multinomial")
+    s6, detail = h1_multinomial(df)
+    rows.append(s6)
+    print(detail["equivalence"].value_counts().to_string())
+
     # Бейзлайн для сравнения: основная спецификация
     rows.append(h1_row("S0_baseline", df))
     rows += group_rows("S0_baseline", df)
@@ -133,6 +196,7 @@ def main() -> None:
     out = pd.DataFrame(rows)
     (ROOT / "results" / "tables").mkdir(parents=True, exist_ok=True)
     out.to_csv(ROOT / "results" / "tables" / "sensitivity.csv", index=False)
+    detail.to_csv(ROOT / "results" / "tables" / "h1_multinomial.csv", index=False)
     print(out.to_string(index=False))
 
 

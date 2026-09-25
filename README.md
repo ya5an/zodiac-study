@@ -59,7 +59,7 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python src/10_exploratory_battery.py  # 36 фольклорных пар (exploratory)
 .venv/bin/python src/11_anomaly_investigation.py  # расследование аномалий батареи (Козерог/инженеры и др.)
 .venv/bin/python src/12_seasonality_shape.py # форма сезонности: население (OWID) vs Wikidata
-.venv/bin/python src/13_sensitivity.py       # сенситивити S1-S5 (обещания пререга)
+.venv/bin/python src/13_sensitivity.py       # сенситивити S1-S6 (обещания пререга)
 .venv/bin/python src/14_internal_baseline.py # внутренний бейзлайн + RAE-декомпозиция
 .venv/bin/python src/15_julian_spotcheck.py  # спот-чек юлианского загрязнения (сеть, живая Википедия)
 .venv/bin/python src/16_taxonomy_validation.py  # валидация таксономии (100 QID)
