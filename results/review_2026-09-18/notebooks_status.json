@@ -1,0 +1,17 @@
+[
+  {
+    "notebook": "01_data_exploration",
+    "status": "passed",
+    "seconds": 2.5
+  },
+  {
+    "notebook": "03_report",
+    "status": "passed",
+    "seconds": 1.29
+  },
+  {
+    "notebook": "02_primary_analysis",
+    "status": "passed",
+    "seconds": 1.57
+  }
+]

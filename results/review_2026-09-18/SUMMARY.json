@@ -1,0 +1,18 @@
+{
+  "review": "REVIEW.md",
+  "tests_passed": 72,
+  "analysis_steps_passed": true,
+  "tables_reproduced": 22,
+  "tables_total": 22,
+  "table_byte_matches": 16,
+  "figures_byte_matches": 4,
+  "preparation_all_byte_equal": true,
+  "notebooks_passed": 3,
+  "permutations": 200,
+  "findings": {
+    "P1": 2,
+    "P2": 5
+  },
+  "original_inputs_changed": [],
+  "broken_review_links": []
+}

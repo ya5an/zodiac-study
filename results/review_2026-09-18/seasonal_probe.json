@@ -1,0 +1,117 @@
+{
+  "partial_country_years": [
+    {
+      "country": "Belgium",
+      "year": 1918,
+      "missing_months": [
+        "January"
+      ]
+    }
+  ],
+  "constant_daily_rate_counterexample": {
+    "year": 1918,
+    "february_full_year_share": 0.07671232876712329,
+    "february_missing_january_share": 0.08383233532934131,
+    "expected_full_year_share": 0.07671232876712329,
+    "actual_partial_year_share": 0.08383233532934131
+  },
+  "belgium_1910_decade_sensitivity": [
+    {
+      "month": 1,
+      "current_share": 0.07299846852297896,
+      "complete_years_only_share": 0.07376774457734185,
+      "current_n_years": 6,
+      "complete_n_years": 6
+    },
+    {
+      "month": 2,
+      "current_share": 0.10325019288141142,
+      "complete_years_only_share": 0.07113129993308154,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 3,
+      "current_share": 0.09065274899721167,
+      "complete_years_only_share": 0.07703433398588443,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 4,
+      "current_share": 0.07950414399869282,
+      "complete_years_only_share": 0.0743228531863918,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 5,
+      "current_share": 0.07700049026305095,
+      "complete_years_only_share": 0.07641120173222044,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 6,
+      "current_share": 0.07256841319806427,
+      "complete_years_only_share": 0.0743647918116824,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 7,
+      "current_share": 0.0725554515523944,
+      "complete_years_only_share": 0.07563925946600807,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 8,
+      "current_share": 0.07419623381016936,
+      "complete_years_only_share": 0.07908317202148367,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 9,
+      "current_share": 0.07685755005786554,
+      "complete_years_only_share": 0.08368183259936585,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 10,
+      "current_share": 0.08297791030439479,
+      "complete_years_only_share": 0.0917827681617066,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 11,
+      "current_share": 0.08616381361575799,
+      "complete_years_only_share": 0.0962145312578504,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    },
+    {
+      "month": 12,
+      "current_share": 0.11127458279800788,
+      "complete_years_only_share": 0.126566211266983,
+      "current_n_years": 7,
+      "complete_n_years": 6
+    }
+  ],
+  "sensitivity_caveat": "Dropping 1918 changes the composition of years as well as removing the incomplete year. Differences are not attributable solely to the missing January; this is not a corrected ground-truth baseline.",
+  "affected_belgium_1910_1919": {
+    "analytical_rows": 1908,
+    "h2_actor": 60,
+    "h3_military": 107,
+    "h4_music_art": 260,
+    "h3_sports": 501
+  },
+  "code_locations": [
+    "src/02_fetch_controls.py:52",
+    "src/02_fetch_controls.py:59",
+    "src/02_fetch_controls.py:60"
+  ]
+}

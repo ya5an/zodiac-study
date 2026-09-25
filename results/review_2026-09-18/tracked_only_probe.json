@@ -1,0 +1,11 @@
+{
+  "workdir": "/tmp/zodiac-tracked-only-poz2aes9",
+  "command": [
+    "python",
+    "src/05_analysis_primary.py"
+  ],
+  "exit_code": 1,
+  "seconds": 1.47,
+  "expected_missing_file": "data/raw/country_iso3.parquet",
+  "failure_confirmed": true
+}

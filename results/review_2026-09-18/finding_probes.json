@@ -1,0 +1,70 @@
+{
+  "mh_estimator_counterexample": {
+    "strata": [
+      {
+        "n": 100,
+        "obs": 10,
+        "p": 0.1
+      },
+      {
+        "n": 100,
+        "obs": 50,
+        "p": 0.1
+      }
+    ],
+    "project_or": 3.0000000000000004,
+    "canonical_mh_on_declared_2x2_tables": 3.857142857142857,
+    "note": "Comparison of point estimators, not a proposed control-sampling model."
+  },
+  "everypolitician_identity_loss": {
+    "distinct_input_people": 2,
+    "output_rows": 1,
+    "output_columns": [
+      "country",
+      "birth_date"
+    ]
+  },
+  "auxiliary_files_not_versioned": {
+    "data/raw/country_iso3.parquet": {
+      "exists_locally": true,
+      "tracked": false
+    },
+    "data/raw/country_continent.parquet": {
+      "exists_locally": true,
+      "tracked": false
+    },
+    "data/raw/pantheon_person_2020.csv.bz2": {
+      "exists_locally": true,
+      "tracked": false
+    },
+    "data/raw/nobel_laureates.json": {
+      "exists_locally": true,
+      "tracked": false
+    },
+    "data/raw/transfermarkt_players.csv": {
+      "exists_locally": true,
+      "tracked": false
+    },
+    "data/raw/everypolitician_countries.json": {
+      "exists_locally": true,
+      "tracked": false
+    }
+  },
+  "s5_relative_ci_width_increase_percent": {
+    "H2_Leo_actors": 0.2391510704022659,
+    "H3_Aries_military": 0.6993697686497047,
+    "H3_Aries_athletes": 0.6002614928448669,
+    "H4_Pisces_music_art": 0.8480421231615187
+  },
+  "exploratory_effect_outside_sesoi_band": {
+    "pair": "Capricorn_2",
+    "or": 0.8755,
+    "ci": [
+      0.8306,
+      0.9228
+    ],
+    "sesoi_lower": 0.9090909090909091,
+    "p_fdr": 2.478115317988998e-06,
+    "note": "Point estimate exceeds the two-sided threshold; CI crosses it."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "workdir": "/tmp/zodiac-reproduction-lmscs0oh",
+  "venv": "/tmp/zodiac-review-venv",
+  "commit": "9205566c2bf276afa7e24bf00e88a36cb63aad3e",
+  "python": "3.14.4",
+  "analysis_environment_overrides": {
+    "MPLBACKEND": "Agg",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1"
+  },
+  "input_mode": "Current working tree including pre-existing modifications; historical local raw snapshot; step15 live network",
+  "analysis_commands": [
+    "python -m pytest tests/ -q",
+    "python src/05_analysis_primary.py",
+    "python src/06_analysis_robustness.py",
+    "python src/08_verify_dates.py",
+    "python src/09_triangulation.py",
+    "python src/10_exploratory_battery.py",
+    "python src/11_anomaly_investigation.py",
+    "python src/12_seasonality_shape.py",
+    "python src/13_sensitivity.py",
+    "python src/14_internal_baseline.py",
+    "python src/16_taxonomy_validation.py",
+    "python src/18_boundary_discontinuity.py",
+    "python src/07_negative_controls.py"
+  ]
+}

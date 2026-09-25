@@ -1,0 +1,44 @@
+[
+  {
+    "file": "data/processed/dataset.parquet",
+    "expected": "401d9d814d86a29e8c507a88684af3921d77c7cf9df5409d8848e359cacb65e8",
+    "actual": "401d9d814d86a29e8c507a88684af3921d77c7cf9df5409d8848e359cacb65e8",
+    "match": true
+  },
+  {
+    "file": "data/processed/dataset_categorized.parquet",
+    "expected": "38a052f4fa61a60021c182f9895658a23bf965670f1cf1692c5823898e037b4c",
+    "actual": "38a052f4fa61a60021c182f9895658a23bf965670f1cf1692c5823898e037b4c",
+    "match": true
+  },
+  {
+    "file": "data/processed/occupation_taxonomy.csv",
+    "expected": "80b60a950559388a94c0814d6388f22276320fac3fecb3246fd2a32282110206",
+    "actual": "80b60a950559388a94c0814d6388f22276320fac3fecb3246fd2a32282110206",
+    "match": true
+  },
+  {
+    "file": "data/processed/seasonal_births.parquet",
+    "expected": "3db7d8419088cb1fa9b03324d23bd37075677b0c2aab01474326f5ad9ee4b30d",
+    "actual": "3db7d8419088cb1fa9b03324d23bd37075677b0c2aab01474326f5ad9ee4b30d",
+    "match": true
+  },
+  {
+    "file": "data/manual_occupation_map.csv",
+    "expected": "42376024abed7a2278375499f5f7846447e34350490dfdd7dee10e7bf6fae41f",
+    "actual": "42376024abed7a2278375499f5f7846447e34350490dfdd7dee10e7bf6fae41f",
+    "match": true
+  },
+  {
+    "file": "data/zodiac_profession_hypotheses.csv",
+    "expected": "1c3d1a1151ea5765957ca97e8108d404339283ee92d6b522e3314d8812be0921",
+    "actual": "1c3d1a1151ea5765957ca97e8108d404339283ee92d6b522e3314d8812be0921",
+    "match": true
+  },
+  {
+    "file": "PREREGISTRATION.md",
+    "expected": "8dbb8b9035bf8e36337d65799558afe5ec1169dc38ae15fd2d8f28d77ccbaca4",
+    "actual": "8dbb8b9035bf8e36337d65799558afe5ec1169dc38ae15fd2d8f28d77ccbaca4",
+    "match": true
+  }
+]

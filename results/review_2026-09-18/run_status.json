@@ -1,0 +1,67 @@
+[
+  {
+    "step": "tests",
+    "exit_code": 0,
+    "seconds": 1.32
+  },
+  {
+    "step": "05_analysis_primary",
+    "exit_code": 0,
+    "seconds": 22.98
+  },
+  {
+    "step": "06_analysis_robustness",
+    "exit_code": 0,
+    "seconds": 81.05
+  },
+  {
+    "step": "08_verify_dates",
+    "exit_code": 0,
+    "seconds": 1.49
+  },
+  {
+    "step": "09_triangulation",
+    "exit_code": 0,
+    "seconds": 3.83
+  },
+  {
+    "step": "10_exploratory_battery",
+    "exit_code": 0,
+    "seconds": 30.31
+  },
+  {
+    "step": "11_anomaly_investigation",
+    "exit_code": 0,
+    "seconds": 30.23
+  },
+  {
+    "step": "12_seasonality_shape",
+    "exit_code": 0,
+    "seconds": 9.27
+  },
+  {
+    "step": "13_sensitivity",
+    "exit_code": 0,
+    "seconds": 65.23
+  },
+  {
+    "step": "14_internal_baseline",
+    "exit_code": 0,
+    "seconds": 61.41
+  },
+  {
+    "step": "16_taxonomy_validation",
+    "exit_code": 0,
+    "seconds": 0.38
+  },
+  {
+    "step": "18_boundary_discontinuity",
+    "exit_code": 0,
+    "seconds": 14.36
+  },
+  {
+    "step": "07_negative_controls",
+    "exit_code": 0,
+    "seconds": 835.58
+  }
+]

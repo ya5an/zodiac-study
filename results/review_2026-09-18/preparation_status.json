@@ -1,0 +1,25 @@
+{
+  "workdir": "/tmp/zodiac-preparation-q2mvv7md",
+  "steps": [
+    {
+      "step": "01_fetch_wikidata",
+      "exit_code": 0,
+      "seconds": 2.51
+    },
+    {
+      "step": "02_fetch_controls",
+      "exit_code": 0,
+      "seconds": 0.46
+    },
+    {
+      "step": "03_clean_merge",
+      "exit_code": 0,
+      "seconds": 33.58
+    },
+    {
+      "step": "04_occupation_taxonomy",
+      "exit_code": 0,
+      "seconds": 35.61
+    }
+  ]
+}

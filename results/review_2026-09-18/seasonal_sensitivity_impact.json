@@ -1,0 +1,53 @@
+{
+  "scenario": "Exclude incomplete country-year Belgium 1918; sensitivity, not established corrected truth",
+  "rows": [
+    {
+      "hypothesis": "H2_Leo_actors",
+      "old_or": 0.9970052368537045,
+      "sensitivity_or": 0.9969793064489155,
+      "old_p": 0.7634228290856615,
+      "sensitivity_p": 0.7614333501421797,
+      "sensitivity_ci": [
+        0.9776724822206202,
+        1.0166673968666158
+      ],
+      "sensitivity_p_fdr": 0.7614333501421797
+    },
+    {
+      "hypothesis": "H3_Aries_military",
+      "old_or": 0.9742228532976303,
+      "sensitivity_or": 0.9747240415566865,
+      "old_p": 0.2878594692998093,
+      "sensitivity_p": 0.29745803837330875,
+      "sensitivity_ci": [
+        0.9284141296631352,
+        1.0233439225373806
+      ],
+      "sensitivity_p_fdr": 0.37182254796663594
+    },
+    {
+      "hypothesis": "H3_Aries_athletes",
+      "old_or": 1.0492240562744197,
+      "sensitivity_or": 1.0493693224138638,
+      "old_p": 4.103408302622223e-17,
+      "sensitivity_p": 3.336262592962487e-17,
+      "sensitivity_ci": [
+        1.037911619058616,
+        1.0609535095310876
+      ],
+      "sensitivity_p_fdr": 8.340656482406219e-17
+    },
+    {
+      "hypothesis": "H4_Pisces_music_art",
+      "old_or": 1.0190551018967366,
+      "sensitivity_or": 1.0194592729224017,
+      "old_p": 0.027449011174811022,
+      "sensitivity_p": 0.024360345155207595,
+      "sensitivity_ci": [
+        1.0026304582020935,
+        1.0365705536326204
+      ],
+      "sensitivity_p_fdr": 0.04060057525867933
+    }
+  ]
+}

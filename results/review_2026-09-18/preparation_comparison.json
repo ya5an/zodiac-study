@@ -1,0 +1,38 @@
+[
+  {
+    "file": "data/interim/wikidata_all.parquet",
+    "sha256_original": "7d8c08c93dfcb91cf7055c16b97ac17ae2c50fd376906f792005dc5efc4c7f12",
+    "sha256_rebuilt": "7d8c08c93dfcb91cf7055c16b97ac17ae2c50fd376906f792005dc5efc4c7f12",
+    "byte_equal": true
+  },
+  {
+    "file": "results/tables/data_quality.csv",
+    "sha256_original": "3503543fa84d2dd1201dd1a724370863bd975e0df28d206445ef3cadfcf343ac",
+    "sha256_rebuilt": "3503543fa84d2dd1201dd1a724370863bd975e0df28d206445ef3cadfcf343ac",
+    "byte_equal": true
+  },
+  {
+    "file": "data/processed/occupation_taxonomy.csv",
+    "sha256_original": "80b60a950559388a94c0814d6388f22276320fac3fecb3246fd2a32282110206",
+    "sha256_rebuilt": "80b60a950559388a94c0814d6388f22276320fac3fecb3246fd2a32282110206",
+    "byte_equal": true
+  },
+  {
+    "file": "data/processed/dataset.parquet",
+    "sha256_original": "401d9d814d86a29e8c507a88684af3921d77c7cf9df5409d8848e359cacb65e8",
+    "sha256_rebuilt": "401d9d814d86a29e8c507a88684af3921d77c7cf9df5409d8848e359cacb65e8",
+    "byte_equal": true
+  },
+  {
+    "file": "data/processed/seasonal_births.parquet",
+    "sha256_original": "3db7d8419088cb1fa9b03324d23bd37075677b0c2aab01474326f5ad9ee4b30d",
+    "sha256_rebuilt": "3db7d8419088cb1fa9b03324d23bd37075677b0c2aab01474326f5ad9ee4b30d",
+    "byte_equal": true
+  },
+  {
+    "file": "data/processed/dataset_categorized.parquet",
+    "sha256_original": "38a052f4fa61a60021c182f9895658a23bf965670f1cf1692c5823898e037b4c",
+    "sha256_rebuilt": "38a052f4fa61a60021c182f9895658a23bf965670f1cf1692c5823898e037b4c",
+    "byte_equal": true
+  }
+]

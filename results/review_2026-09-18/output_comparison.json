@@ -1,0 +1,250 @@
+{
+  "csv_tolerance": {
+    "rtol": 1e-10,
+    "atol": 1e-12
+  },
+  "tables": [
+    {
+      "file": "anomaly_capricorn_by_country.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 17,
+      "sha256_original": "d2826a73a59743a465642441397576e693b66cc7f28dc95691ac0da8ba8aca52",
+      "sha256_rerun": "d2826a73a59743a465642441397576e693b66cc7f28dc95691ac0da8ba8aca52",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "anomaly_capricorn_by_decade.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 9,
+      "sha256_original": "02ebd0e677453af86838bca2283c301341277280d52295837d96492239cf1ec3",
+      "sha256_rerun": "02ebd0e677453af86838bca2283c301341277280d52295837d96492239cf1ec3",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "anomaly_engineers_monthly.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 12,
+      "sha256_original": "1aa16b6d3b8d05feeb9948d5a683e5f5db38a95745709480785b44e023222dad",
+      "sha256_rerun": "1aa16b6d3b8d05feeb9948d5a683e5f5db38a95745709480785b44e023222dad",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "anomaly_group_summary.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 6,
+      "sha256_original": "432d692309e711eec0f0236b07080eb2f1c48196cd3646f84032f5a7944f8a45",
+      "sha256_rerun": "432d692309e711eec0f0236b07080eb2f1c48196cd3646f84032f5a7944f8a45",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "boundary_discontinuity.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 7,
+      "sha256_original": "7716175262f6a98fd6336479c0d14392da3ab6af57a8f4398af53b76c3722702",
+      "sha256_rerun": "7716175262f6a98fd6336479c0d14392da3ab6af57a8f4398af53b76c3722702",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "data_quality.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 4,
+      "sha256_original": "3503543fa84d2dd1201dd1a724370863bd975e0df28d206445ef3cadfcf343ac",
+      "sha256_rerun": "3503543fa84d2dd1201dd1a724370863bd975e0df28d206445ef3cadfcf343ac",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "date_mismatches.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 7,
+      "sha256_original": "32e9ba011af0d465654b044690bf56185307a0d0ebd62c435088077105a0a8ed",
+      "sha256_rerun": "32e9ba011af0d465654b044690bf56185307a0d0ebd62c435088077105a0a8ed",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "date_verification.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 1,
+      "sha256_original": "8409650c201cfa2d8eb68a3b9f882d9f85ede91a5014aaf942637f864548c033",
+      "sha256_rerun": "8409650c201cfa2d8eb68a3b9f882d9f85ede91a5014aaf942637f864548c033",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "exploratory_battery.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 36,
+      "sha256_original": "8ca3477040e0ae4522c3b593c177089a9e80c5fa16af0f5ce94b925e38f0a8f3",
+      "sha256_rerun": "8ca3477040e0ae4522c3b593c177089a9e80c5fa16af0f5ce94b925e38f0a8f3",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "h_rae.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 3,
+      "sha256_original": "2b420f6a4a1e440d1f0553cadcb23f2cee871131fec3bc79325d201c22d496a9",
+      "sha256_rerun": "2b420f6a4a1e440d1f0553cadcb23f2cee871131fec3bc79325d201c22d496a9",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "internal_baseline.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 35,
+      "sha256_original": "afcf0041d5479731298814ec547c97506bcc0cfc3f1b38b8f7d0ec169076774e",
+      "sha256_rerun": "f1deeddfaf14244bfc4e85ff7d18371b0653fefa46c8a9aad246145ad5a4f7d3",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "internal_baseline_no_athletes.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 2,
+      "sha256_original": "71bd39cb596f663a22e2ac680244079671062b7a078261ffed74d5cccbcc5b2d",
+      "sha256_rerun": "71bd39cb596f663a22e2ac680244079671062b7a078261ffed74d5cccbcc5b2d",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "julian_spotcheck.csv",
+      "reproduced": true,
+      "mode": "live_network",
+      "rows": 80,
+      "sha256_original": "fbffd83c4ed3104028f7c89b9f5a7988c2b3c9b6ac6882a8e00fedf09f8c9a63",
+      "sha256_rerun": "fbffd83c4ed3104028f7c89b9f5a7988c2b3c9b6ac6882a8e00fedf09f8c9a63",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "negative_controls.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 4,
+      "sha256_original": "c3dea412cdb6c6fdbf6a3845893eb020debe72624ac87585346b93a50f300547",
+      "sha256_rerun": "df79df412af8b452bd92a851225492e9e2bd486efe7470ab0cb8334563f8ed42",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "primary_results.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 5,
+      "sha256_original": "13b8eca45629b23408b692c1d581d0a056ea49f084c1ba8761fb8c543020e132",
+      "sha256_rerun": "5ff19a9af460d57fce994cab98f0c818208a3f428e2e4e3815a0fa349570176e",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "rae_decomposition.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 3,
+      "sha256_original": "188f6be7e57e5863c278bbf36844147a33d73a70c764dfcaff2cdd61aa1e8a0d",
+      "sha256_rerun": "f283f5028cbf05aefc42479aaacc3b0f2a173e05111c85cc1cbe9ab9a40382ca",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "robustness.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 11,
+      "sha256_original": "f041000e2fb5daf7cbc55a649f484299e278ce6998ee193fdd9488b16690913f",
+      "sha256_rerun": "b466a3b093fba612298dde69f852e12e715f2f002d9f1aae00d598319c46135f",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "seasonality_population_shape.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 18,
+      "sha256_original": "b7e23baf71133df41b8b527299e429d32773a4e7095ecce7255285240dd066cd",
+      "sha256_rerun": "b7e23baf71133df41b8b527299e429d32773a4e7095ecce7255285240dd066cd",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "sensitivity.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 25,
+      "sha256_original": "c9a6cd353d073eed6ed8d02b22e0b80388a6cfff7a8087a0b6605ffa37ede8f6",
+      "sha256_rerun": "aa57625ab77c09b92a07f9aaf9bb00eef1462b8e56873b544b465c6563ed9462",
+      "byte_equal": false,
+      "numeric_equal": true
+    },
+    {
+      "file": "taxonomy_validation.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 100,
+      "sha256_original": "715379e335db86d70df858d6d5e6686dc17f68718b5985a9e6b00258ff559adc",
+      "sha256_rerun": "715379e335db86d70df858d6d5e6686dc17f68718b5985a9e6b00258ff559adc",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "triangulation.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 7,
+      "sha256_original": "eaf81a0bfdc86949182e73793853840e260f2f422db74d76f07dd6b2d640c5f5",
+      "sha256_rerun": "eaf81a0bfdc86949182e73793853840e260f2f422db74d76f07dd6b2d640c5f5",
+      "byte_equal": true,
+      "numeric_equal": true
+    },
+    {
+      "file": "wikidata_monthly_oe.csv",
+      "reproduced": true,
+      "mode": "local_snapshot",
+      "rows": 12,
+      "sha256_original": "daf4e0cc981bc2e8ecfca7c97ea7fe3f856f837eaffc2aad034a1d7aa0acb389",
+      "sha256_rerun": "daf4e0cc981bc2e8ecfca7c97ea7fe3f856f837eaffc2aad034a1d7aa0acb389",
+      "byte_equal": true,
+      "numeric_equal": true
+    }
+  ],
+  "figures": [
+    {
+      "file": "H2_Leo_actors_obs_vs_exp.png",
+      "byte_equal": true,
+      "pixel_equal": true
+    },
+    {
+      "file": "H3_Aries_athletes_obs_vs_exp.png",
+      "byte_equal": true,
+      "pixel_equal": true
+    },
+    {
+      "file": "H3_Aries_military_obs_vs_exp.png",
+      "byte_equal": true,
+      "pixel_equal": true
+    },
+    {
+      "file": "H4_Pisces_music_art_obs_vs_exp.png",
+      "byte_equal": true,
+      "pixel_equal": true
+    }
+  ]
+}

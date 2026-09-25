@@ -1,0 +1,14 @@
+ M .gitignore
+ M CITATION.cff
+ M DATA_MANIFEST.md
+ M PREREGISTRATION.md
+ M README.md
+ M notebooks/02_primary_analysis.ipynb
+ M notebooks/03_report.ipynb
+ M results/REPORT.md
+ M results/html/02_primary_analysis.html
+ M results/html/03_report.html
+ M src/02_fetch_controls.py
+ M src/04_occupation_taxonomy.py
+ M src/06_analysis_robustness.py
+?? results/review_2026-09-18/
