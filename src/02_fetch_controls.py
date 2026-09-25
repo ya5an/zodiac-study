@@ -46,7 +46,29 @@ def fetch_owid(refresh: bool = False) -> pd.DataFrame:
     return pd.read_csv(io.BytesIO(r.content))
 
 
+MAX_MONTH_RATIO = 5.0
+
+
+def valid_years(df: pd.DataFrame) -> pd.Series:
+    """Маска пригодных страна×год. Доля месяца считается внутри года, поэтому год
+    без части месяцев подменил бы знаменатель (при пропуске января доля февраля
+    28/334 вместо 28/365). Исключаются:
+    - годы с пропущенными месяцами (в снимке 2026-07-11 — Belgium 1918);
+    - годы с неправдоподобной внутригодовой формой: max/min среднесуточного темпа
+      > MAX_MONTH_RATIO. Настоящая сезонность в снимке даёт ≤ 4.1 (Iceland 1883),
+      артефакты на краях пропусков HMD — ≥ 11 (Belgium 1914, 1918; Scotland 2020);
+      любой порог в (4.1, 11) исключает тот же набор.
+    """
+    complete = df[MONTHS].notna().all(axis=1)
+    ratio = df[MONTHS].max(axis=1) / df[MONTHS].min(axis=1)
+    return complete & (ratio <= MAX_MONTH_RATIO)
+
+
 def build_seasonal(df: pd.DataFrame) -> pd.DataFrame:
+    ok = valid_years(df)
+    for _, r in df.loc[~ok, ["Entity", "Year"]].iterrows():
+        print(f"  исключён год контроля: {r['Entity']} {r['Year']}")
+    df = df[ok]
     long = df.melt(
         id_vars=["Entity", "Code", "Year"],
         value_vars=MONTHS,

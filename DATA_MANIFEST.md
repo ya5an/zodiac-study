@@ -15,7 +15,7 @@
 | versioned | data/processed/dataset.parquet | 3077976 | шаг 03 | `401d9d814d86a29e8c507a88684af3921d77c7cf9df5409d8848e359cacb65e8` |
 | versioned | data/processed/dataset_categorized.parquet | 3077976 | шаг 04; вход анализа | `38a052f4fa61a60021c182f9895658a23bf965670f1cf1692c5823898e037b4c` |
 | versioned | data/processed/occupation_taxonomy.csv | 12872 | шаг 04; вход анализа | `80b60a950559388a94c0814d6388f22276320fac3fecb3246fd2a32282110206` |
-| versioned | data/processed/seasonal_births.parquet | 5064 | шаг 02; сезонный контроль | `3db7d8419088cb1fa9b03324d23bd37075677b0c2aab01474326f5ad9ee4b30d` |
+| versioned | data/processed/seasonal_births.parquet | 5064 | шаг 02; сезонный контроль | `ca8d9f00e3836545e683fd951d8f6f80be5ef529aa488d744649323513478d6f` |
 | versioned | data/reference/country_iso3.parquet | 275 | страна → ISO3 (анализ, шаг 15) | `0c3fd1b831f4f26a7b1cf8958ee59a209faa92f0c25d40bf46ac3e0789e95ab8` |
 | versioned | data/reference/country_continent.parquet | 278 | страна → континент (шаг 06) | `cf6ae620fab05b117267bdc37bb751eeff1ecbdf0bd65c541bf15d0e5042d72e` |
 | versioned | data/reference/owid_births_monthly.csv | 3979 | вход шага 02 | `ed5298d7d6e885acb7b3683cea44ef399d0c3bfaae155694435b69396f329c89` |
