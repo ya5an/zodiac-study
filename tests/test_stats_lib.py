@@ -80,24 +80,59 @@ def test_bh_fdr():
     assert adj == pytest.approx([0.02, 0.04, 0.04, 0.02])
 
 
-def test_mh_or_expected_agrees_with_pooled_on_homogeneous_strata():
-    from stats_lib import mh_or_expected
+def test_offset_or_equals_pooled_on_homogeneous_strata():
+    from stats_lib import offset_logit_or
     strata = [{"n": 1000, "obs": 120, "p": 0.08} for _ in range(5)]
-    res = mh_or_expected(strata)
+    res = offset_logit_or(strata)
     pooled = observed_vs_expected(strata)
-    assert res["or_mh"] == pytest.approx(pooled["odds_ratio"], rel=0.05)
+    assert res["or"] == pytest.approx(pooled["odds_ratio"], rel=1e-9)
 
 
-def test_mh_or_expected_resists_simpson():
+def test_offset_or_review_counterexample():
+    """Контрпример ревью 2026-09-18: общий p, obs 10/50 из 100. Прежняя функция
+    давала 3.0; ММП = MH = (60/140)/(0.1/0.9) = 3.857."""
+    from stats_lib import offset_logit_or
+    strata = [{"n": 100, "obs": 10, "p": 0.1}, {"n": 100, "obs": 50, "p": 0.1}]
+    assert offset_logit_or(strata)["or"] == pytest.approx(27 / 7, rel=1e-9)
+
+
+def test_offset_or_resists_simpson():
     """Pooled-OR искажается смесью страт с разной распространённостью знака,
-    MH — нет: в обеих стратах истинный OR = 1."""
-    from stats_lib import mh_or_expected
+    стратифицированная модель — нет: в обеих стратах истинный OR = 1."""
+    from stats_lib import offset_logit_or
     strata = [
         {"n": 10000, "obs": 2000, "p": 0.20},  # высокая p, большая страта
         {"n": 500, "obs": 25, "p": 0.05},      # низкая p, маленькая
     ]
-    res = mh_or_expected(strata)
-    assert res["or_mh"] == pytest.approx(1.0, abs=0.02)
+    assert offset_logit_or(strata)["or"] == pytest.approx(1.0, abs=1e-9)
+
+
+def test_offset_or_calibrated_on_sparse_strata():
+    """Под нулём на многих разреженных стратах (как H3a: сотни страт по 1-30 человек)
+    оценка несмещена, а 95% CI покрывает 1 примерно в 95% случаев. Прежняя
+    mh_or_expected здесь давала заметное смещение вниз и покрытие ~80%."""
+    from stats_lib import offset_logit_or
+    rng = np.random.default_rng(20260925)
+    n = rng.integers(1, 30, size=200)
+    p = rng.uniform(0.07, 0.10, size=200)
+    covered, logs = 0, []
+    for _ in range(1000):
+        obs = rng.binomial(n, p)
+        r = offset_logit_or([{"n": int(a), "obs": int(b), "p": float(c)}
+                             for a, b, c in zip(n, obs, p)])
+        covered += r["or_lo"] <= 1 <= r["or_hi"]
+        logs.append(np.log(r["or"]))
+    assert 0.93 <= covered / 1000 <= 0.97
+    assert abs(np.mean(logs)) < 0.01
+
+
+def test_offset_or_var_p_widens_ci_only():
+    from stats_lib import offset_logit_or
+    base = [{"n": 5000, "obs": 460, "p": 0.085}, {"n": 3000, "obs": 240, "p": 0.08}]
+    infl = [{**s, "var_p": 1e-5} for s in base]
+    a, b = offset_logit_or(base), offset_logit_or(infl)
+    assert a["or"] == pytest.approx(b["or"], rel=1e-12)
+    assert b["or_lo"] < a["or_lo"] and b["or_hi"] > a["or_hi"]
 
 
 def test_observed_vs_expected_var_p_widens_ci():

@@ -1,11 +1,11 @@
 """Статистическое ядро: обобщённый CMH, ожидаемые вероятности знаков из месячного
-контроля (на уровне дней, PREREGISTRATION §5-6), MH-тест наблюдаемое vs ожидаемое."""
+контроля (на уровне дней, PREREGISTRATION §5-6), тест и общий OR «наблюдаемое vs ожидаемое»."""
 
 import calendar
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from scipy import optimize, special, stats
 
 from utils import SIGNS, date_to_sign
 
@@ -137,32 +137,38 @@ def observed_vs_expected(strata: list[dict]) -> dict:
             "odds_ratio": float(orr), "or_ci_lo": float(lo), "or_ci_hi": float(hi)}
 
 
-def mh_or_expected(strata: list[dict]) -> dict:
-    """Mantel-Haenszel-стиль объединения стратных OR «наблюдаемое vs ожидаемое»
-    (инверсно-дисперсионно взвешенное среднее лог-OR; коррекция Холдейна 0.5
-    при нулевых клетках). Прямая реализация обещания PREREGISTRATION §6 —
-    в отличие от pooled-OR не подвержено парадоксу Симпсона.
+def offset_logit_or(strata: list[dict]) -> dict:
+    """Общий OR «наблюдаемое vs контроль» в биномиальной модели с offset:
+    obs_i ~ Bin(n_i, π_i), logit π_i = logit p_i + β, p_i — фиксированная
+    вероятность знака из контроля страты. Оценка β — ММП; стратификация
+    сохраняется (в отличие от pooled-OR, не подвержено парадоксу Симпсона).
+
+    Score-тест β=0 совпадает с observed_vs_expected, поэтому оценка, тест и CI
+    согласованы. var_p (неопределённость контроля) входит в sandwich-дисперсию
+    оценочного уравнения: Var U = Σ nπ(1-π) + Σ n² (∂π/∂p)² var_p, ∂π/∂p = π(1-π)/(p(1-p)).
+
+    Заменяет mh_or_expected (до v1.3): то было взвешенное среднее стратных лог-OR
+    с поправкой Холдейна, смещённое на разреженных стратах (не Mantel–Haenszel).
     """
-    logs, ws = [], []
-    for s in strata:
-        n, o, p = s["n"], s["obs"], s["p"]
-        e = n * p
-        if n < 2 or e <= 0 or e >= n:
-            continue
-        o_adj, corr = (o + 0.5, 1.0) if (o == 0 or o == n) else (o, 0.0)
-        n_adj = n + corr
-        log_or = np.log((o_adj / (n_adj - o_adj)) / (e / (n - e)))
-        # var(log odds) ≈ 1/(np(1-p)) по ожидаемым счётам
-        v = 1.0 / (n * p * (1 - p)) + s.get("var_p", 0.0) / (p * (1 - p)) ** 2
-        logs.append(log_or)
-        ws.append(1.0 / v)
-    if not ws:
-        return {"or_mh": np.nan, "or_mh_lo": np.nan, "or_mh_hi": np.nan, "n_strata": 0}
-    logs, ws = np.asarray(logs), np.asarray(ws)
-    m = float((logs * ws).sum() / ws.sum())
-    se = float(1.0 / np.sqrt(ws.sum()))
-    return {"or_mh": float(np.exp(m)), "or_mh_lo": float(np.exp(m - 1.96 * se)),
-            "or_mh_hi": float(np.exp(m + 1.96 * se)), "n_strata": int(len(ws))}
+    s = [x for x in strata if x["n"] > 0 and 0 < x["p"] < 1]
+    if not s:
+        return {"or": np.nan, "or_lo": np.nan, "or_hi": np.nan, "n_strata": 0}
+    n = np.array([x["n"] for x in s], dtype=float)
+    o = np.array([x["obs"] for x in s], dtype=float)
+    p = np.array([x["p"] for x in s], dtype=float)
+    var_p = np.array([x.get("var_p", 0.0) for x in s], dtype=float)
+    offset = special.logit(p)
+    if o.sum() == 0 or o.sum() == n.sum():  # МП-оценка на границе, β = ±∞
+        return {"or": np.nan, "or_lo": np.nan, "or_hi": np.nan, "n_strata": len(s)}
+    # U(β) = Σ(o - nπ) строго убывает по β: корень единственный
+    beta = optimize.brentq(lambda b: np.sum(o - n * special.expit(offset + b)), -20, 20,
+                           xtol=1e-14)
+    pi = special.expit(offset + beta)
+    info = np.sum(n * pi * (1 - pi))
+    var_u = info + np.sum(n ** 2 * (pi * (1 - pi) / (p * (1 - p))) ** 2 * var_p)
+    se = float(np.sqrt(var_u) / info)
+    return {"or": float(np.exp(beta)), "or_lo": float(np.exp(beta - 1.96 * se)),
+            "or_hi": float(np.exp(beta + 1.96 * se)), "n_strata": len(s)}
 
 
 def equivalence_verdict(ci_lo: float, ci_hi: float, sesoi: float = 1.10) -> str:

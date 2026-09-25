@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import control_sign_probs, load_analysis_frame
-from stats_lib import bh_fdr, equivalence_verdict, mh_or_expected, observed_vs_expected
+from stats_lib import bh_fdr, equivalence_verdict, observed_vs_expected, offset_logit_or
 
 battery_mod = importlib.import_module("10_exploratory_battery")
 
@@ -106,12 +106,12 @@ def rae_decomposition(df: pd.DataFrame) -> pd.DataFrame:
         if not strata:
             continue
         res = observed_vs_expected(strata)
-        mh = mh_or_expected(strata)
+        st = offset_logit_or(strata)
         rows.append({"subset": label, "n": res["n"], "obs": res["obs"],
                      "exp": round(res["exp"], 1), "z": round(res["z"], 2),
                      "p": res["p"], "or_pooled": res["odds_ratio"],
                      "ci_lo": res["or_ci_lo"], "ci_hi": res["or_ci_hi"],
-                     "or_mh": mh["or_mh"]})
+                     "or_strat": st["or"]})
         print(rows[-1])
     return pd.DataFrame(rows)
 

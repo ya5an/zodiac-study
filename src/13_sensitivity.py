@@ -8,7 +8,10 @@ S3  single_category — H1 только на людях с одной катег
 S4  no_julian_risk  — исключены страны×годы с риском немаркированных юлианских дат:
                       экс-СССР до 1918, Греция до 1923, Сербия до 1919, Болгария до 1916.
 S5  control_var     — CI H2–H4 с учётом неопределённости сезонного контроля
-                      (межгодовая дисперсия / n лет) + MH-OR вместо pooled-OR.
+                      (межгодовая дисперсия / n лет).
+
+Во всех сценариях H2–H4 рядом с pooled-OR считается стратифицированный OR
+(or_strat: биномиальная модель с offset logit p контроля, stats_lib.offset_logit_or).
 
 Все строки получают эквивалентностный вердикт против SESOI (OR 1.10):
 null_confirmed / effect / underpowered (см. stats_lib.equivalence_verdict).
@@ -27,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import control_sign_probs, control_sign_var, load_analysis_frame
-from stats_lib import equivalence_verdict, mh_or_expected, observed_vs_expected
+from stats_lib import equivalence_verdict, observed_vs_expected, offset_logit_or
 
 primary = importlib.import_module("05_analysis_primary")
 
@@ -77,15 +80,15 @@ def group_rows(scenario, df, exclude_jan1=True, with_var=False):
         if not strata:
             continue
         res = observed_vs_expected(strata)
-        mh = mh_or_expected(strata)
+        st = offset_logit_or(strata)
         rows.append({
             "scenario": scenario, "hypothesis": name, "n": res["n"], "p": res["p"],
             "effect": res["odds_ratio"], "effect_type": "or_pooled",
             "ci_lo": res["or_ci_lo"], "ci_hi": res["or_ci_hi"],
-            "or_mh": mh["or_mh"], "or_mh_lo": mh["or_mh_lo"], "or_mh_hi": mh["or_mh_hi"],
+            "or_strat": st["or"], "or_strat_lo": st["or_lo"], "or_strat_hi": st["or_hi"],
             "n_strata": len(strata),
             "equivalence": equivalence_verdict(res["or_ci_lo"], res["or_ci_hi"]),
-            "equivalence_mh": equivalence_verdict(mh["or_mh_lo"], mh["or_mh_hi"]),
+            "equivalence_strat": equivalence_verdict(st["or_lo"], st["or_hi"]),
         })
     return rows
 
