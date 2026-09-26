@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from scipy import optimize, stats
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -125,7 +125,16 @@ def nobel_independence() -> dict:
     df = pd.DataFrame(rows)
     tab = pd.crosstab(df["sign"], df["category"])
     chi2, p, dof, _ = stats.chi2_contingency(tab)
-    return {"n": len(df), "chi2": round(chi2, 2), "df": dof, "p": round(p, 4)}
+    # Незначимость ≠ эквивалентность: приближённая верхняя 95%-граница V по
+    # нецентральному χ² (λ = n·k·V²) и мощность при V = SESOI 0.05
+    n, k = len(df), min(tab.shape) - 1
+    lam = lambda v: n * k * v * v
+    v_hi = optimize.brentq(lambda v: stats.ncx2.cdf(chi2, dof, lam(v)) - 0.05, 1e-6, 1.0)
+    power = stats.ncx2.sf(stats.chi2.ppf(0.95, dof), dof, lam(0.05))
+    return {"n": n, "chi2": round(chi2, 2), "df": dof, "p": round(p, 4),
+            # сырое V при df=55 и n≈1000 смещено вверх (E χ² = df уже при нуле)
+            "cramers_v_bias_corr": round(float(np.sqrt(max(0.0, chi2 - dof) / (n * k))), 4),
+            "v_upper95": round(float(v_hi), 4), "power_at_v05": round(float(power), 3)}
 
 
 def load_everypolitician() -> pd.DataFrame:

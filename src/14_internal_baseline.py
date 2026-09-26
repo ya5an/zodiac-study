@@ -12,7 +12,12 @@ src/12_seasonality_shape.py) — внутренний бейзлайн от эт
 концентрируется в январских странах, заявление «H3b объясняется RAE» получает
 расчётное подтверждение.
 
-Выход: results/tables/internal_baseline.csv, results/tables/rae_decomposition.csv
+Разложение для H2–H4 и Козерог→инженеры: внешний контроль против внутреннего
+бейзлайна на тех же покрытых стратах и отдельно на непокрытых
+(matched_decomposition).
+
+Выход: results/tables/internal_baseline.csv, results/tables/rae_decomposition.csv,
+       results/tables/internal_vs_external_matched.csv
 """
 
 import importlib
@@ -116,6 +121,37 @@ def rae_decomposition(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def matched_decomposition(df: pd.DataFrame) -> pd.DataFrame:
+    """Разложение «внешний контроль vs внутренний бейзлайн» (ревью 2026-09-25):
+    внешний тест покрывает только страты с сезонным контролем, внутренний — все,
+    поэтому прямое сравнение смешивает замену контроля и состав выборки. Здесь
+    внутренний MH считается отдельно на тех же покрытых стратах и на непокрытых."""
+    keys = df[["iso3", "decade"]].drop_duplicates().dropna()
+    covered_keys = {(i, int(d)) for i, d in zip(keys["iso3"], keys["decade"])
+                    if control_sign_probs(i, int(d)) is not None}
+    covered = pd.Series([(i, int(d)) in covered_keys if isinstance(i, str) else False
+                         for i, d in zip(df["iso3"], df["decade"])], index=df.index)
+    groups = PRIMARY_GROUPS + [("battery_Capricorn_2_engineers", "Capricorn_2", "Capricorn")]
+    rows = []
+    for name, flag, sign in groups:
+        strata = []
+        for (iso3, decade), grp in df[covered & df[flag]].groupby(["iso3", "decade"]):
+            p = control_sign_probs(iso3, int(decade))
+            strata.append({"n": len(grp), "obs": int((grp["sign"] == sign).sum()),
+                           "p": float(p[sign])})
+        ext = observed_vs_expected(strata)
+        rows.append({"test": name, "comparison": "external_covered", "n_group": ext["n"],
+                     "or": ext["odds_ratio"], "ci_lo": ext["or_ci_lo"],
+                     "ci_hi": ext["or_ci_hi"], "p": ext["p"]})
+        for label, part in [("internal_covered", df[covered]),
+                            ("internal_uncovered", df[~covered]), ("internal_all", df)]:
+            r = mh_internal(part, flag, sign)
+            rows.append({"test": name, "comparison": label, "n_group": r["n_group"],
+                         "or": r["or_mh"], "ci_lo": r["ci_lo"], "ci_hi": r["ci_hi"],
+                         "p": r["p"]})
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     df = load_analysis_frame()
     print(f"аналитическая выборка: {len(df)}")
@@ -128,6 +164,10 @@ def main() -> None:
 
     rae = rae_decomposition(df)
     rae.to_csv(tables_dir / "rae_decomposition.csv", index=False)
+
+    dec = matched_decomposition(battery_mod.build_flags(df))
+    dec.to_csv(tables_dir / "internal_vs_external_matched.csv", index=False)
+    print(dec.to_string(index=False))
 
 
 if __name__ == "__main__":
