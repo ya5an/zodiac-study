@@ -18,6 +18,9 @@
       Проверяется 7 дат; CI не поправлены на множественность: для общего вывода
       «ни на одной границе нет скачка ≥ SESOI» поправка не нужна (intersection–
       union), для утверждения о скачке на отдельной дате она была бы нужна.
+   в) устойчивость (Amendment 7): та же модель на сетке SPEC_GRID — окна ±20/30/45
+      дней × линейный/квадратичный тренд; equivalence_all_specs — вердикт,
+      одинаковый во всех шести, иначе spec_sensitive.
    Дискриминирующий случай — спортсмены январских стран: астрология
    предсказывает ступеньку 21 марта (граница Овна), RAE — на отсечке
    (2 января; само 1 января исключено из выборки).
@@ -26,7 +29,7 @@
    янв-мар из-за RAE) искажают бейзлайн остальных групп. Пересчёт MH-OR
    Лев×актёры и Лев×политики с бейзлайном без спортсменов.
 
-Выходы: results/tables/boundary_discontinuity.csv,
+Выходы: results/tables/boundary_discontinuity.csv, results/tables/boundary_spec_grid.csv,
         results/tables/internal_baseline_no_athletes.csv
 """
 
@@ -79,10 +82,12 @@ def jump_curve(is_group: np.ndarray, doy: np.ndarray, half: int = 15) -> np.ndar
     return out
 
 
-def local_jump(is_group: np.ndarray, doy: np.ndarray, t0: int, bw: int = BANDWIDTH) -> dict:
+def local_jump(is_group: np.ndarray, doy: np.ndarray, t0: int, bw: int = BANDWIDTH,
+               degree: int = 1) -> dict:
     """Модель локального тренда и скачка на дневных счётах в окне [t0-bw, t0+bw-1]:
-    logit P(группа | день) = a + b·x + c·x·1[x≥0] + δ·1[x≥0], x = день − t0
-    (свои линейные наклоны по обе стороны, закольцовка через 31 декабря).
+    logit P(группа | день) = полином степени degree по x с отдельными
+    коэффициентами по обе стороны + δ·1[x≥0], x = день − t0 (degree=1:
+    a + b·x + c·x·1[x≥0] + δ·1[x≥0]; закольцовка через 31 декабря).
     δ — лог-OR скачка в день t0; SE умножается на √(Pearson χ²/df) — дневные
     счёты сверхдисперсны (округление дат в источниках)."""
     n_g = np.bincount(doy[is_group], minlength=366)[1:]
@@ -90,20 +95,45 @@ def local_jump(is_group: np.ndarray, doy: np.ndarray, t0: int, bw: int = BANDWID
     x = np.arange(-bw, bw)
     days = (t0 - 1 + x) % 365
     after = (x >= 0).astype(float)
-    X = np.column_stack([np.ones_like(x, dtype=float), x, x * after, after])
+    cols = [np.ones_like(x, dtype=float)]
+    for k in range(1, degree + 1):
+        cols += [x ** k, x ** k * after]
+    X = np.column_stack(cols + [after])
     y = np.column_stack([n_g[days], n_a[days] - n_g[days]])
     keep = n_a[days] > 0  # 1 января исключено из выборки
     fit = sm.GLM(y[keep], X[keep], family=sm.families.Binomial()).fit()
     scale = max(1.0, fit.pearson_chi2 / fit.df_resid)
-    d, se = float(fit.params[3]), float(fit.bse[3] * np.sqrt(scale))
+    d, se = float(fit.params[-1]), float(fit.bse[-1] * np.sqrt(scale))
     return {"jump_or": np.exp(d), "jump_ci_lo": np.exp(d - 1.96 * se),
             "jump_ci_hi": np.exp(d + 1.96 * se), "overdispersion": scale}
 
 
+# Сетка спецификаций (Amendment 7, задана после того, как ревью показало
+# чувствительность к окну и тренду): вердикт «ноль подтверждён»/«эффект» считается
+# устойчивым, только если он одинаков во всех шести.
+SPEC_GRID = [(bw, deg) for bw in (20, 30, 45) for deg in (1, 2)]
+
+
+def robust_verdict(verdicts: list[str]) -> str:
+    if all(v == "null_confirmed" for v in verdicts):
+        return "null_confirmed"
+    if all(v == "effect" for v in verdicts):
+        return "effect"
+    return "spec_sensitive"
+
+
 def boundary_rows(group: str, curve: np.ndarray, targets: list[tuple[str, int]],
-                  is_group: np.ndarray, doy: np.ndarray) -> list[dict]:
+                  is_group: np.ndarray, doy: np.ndarray, grid: list[dict]) -> list[dict]:
     rows = []
     for label, t in targets:
+        verdicts = []
+        for bw, deg in SPEC_GRID:
+            g = local_jump(is_group, doy, t, bw=bw, degree=deg)
+            v = equivalence_verdict(g["jump_ci_lo"], g["jump_ci_hi"])
+            verdicts.append(v)
+            grid.append({"group": group, "boundary": label, "bandwidth": bw,
+                         "trend_degree": deg, **{k: round(x, 4) for k, x in g.items()},
+                         "equivalence": v})
         j = curve[t - 1]
         rank = int((np.abs(curve) >= abs(j)).sum())
         lj = local_jump(is_group, doy, t)
@@ -113,7 +143,8 @@ def boundary_rows(group: str, curve: np.ndarray, targets: list[tuple[str, int]],
                      "pct_days_more_extreme": round(rank / 365 * 100, 1),
                      "curve_sd": round(float(curve.std()), 4),
                      **{k: round(v, 4) for k, v in lj.items()},
-                     "equivalence": equivalence_verdict(lj["jump_ci_lo"], lj["jump_ci_hi"])})
+                     "equivalence": equivalence_verdict(lj["jump_ci_lo"], lj["jump_ci_hi"]),
+                     "equivalence_all_specs": robust_verdict(verdicts)})
         print(f"  {group} | {label}: OR ступеньки {np.exp(j):.3f}, "
               f"топ-{rank}/365 ({rank / 365 * 100:.1f}% дней экстремальнее); "
               f"модель скачка {lj['jump_or']:.3f} [{lj['jump_ci_lo']:.3f}, {lj['jump_ci_hi']:.3f}]")
@@ -134,10 +165,10 @@ def main() -> None:
     print("== Тест разрывов (15-дневные окна, калибровка по 365 дням-разрезам) ==")
     leo = [("вход в Льва 23 июля", int(doy_nonleap(np.array([7]), np.array([23]))[0])),
            ("выход из Льва 23 августа", int(doy_nonleap(np.array([8]), np.array([23]))[0]))]
-    rows = []
+    rows, grid = [], []
     for group, flag in [("actors", "h2_actor"), ("politicians", "politician")]:
         g = d[flag].to_numpy()
-        rows += boundary_rows(group, jump_curve(g, dd), leo, g, dd)
+        rows += boundary_rows(group, jump_curve(g, dd), leo, g, dd, grid)
 
     jan1 = d[d["iso3"].notna() & ~d["iso3"].isin(list(ib_mod.NON_JAN_CUTOFF))]
     g_sp = jan1["h3_sports"].to_numpy()
@@ -146,8 +177,9 @@ def main() -> None:
                           [("отсечка 2 января", 2),
                            ("граница Овна 21 марта", int(doy_nonleap(np.array([3]), np.array([21]))[0])),
                            ("граница Рыб 19 февраля", int(doy_nonleap(np.array([2]), np.array([19]))[0]))],
-                          g_sp, dd_sp)
+                          g_sp, dd_sp, grid)
     pd.DataFrame(rows).to_csv(RESULTS / "boundary_discontinuity.csv", index=False)
+    pd.DataFrame(grid).to_csv(RESULTS / "boundary_spec_grid.csv", index=False)
 
     # 2. внутренний бейзлайн без спортсменов
     print("\n== Внутренний бейзлайн: с спортсменами vs без (Лев) ==")

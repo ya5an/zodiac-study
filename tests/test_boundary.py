@@ -70,3 +70,18 @@ def test_local_jump_detects_real_step():
     g, doy = _daily_sample(rng, lambda t: -2 + 0.2 * (t >= 200), per_day=4000)
     r = bd.local_jump(g, doy, 200)
     assert 1 < r["jump_ci_lo"] < np.exp(0.2) < r["jump_ci_hi"]
+
+
+def test_local_jump_quadratic_matches_linear_on_linear_data():
+    rng = np.random.default_rng(7)
+    g, doy = _daily_sample(rng, lambda t: -2 + 0.002 * t + 0.15 * (t >= 150), per_day=4000)
+    lin = bd.local_jump(g, doy, 150, bw=30, degree=1)
+    quad = bd.local_jump(g, doy, 150, bw=30, degree=2)
+    assert quad["jump_ci_lo"] < np.exp(0.15) < quad["jump_ci_hi"]
+    assert quad["jump_ci_hi"] - quad["jump_ci_lo"] > lin["jump_ci_hi"] - lin["jump_ci_lo"]
+
+
+def test_robust_verdict():
+    assert bd.robust_verdict(["null_confirmed"] * 6) == "null_confirmed"
+    assert bd.robust_verdict(["effect"] * 6) == "effect"
+    assert bd.robust_verdict(["null_confirmed"] * 5 + ["underpowered"]) == "spec_sensitive"
