@@ -100,9 +100,18 @@ def h1_multinomial(df):
     (stats_lib.pairwise_log_or). CI — одновременные (max-|t| по параметрическому
     бутстрепу), поэтому вердикт по всему семейству учитывает множественность;
     вердикт SESOI применяется к обычным OR, как в §6.
+
+    Два вида CI (Amendment 7): модельные (параметрический бутстреп, условно на
+    наблюдаемые страны) и кластерные — страны пересэмплируются с возвращением
+    целиком, со всеми своими стратами страна×декада, модель подгоняется заново.
+    Кластерные отвечают на вопрос, обобщается ли контраст на другие страны;
+    вердикт equivalence_cluster — по ним.
     """
     sub, cats = primary.h1_subset(df)
-    strata = sub.groupby(["birth_country", "decade"]).ngroup().to_numpy()
+    grouped = sub.groupby(["birth_country", "decade"])
+    strata = grouped.ngroup().to_numpy()
+    stratum_country = pd.factorize(
+        pd.Series(list(grouped.groups.keys())).str[0])[0]  # страна каждой страты
     s_idx = pd.Categorical(sub["sign"], categories=SIGNS).codes
     c_idx = pd.Categorical(sub["category_primary"], categories=cats).codes
     T = np.zeros((len(SIGNS), len(cats), strata.max() + 1))
@@ -126,16 +135,31 @@ def h1_multinomial(df):
     lo, hi, q = simultaneous_ci(est, boot)
     print(f"S6: {len(est)} контрастов, критическое значение max-|t| = {q:.2f}")
 
+    # кластерный бутстреп по странам
+    by_country = [np.flatnonzero(stratum_country == k) for k in range(stratum_country.max() + 1)]
+    cboot = []
+    for _ in range(N_BOOT):
+        pick = rng.integers(0, len(by_country), size=len(by_country))
+        cboot.append(homogeneous_association(T[:, :, np.concatenate([by_country[k] for k in pick])])["beta"])
+    cboot, _ = pairwise_log_or(np.stack(cboot))
+    ok = np.isfinite(cboot).all(axis=1)
+    clo, chi, cq = simultaneous_ci(est, cboot[ok])
+    print(f"S6 по странам: {len(by_country)} стран, {ok.sum()}/{N_BOOT} реплик, "
+          f"критическое значение {cq:.2f}")
+
     detail = pd.DataFrame([
         {"sign_a": SIGNS[s], "sign_b": SIGNS[t], "category_a": cats[c], "category_b": cats[d],
          "cond_or": np.exp(est[j]), "sim_ci_lo": np.exp(lo[j]), "sim_ci_hi": np.exp(hi[j]),
-         "equivalence": equivalence_verdict(np.exp(lo[j]), np.exp(hi[j]))}
+         "equivalence": equivalence_verdict(np.exp(lo[j]), np.exp(hi[j])),
+         "cluster_ci_lo": np.exp(clo[j]), "cluster_ci_hi": np.exp(chi[j]),
+         "equivalence_cluster": equivalence_verdict(np.exp(clo[j]), np.exp(chi[j]))}
         for j, (s, t, c, d) in enumerate(pairs)])
     # ориентация «OR ≥ 1» для читаемости: меняем местами знаки
     flip = detail["cond_or"] < 1
     detail.loc[flip, ["sign_a", "sign_b"]] = detail.loc[flip, ["sign_b", "sign_a"]].to_numpy()
-    detail.loc[flip, ["cond_or", "sim_ci_lo", "sim_ci_hi"]] = \
-        1 / detail.loc[flip, ["cond_or", "sim_ci_hi", "sim_ci_lo"]].to_numpy()
+    detail.loc[flip, ["cond_or", "sim_ci_lo", "sim_ci_hi", "cluster_ci_lo", "cluster_ci_hi"]] = \
+        1 / detail.loc[flip, ["cond_or", "sim_ci_hi", "sim_ci_lo",
+                              "cluster_ci_hi", "cluster_ci_lo"]].to_numpy()
     detail = detail.sort_values("cond_or", ascending=False).reset_index(drop=True)
     extreme = detail.iloc[0]
     row = {"scenario": "S6_h1_multinomial", "hypothesis": "H1_sign_x_category_MNL_FE",
@@ -143,7 +167,10 @@ def h1_multinomial(df):
            "effect_type": "max_pairwise_cond_or", "ci_lo": extreme["sim_ci_lo"],
            "ci_hi": extreme["sim_ci_hi"], "n_strata": T.shape[2],
            "equivalence": summary_verdict(detail["equivalence"])}
-    return row, detail
+    cluster_row = {**row, "scenario": "S6_h1_multinomial_country_cluster",
+                   "ci_lo": extreme["cluster_ci_lo"], "ci_hi": extreme["cluster_ci_hi"],
+                   "equivalence": summary_verdict(detail["equivalence_cluster"])}
+    return row, cluster_row, detail
 
 
 def group_rows(scenario, df, exclude_jan1=True, with_var=False):
@@ -201,9 +228,10 @@ def main() -> None:
 
     # S6: мультиномиальная регрессия H1 с FE страна×декада
     print("S6 h1_multinomial")
-    s6, detail = h1_multinomial(df)
-    rows.append(s6)
+    s6, s6_cluster, detail = h1_multinomial(df)
+    rows += [s6, s6_cluster]
     print(detail["equivalence"].value_counts().to_string())
+    print(detail["equivalence_cluster"].value_counts().to_string())
 
     # Бейзлайн для сравнения: основная спецификация
     rows.append(h1_row("S0_baseline", df))
