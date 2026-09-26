@@ -1,0 +1,39 @@
+{
+  "external_covered": {
+    "n": 25461,
+    "or": 0.8834413687192552
+  },
+  "internal_all": {
+    "n": 51470,
+    "n_informative": 51464,
+    "or": 0.9470646661212607,
+    "ci": [
+      0.9156457242124375,
+      0.9795616995720053
+    ]
+  },
+  "internal_covered": {
+    "n": 25461,
+    "n_informative": 25461,
+    "or": 0.899357346480426,
+    "ci": [
+      0.85593190791015,
+      0.9449859611416893
+    ]
+  },
+  "internal_uncovered": {
+    "n": 26009,
+    "n_informative": 26003,
+    "or": 0.9923564220801554,
+    "ci": [
+      0.9476102280731561,
+      1.039215533211512
+    ]
+  },
+  "realm_counts": {
+    "Q29999:citizenship_proxy": 11047,
+    "Q29999:place_of_birth": 538,
+    "Q756617:citizenship_proxy": 8223,
+    "Q756617:place_of_birth": 617
+  }
+}

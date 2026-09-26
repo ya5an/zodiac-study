@@ -1,0 +1,16 @@
+{
+  "nobel_claim_current": [
+    [
+      15,
+      "Transfermarkt реплицирует RAE (Англия +33%, Япония +30%) и «эффект Овна» как следствие отсечек; Nobel API и EveryPolitician реплицируют нули — результаты не артефакты Wikidata."
+    ]
+  ],
+  "nobel_claim_present_in_v15": true,
+  "engineers_plot_n": 25461,
+  "nobel_table": {
+    "n": 968.0,
+    "p": 0.4642,
+    "v_upper95": 0.0673,
+    "power_at_v05": 0.295
+  }
+}

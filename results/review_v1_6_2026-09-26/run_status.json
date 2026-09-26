@@ -1,0 +1,42 @@
+{
+  "tests": {
+    "returncode": 0,
+    "seconds": 5.55
+  },
+  "manifest": {
+    "returncode": 0,
+    "seconds": 0.28
+  },
+  "05_analysis_primary": {
+    "returncode": 0,
+    "seconds": 41.25
+  },
+  "06_analysis_robustness": {
+    "returncode": 0,
+    "seconds": 161.69
+  },
+  "10_exploratory_battery": {
+    "returncode": 0,
+    "seconds": 32.25
+  },
+  "11_anomaly_investigation": {
+    "returncode": 0,
+    "seconds": 32.05
+  },
+  "12_seasonality_shape": {
+    "returncode": 0,
+    "seconds": 9.95
+  },
+  "13_sensitivity": {
+    "returncode": 0,
+    "seconds": 98.35
+  },
+  "14_internal_baseline": {
+    "returncode": 0,
+    "seconds": 97.25
+  },
+  "18_boundary_discontinuity": {
+    "returncode": 0,
+    "seconds": 14.91
+  }
+}

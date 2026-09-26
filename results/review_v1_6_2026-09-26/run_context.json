@@ -1,0 +1,14 @@
+{
+  "head": "48aa62673d2e6d54041c6e821648b796b0d07ed2",
+  "python": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+  "packages": {
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scipy": "1.18.0",
+    "statsmodels": "0.14.6",
+    "pyarrow": "25.0.0",
+    "pytest": "9.1.1",
+    "nbconvert": "7.17.1"
+  },
+  "isolated_workdir": "/tmp/zodiac-v16-check-20260926"
+}
