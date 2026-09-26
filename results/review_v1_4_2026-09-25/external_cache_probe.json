@@ -1,0 +1,26 @@
+{
+  "old_cache_rebuilt": {
+    "network_calls": 1,
+    "rows": [
+      {
+        "country": "France",
+        "person_id": "a",
+        "birth_date": "1950-07-23"
+      },
+      {
+        "country": "France",
+        "person_id": "b",
+        "birth_date": "1950-07-23"
+      }
+    ],
+    "expected_hash_matches": true
+  },
+  "valid_cache_network_calls": 0,
+  "unexpected_build_rejected": "everypolitician_persons.parquet: \u0441\u0431\u043e\u0440\u043a\u0430 \u043d\u0435 \u0441\u043e\u0432\u043f\u0430\u043b\u0430 \u0441 \u043c\u0430\u043d\u0438\u0444\u0435\u0441\u0442\u043e\u043c (\u0434\u0440\u0443\u0433\u0430\u044f \u0432\u0435\u0440\u0441\u0438\u044f pandas/pyarrow \u0438\u043b\u0438 \u0438\u0437\u043c\u0435\u043d\u0438\u043b\u0438\u0441\u044c \u0438\u0441\u0445\u043e\u0434\u043d\u0438\u043a\u0438)",
+  "pinned_index": {
+    "url": "https://raw.githubusercontent.com/everypolitician/everypolitician-data/e6dc9b4adcd34af74aa9199bb98b2f43787d0b74/countries.json",
+    "sha256": "368b46673874f492b73b1d90d20b7e7d222b10703d6b3063f6f3bade12fd0d25",
+    "expected_matches": true
+  },
+  "real_existing_persons_cache_hash_matches": true
+}

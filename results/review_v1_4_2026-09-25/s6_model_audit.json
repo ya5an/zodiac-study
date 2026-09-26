@@ -1,0 +1,43 @@
+{
+  "n": 2247705,
+  "strata": 843,
+  "categories": [
+    "SPORTS",
+    "INSTITUTIONS",
+    "ARTS",
+    "HUMANITIES",
+    "SCIENCE & TECHNOLOGY",
+    "BUSINESS & LAW",
+    "PUBLIC FIGURE",
+    "EXPLORATION"
+  ],
+  "base_effects": {
+    "SCIENCE & TECHNOLOGY": 1.16454914939619,
+    "ARTS": 1.1514960053643701
+  },
+  "gof_observed_deviance": 65455.424361633646,
+  "diagnostic_scope": "Post-hoc model adequacy and country influence; no confirmatory inference.",
+  "gof_bootstrap": {
+    "repetitions": 200,
+    "mean_deviance": 61781.40345639435,
+    "range": [
+      60866.96865800194,
+      62530.6773552879
+    ],
+    "exceedances": 0,
+    "monte_carlo_p_plus_one": 0.004975124378109453
+  },
+  "leave_country_out": {
+    "countries": 129,
+    "or_ranges": {
+      "SCIENCE & TECHNOLOGY": [
+        1.1532233941006373,
+        1.1912395770531559
+      ],
+      "ARTS": [
+        1.140853479808887,
+        1.1883533266767843
+      ]
+    }
+  }
+}

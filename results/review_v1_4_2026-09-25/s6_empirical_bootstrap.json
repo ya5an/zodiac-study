@@ -1,0 +1,33 @@
+{
+  "repetitions": 1000,
+  "countries": 129,
+  "critical_value": 4.080254114803547,
+  "sampling_assumption": "Fixed category-stratum sizes; empirical sign probabilities; exploratory sensitivity only.",
+  "verdict_counts": {
+    "underpowered": 1152,
+    "null_confirmed": 694,
+    "effect": 2
+  },
+  "original_two_effects": [
+    {
+      "sign_a": "Aquarius",
+      "sign_b": "Gemini",
+      "category_a": "SPORTS",
+      "category_b": "ARTS",
+      "or": 1.1514960053643701,
+      "sim_ci_lo": 1.105482741451314,
+      "sim_ci_hi": 1.199424469195566,
+      "equivalence": "effect"
+    },
+    {
+      "sign_a": "Aquarius",
+      "sign_b": "Gemini",
+      "category_a": "SPORTS",
+      "category_b": "SCIENCE & TECHNOLOGY",
+      "or": 1.16454914939619,
+      "sim_ci_lo": 1.1066859978290067,
+      "sim_ci_hi": 1.225437679721083,
+      "equivalence": "effect"
+    }
+  ]
+}

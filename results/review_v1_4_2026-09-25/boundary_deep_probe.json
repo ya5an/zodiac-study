@@ -1,0 +1,660 @@
+{
+  "actors_204": [
+    {
+      "bandwidth": 15,
+      "degree": 1,
+      "odds_ratio": 1.0446117385122777,
+      "ci_normal": [
+        0.9717030170906814,
+        1.1229909396646536
+      ],
+      "ci_t": [
+        0.9682825159695816,
+        1.1269579551841493
+      ],
+      "verdict_normal": "underpowered",
+      "verdict_t": "underpowered",
+      "pearson_scale": 1.4115180960686624,
+      "residual_df": 26,
+      "residual_ljung_box_lag3_p": 0.20231862633105724
+    },
+    {
+      "bandwidth": 20,
+      "degree": 1,
+      "odds_ratio": 1.0570993464258873,
+      "ci_normal": [
+        0.9915581239859571,
+        1.126972792802073
+      ],
+      "ci_t": [
+        0.989355645918649,
+        1.1294816306187256
+      ],
+      "verdict_normal": "underpowered",
+      "verdict_t": "underpowered",
+      "pearson_scale": 1.4748456290600451,
+      "residual_df": 36,
+      "residual_ljung_box_lag3_p": 0.7964579050879009
+    },
+    {
+      "bandwidth": 25,
+      "degree": 1,
+      "odds_ratio": 1.0204619842043892,
+      "ci_normal": [
+        0.9612128147929887,
+        1.0833632731276344
+      ],
+      "ci_t": [
+        0.9596624215404006,
+        1.085113512660889
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.6148258268442561,
+      "residual_df": 46,
+      "residual_ljung_box_lag3_p": 0.7972855993271444
+    },
+    {
+      "bandwidth": 30,
+      "degree": 1,
+      "odds_ratio": 1.0117431825709309,
+      "ci_normal": [
+        0.9606954248308762,
+        1.0655034270189825
+      ],
+      "ci_t": [
+        0.9595987579682949,
+        1.0667211258651677
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.448807568222643,
+      "residual_df": 56,
+      "residual_ljung_box_lag3_p": 0.728205062503019
+    },
+    {
+      "bandwidth": 30,
+      "degree": 2,
+      "odds_ratio": 1.0536557447638895,
+      "ci_normal": [
+        0.9756155264405516,
+        1.1379384587332058
+      ],
+      "ci_t": [
+        0.9738979794325381,
+        1.1399453042512953
+      ],
+      "verdict_normal": "underpowered",
+      "verdict_t": "underpowered",
+      "pearson_scale": 1.4138199502869169,
+      "residual_df": 54,
+      "residual_ljung_box_lag3_p": 0.32432691273586317,
+      "quadratic_terms_F": 1.6630459350447173,
+      "quadratic_terms_p": 0.19912164027469262
+    }
+  ],
+  "actors_235": [
+    {
+      "bandwidth": 15,
+      "degree": 1,
+      "odds_ratio": 0.9453807942778909,
+      "ci_normal": [
+        0.8896132828177218,
+        1.0046442240146056
+      ],
+      "ci_t": [
+        0.88698089767287,
+        1.007625810808747
+      ],
+      "verdict_normal": "underpowered",
+      "verdict_t": "underpowered",
+      "pearson_scale": 1.0,
+      "residual_df": 26,
+      "residual_ljung_box_lag3_p": 0.3429885475752989
+    },
+    {
+      "bandwidth": 20,
+      "degree": 1,
+      "odds_ratio": 0.9532920393663318,
+      "ci_normal": [
+        0.9044377064677559,
+        1.00478530010471
+      ],
+      "ci_t": [
+        0.9027861808401909,
+        1.0066234193720864
+      ],
+      "verdict_normal": "underpowered",
+      "verdict_t": "underpowered",
+      "pearson_scale": 1.0,
+      "residual_df": 36,
+      "residual_ljung_box_lag3_p": 0.4208877385761649
+    },
+    {
+      "bandwidth": 25,
+      "degree": 1,
+      "odds_ratio": 0.9563273984924666,
+      "ci_normal": [
+        0.9123541239230916,
+        1.0024200791407436
+      ],
+      "ci_t": [
+        0.9111958406779673,
+        1.0036943237437268
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.0,
+      "residual_df": 46,
+      "residual_ljung_box_lag3_p": 0.6642274037616696
+    },
+    {
+      "bandwidth": 30,
+      "degree": 1,
+      "odds_ratio": 0.9763712411036427,
+      "ci_normal": [
+        0.9320814969801174,
+        1.0227655023116535
+      ],
+      "ci_t": [
+        0.9311273877688205,
+        1.0238135114235867
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.1687532251771484,
+      "residual_df": 56,
+      "residual_ljung_box_lag3_p": 0.6222845802238941
+    },
+    {
+      "bandwidth": 30,
+      "degree": 2,
+      "odds_ratio": 0.9297172614875212,
+      "ci_normal": [
+        0.8707472987272248,
+        0.9926808702953378
+      ],
+      "ci_t": [
+        0.8694417656331564,
+        0.9941714563003421
+      ],
+      "verdict_normal": "underpowered",
+      "verdict_t": "underpowered",
+      "pearson_scale": 1.0317204060911,
+      "residual_df": 54,
+      "residual_ljung_box_lag3_p": 0.2658220114334334,
+      "quadratic_terms_F": 4.687114023116856,
+      "quadratic_terms_p": 0.01327361123149195
+    }
+  ],
+  "politicians_204": [
+    {
+      "bandwidth": 15,
+      "degree": 1,
+      "odds_ratio": 0.9823281639273248,
+      "ci_normal": [
+        0.9291675623080671,
+        1.0385302509353982
+      ],
+      "ci_t": [
+        0.9266513629368845,
+        1.0413502426484365
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.5307049651465015,
+      "residual_df": 26,
+      "residual_ljung_box_lag3_p": 0.3378871012301493
+    },
+    {
+      "bandwidth": 20,
+      "degree": 1,
+      "odds_ratio": 0.9786795887501271,
+      "ci_normal": [
+        0.9360345080536613,
+        1.0232675496416719
+      ],
+      "ci_t": [
+        0.9345868186067918,
+        1.0248526069134496
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.3192432321139003,
+      "residual_df": 36,
+      "residual_ljung_box_lag3_p": 0.2379410929306498
+    },
+    {
+      "bandwidth": 25,
+      "degree": 1,
+      "odds_ratio": 0.9782409453527362,
+      "ci_normal": [
+        0.9371444929157028,
+        1.0211395941593546
+      ],
+      "ci_t": [
+        0.936059658785306,
+        1.0223230305709625
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.5394176020657284,
+      "residual_df": 46,
+      "residual_ljung_box_lag3_p": 0.12785541620050436
+    },
+    {
+      "bandwidth": 30,
+      "degree": 1,
+      "odds_ratio": 0.9642704483122922,
+      "ci_normal": [
+        0.9260484134681767,
+        1.004070072326021
+      ],
+      "ci_t": [
+        0.925222480672509,
+        1.0049663912322366
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.6444518603461336,
+      "residual_df": 56,
+      "residual_ljung_box_lag3_p": 0.6610489653671237
+    },
+    {
+      "bandwidth": 30,
+      "degree": 2,
+      "odds_ratio": 1.0012083316935985,
+      "ci_normal": [
+        0.9452323895870786,
+        1.0604991264535288
+      ],
+      "ci_t": [
+        0.9439880112268909,
+        1.0618970914152253
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.445680963919383,
+      "residual_df": 54,
+      "residual_ljung_box_lag3_p": 0.23838348770308201,
+      "quadratic_terms_F": 4.815261679119729,
+      "quadratic_terms_p": 0.011903183863563314
+    }
+  ],
+  "politicians_235": [
+    {
+      "bandwidth": 15,
+      "degree": 1,
+      "odds_ratio": 0.9716429237309694,
+      "ci_normal": [
+        0.920559118566488,
+        1.0255614791004637
+      ],
+      "ci_t": [
+        0.9181391337376449,
+        1.0282646023301267
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.4434591081214987,
+      "residual_df": 26,
+      "residual_ljung_box_lag3_p": 0.7401973281935734
+    },
+    {
+      "bandwidth": 20,
+      "degree": 1,
+      "odds_ratio": 0.9703151162152861,
+      "ci_normal": [
+        0.9242495021314369,
+        1.0186766912880547
+      ],
+      "ci_t": [
+        0.9226890222725953,
+        1.020399508424766
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.5693213355068356,
+      "residual_df": 36,
+      "residual_ljung_box_lag3_p": 0.2184447854973282
+    },
+    {
+      "bandwidth": 25,
+      "degree": 1,
+      "odds_ratio": 0.9551347153696957,
+      "ci_normal": [
+        0.9122904894341746,
+        0.9999910500767908
+      ],
+      "ci_t": [
+        0.9111612579180931,
+        1.0012303712175141
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.7507370641784135,
+      "residual_df": 46,
+      "residual_ljung_box_lag3_p": 0.2288025563731039
+    },
+    {
+      "bandwidth": 30,
+      "degree": 1,
+      "odds_ratio": 0.9471792652320864,
+      "ci_normal": [
+        0.9096806499558817,
+        0.9862236385143573
+      ],
+      "ci_t": [
+        0.9088703283411506,
+        0.987102926028018
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "underpowered",
+      "pearson_scale": 1.6325683071493826,
+      "residual_df": 56,
+      "residual_ljung_box_lag3_p": 0.4368260358985434
+    },
+    {
+      "bandwidth": 30,
+      "degree": 2,
+      "odds_ratio": 0.9851012648919718,
+      "ci_normal": [
+        0.9271904426266625,
+        1.046629103879265
+      ],
+      "ci_t": [
+        0.9259050789284233,
+        1.0480820595723086
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.6043599631975938,
+      "residual_df": 54,
+      "residual_ljung_box_lag3_p": 0.2679755727775961,
+      "quadratic_terms_F": 1.4792087293191245,
+      "quadratic_terms_p": 0.23690151023069023
+    }
+  ],
+  "athletes_jan_2": [
+    {
+      "bandwidth": 15,
+      "degree": 1,
+      "odds_ratio": 1.2838126989262664,
+      "ci_normal": [
+        1.1932315638836766,
+        1.3812700701278282
+      ],
+      "ci_t": [
+        1.1888058735606768,
+        1.3864122667797545
+      ],
+      "verdict_normal": "effect",
+      "verdict_t": "effect",
+      "pearson_scale": 2.33753089543222,
+      "residual_df": 25,
+      "residual_ljung_box_lag3_p": 0.05856433878024108
+    },
+    {
+      "bandwidth": 20,
+      "degree": 1,
+      "odds_ratio": 1.2762218590174594,
+      "ci_normal": [
+        1.2000682096173882,
+        1.357208048993535
+      ],
+      "ci_t": [
+        1.1974300846373283,
+        1.3601981897150057
+      ],
+      "verdict_normal": "effect",
+      "verdict_t": "effect",
+      "pearson_scale": 2.3168638782025086,
+      "residual_df": 35,
+      "residual_ljung_box_lag3_p": 0.3010260406894299
+    },
+    {
+      "bandwidth": 25,
+      "degree": 1,
+      "odds_ratio": 1.2727080624430858,
+      "ci_normal": [
+        1.2117974657554371,
+        1.3366803100201696
+      ],
+      "ci_t": [
+        1.2101581054223316,
+        1.338491065712729
+      ],
+      "verdict_normal": "effect",
+      "verdict_t": "effect",
+      "pearson_scale": 1.8932691296993076,
+      "residual_df": 45,
+      "residual_ljung_box_lag3_p": 0.30511132409828834
+    },
+    {
+      "bandwidth": 30,
+      "degree": 1,
+      "odds_ratio": 1.2561951881203817,
+      "ci_normal": [
+        1.203082360436262,
+        1.3116528032915191
+      ],
+      "ci_t": [
+        1.2019149800643745,
+        1.3129267683911234
+      ],
+      "verdict_normal": "effect",
+      "verdict_t": "effect",
+      "pearson_scale": 1.7922689379551844,
+      "residual_df": 55,
+      "residual_ljung_box_lag3_p": 0.20568611042387527
+    },
+    {
+      "bandwidth": 30,
+      "degree": 2,
+      "odds_ratio": 1.3006456123961514,
+      "ci_normal": [
+        1.2138268634818656,
+        1.3936740567701507
+      ],
+      "ci_t": [
+        1.2118712952075068,
+        1.3959229958951176
+      ],
+      "verdict_normal": "effect",
+      "verdict_t": "effect",
+      "pearson_scale": 1.7974187968096988,
+      "residual_df": 53,
+      "residual_ljung_box_lag3_p": 0.1561872918417067,
+      "quadratic_terms_F": 0.9609186932744673,
+      "quadratic_terms_p": 0.389104728876986
+    }
+  ],
+  "athletes_jan_80": [
+    {
+      "bandwidth": 15,
+      "degree": 1,
+      "odds_ratio": 1.0215941443760572,
+      "ci_normal": [
+        0.968035541476733,
+        1.0781159896581474
+      ],
+      "ci_t": [
+        0.9654981086112312,
+        1.0809493944267146
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.6421972401268983,
+      "residual_df": 26,
+      "residual_ljung_box_lag3_p": 0.6999577488043307
+    },
+    {
+      "bandwidth": 20,
+      "degree": 1,
+      "odds_ratio": 1.0094842072424188,
+      "ci_normal": [
+        0.9624079499491438,
+        1.0588632032036984
+      ],
+      "ci_t": [
+        0.9608125005035432,
+        1.060621467911571
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.730272719842127,
+      "residual_df": 36,
+      "residual_ljung_box_lag3_p": 0.9646568105016838
+    },
+    {
+      "bandwidth": 25,
+      "degree": 1,
+      "odds_ratio": 1.0037428150355023,
+      "ci_normal": [
+        0.9612324304423367,
+        1.0481332160960974
+      ],
+      "ci_t": [
+        0.9601104791089625,
+        1.0493580277036576
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.7684620371720616,
+      "residual_df": 46,
+      "residual_ljung_box_lag3_p": 0.6070153402106486
+    },
+    {
+      "bandwidth": 30,
+      "degree": 1,
+      "odds_ratio": 1.0092617422846817,
+      "ci_normal": [
+        0.9725982072814868,
+        1.047307363733098
+      ],
+      "ci_t": [
+        0.9718045482490355,
+        1.0481626848472843
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.5512612401572987,
+      "residual_df": 56,
+      "residual_ljung_box_lag3_p": 0.5706820188976538
+    },
+    {
+      "bandwidth": 30,
+      "degree": 2,
+      "odds_ratio": 1.0166846916010919,
+      "ci_normal": [
+        0.9607774763920433,
+        1.0758451228661292
+      ],
+      "ci_t": [
+        0.9595340017427899,
+        1.0772393268592937
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.6031086107178594,
+      "residual_df": 54,
+      "residual_ljung_box_lag3_p": 0.5623363900337535,
+      "quadratic_terms_F": 0.0921481115065213,
+      "quadratic_terms_p": 0.9121131555417219
+    }
+  ],
+  "athletes_jan_50": [
+    {
+      "bandwidth": 15,
+      "degree": 1,
+      "odds_ratio": 1.0130401933666542,
+      "ci_normal": [
+        0.9594018315362545,
+        1.0696773756758955
+      ],
+      "ci_t": [
+        0.9568613595816317,
+        1.072517374748057
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.6579102935083596,
+      "residual_df": 26,
+      "residual_ljung_box_lag3_p": 0.18127076645197626
+    },
+    {
+      "bandwidth": 20,
+      "degree": 1,
+      "odds_ratio": 1.014056886181151,
+      "ci_normal": [
+        0.9725372422304995,
+        1.057349090357707
+      ],
+      "ci_t": [
+        0.9711257405883353,
+        1.0588859150087315
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.309749394254342,
+      "residual_df": 36,
+      "residual_ljung_box_lag3_p": 0.28797919101496544
+    },
+    {
+      "bandwidth": 25,
+      "degree": 1,
+      "odds_ratio": 1.0269700956532686,
+      "ci_normal": [
+        0.9902086721899765,
+        1.065096284234259
+      ],
+      "ci_t": [
+        0.9892350227845511,
+        1.0661445996901215
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.2501594076884763,
+      "residual_df": 46,
+      "residual_ljung_box_lag3_p": 0.4509319383108129
+    },
+    {
+      "bandwidth": 30,
+      "degree": 1,
+      "odds_ratio": 1.016159386850632,
+      "ci_normal": [
+        0.9820005472344219,
+        1.0515064399838425
+      ],
+      "ci_t": [
+        0.9812600389256197,
+        1.0522999597693008
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.3247745438598102,
+      "residual_df": 56,
+      "residual_ljung_box_lag3_p": 0.4584825760365273
+    },
+    {
+      "bandwidth": 30,
+      "degree": 2,
+      "odds_ratio": 1.0230779686480098,
+      "ci_normal": [
+        0.9707105921536292,
+        1.078270432396069
+      ],
+      "ci_t": [
+        0.9695434330963071,
+        1.0795684795577052
+      ],
+      "verdict_normal": "null_confirmed",
+      "verdict_t": "null_confirmed",
+      "pearson_scale": 1.3670930667866867,
+      "residual_df": 54,
+      "residual_ljung_box_lag3_p": 0.43824477947629237,
+      "quadratic_terms_F": 0.1426613291205848,
+      "quadratic_terms_p": 0.8673733622936274
+    }
+  ]
+}

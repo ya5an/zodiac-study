@@ -1,0 +1,81 @@
+{
+  "non_sports_positive_ci_count": 28,
+  "non_sports_positive_ci_verdicts": {
+    "underpowered": 21,
+    "null_confirmed": 7
+  },
+  "non_sports_positive_ci_null_confirmed": [
+    {
+      "sign_a": "Virgo",
+      "sign_b": "Pisces",
+      "category_a": "INSTITUTIONS",
+      "category_b": "ARTS",
+      "cond_or": 1.0511974691775352,
+      "sim_ci_lo": 1.0056652857697668,
+      "sim_ci_hi": 1.0987911533204036,
+      "equivalence": "null_confirmed"
+    },
+    {
+      "sign_a": "Cancer",
+      "sign_b": "Gemini",
+      "category_a": "INSTITUTIONS",
+      "category_b": "ARTS",
+      "cond_or": 1.051187266557527,
+      "sim_ci_lo": 1.00917815550571,
+      "sim_ci_hi": 1.0949450930385634,
+      "equivalence": "null_confirmed"
+    },
+    {
+      "sign_a": "Scorpio",
+      "sign_b": "Pisces",
+      "category_a": "INSTITUTIONS",
+      "category_b": "ARTS",
+      "cond_or": 1.0493233645103857,
+      "sim_ci_lo": 1.0027471647981705,
+      "sim_ci_hi": 1.098062963388201,
+      "equivalence": "null_confirmed"
+    },
+    {
+      "sign_a": "Libra",
+      "sign_b": "Taurus",
+      "category_a": "INSTITUTIONS",
+      "category_b": "HUMANITIES",
+      "cond_or": 1.0489231410847857,
+      "sim_ci_lo": 1.0015901491848167,
+      "sim_ci_hi": 1.098492988173502,
+      "equivalence": "null_confirmed"
+    },
+    {
+      "sign_a": "Leo",
+      "sign_b": "Pisces",
+      "category_a": "INSTITUTIONS",
+      "category_b": "ARTS",
+      "cond_or": 1.046895435630962,
+      "sim_ci_lo": 1.00227689297921,
+      "sim_ci_hi": 1.0935002700572836,
+      "equivalence": "null_confirmed"
+    },
+    {
+      "sign_a": "Libra",
+      "sign_b": "Gemini",
+      "category_a": "INSTITUTIONS",
+      "category_b": "ARTS",
+      "cond_or": 1.0461136010173089,
+      "sim_ci_lo": 1.0036644738452205,
+      "sim_ci_hi": 1.0903580775761983,
+      "equivalence": "null_confirmed"
+    },
+    {
+      "sign_a": "Cancer",
+      "sign_b": "Taurus",
+      "category_a": "INSTITUTIONS",
+      "category_b": "ARTS",
+      "cond_or": 1.0428382167450796,
+      "sim_ci_lo": 1.000362661829058,
+      "sim_ci_hi": 1.087117290359135,
+      "equivalence": "null_confirmed"
+    }
+  ],
+  "non_sports_point_estimate_above_1_10": 36,
+  "non_sports_confirmed_effects": 0
+}

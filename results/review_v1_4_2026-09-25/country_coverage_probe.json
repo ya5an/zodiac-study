@@ -1,0 +1,66 @@
+{
+  "iso_rows": [
+    {
+      "country": "Q29999",
+      "iso3": "NLD",
+      "label": "Kingdom of the Netherlands"
+    }
+  ],
+  "continent_rows": [
+    {
+      "country": "Q29999",
+      "continent": "Q46"
+    }
+  ],
+  "nld_control_decades": [
+    1840,
+    1850,
+    1860,
+    1870,
+    1890,
+    1900,
+    1910,
+    1920,
+    1930,
+    1940,
+    1950,
+    1960,
+    1970,
+    1980,
+    1990,
+    2000,
+    2010,
+    2020
+  ],
+  "affected_groups": [
+    {
+      "country": "Q29999",
+      "n": 11585,
+      "country_sources": {
+        "citizenship_proxy": 11047,
+        "place_of_birth": 538
+      },
+      "h2_actor": 593,
+      "h3_military": 253,
+      "h4_music_art": 1850,
+      "h3_sports": 3428
+    },
+    {
+      "country": "Q55",
+      "n": 34138,
+      "country_sources": {
+        "place_of_birth": 34135,
+        "citizenship_proxy": 3
+      },
+      "h2_actor": 2359,
+      "h3_military": 1477,
+      "h4_music_art": 9484,
+      "h3_sports": 7936
+    }
+  ],
+  "source_entities": [
+    "https://www.wikidata.org/wiki/Q55",
+    "https://www.wikidata.org/wiki/Q29999"
+  ],
+  "interpretation": "Q55 has no ISO mapping, hence excluded from external-control tests although NLD control exists for all analytical decades. Q29999 is retained, predominantly through citizenship proxies."
+}

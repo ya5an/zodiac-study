@@ -1,0 +1,32 @@
+{
+  "repetitions": 1000,
+  "countries": 129,
+  "critical_value": 4.459239768393116,
+  "sampling_assumption": "Exchangeable country clusters; exploratory sensitivity only.",
+  "verdict_counts": {
+    "underpowered": 1401,
+    "null_confirmed": 447
+  },
+  "original_two_effects": [
+    {
+      "sign_a": "Aquarius",
+      "sign_b": "Gemini",
+      "category_a": "SPORTS",
+      "category_b": "ARTS",
+      "or": 1.1514960053643701,
+      "sim_ci_lo": 0.984609869225884,
+      "sim_ci_hi": 1.3466684539863276,
+      "equivalence": "underpowered"
+    },
+    {
+      "sign_a": "Aquarius",
+      "sign_b": "Gemini",
+      "category_a": "SPORTS",
+      "category_b": "SCIENCE & TECHNOLOGY",
+      "or": 1.16454914939619,
+      "sim_ci_lo": 1.0292825709101565,
+      "sim_ci_hi": 1.3175922333554861,
+      "equivalence": "underpowered"
+    }
+  ]
+}

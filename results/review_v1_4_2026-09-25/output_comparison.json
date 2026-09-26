@@ -1,0 +1,44 @@
+{
+  "sensitivity.csv": {
+    "rows": 26,
+    "numerical_match": true,
+    "byte_match": true,
+    "published_sha256": "2095e71364a3b6b4506ce6ebf93464d9590cb157a895dc181d96a638d937068d",
+    "reproduced_sha256": "2095e71364a3b6b4506ce6ebf93464d9590cb157a895dc181d96a638d937068d"
+  },
+  "h1_multinomial.csv": {
+    "rows": 1848,
+    "numerical_match": true,
+    "byte_match": true,
+    "published_sha256": "168ac57f33a70a2dd3bcf00b5aed29458264112cc3172456d43c320fea51b08f",
+    "reproduced_sha256": "168ac57f33a70a2dd3bcf00b5aed29458264112cc3172456d43c320fea51b08f"
+  },
+  "s6_verdicts": {
+    "underpowered": 1140,
+    "null_confirmed": 706,
+    "effect": 2
+  },
+  "s6_effects": [
+    {
+      "sign_a": "Aquarius",
+      "sign_b": "Gemini",
+      "category_a": "SPORTS",
+      "category_b": "SCIENCE & TECHNOLOGY",
+      "cond_or": 1.16454914939619,
+      "sim_ci_lo": 1.108232068940998,
+      "sim_ci_hi": 1.223728097541267,
+      "equivalence": "effect"
+    },
+    {
+      "sign_a": "Aquarius",
+      "sign_b": "Gemini",
+      "category_a": "SPORTS",
+      "category_b": "ARTS",
+      "cond_or": 1.15149600536437,
+      "sim_ci_lo": 1.1063158898768286,
+      "sim_ci_hi": 1.1985212022198517,
+      "equivalence": "effect"
+    }
+  ],
+  "changed_tracked_files": []
+}

@@ -1,0 +1,14 @@
+{
+  "tests": {
+    "returncode": 0,
+    "seconds": 5.81
+  },
+  "manifest": {
+    "returncode": 0,
+    "seconds": 0.39
+  },
+  "sensitivity": {
+    "returncode": 0,
+    "seconds": 162.12
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "n": 968,
+  "chi2_rounded_as_published": 55.28,
+  "df": 55,
+  "cramers_v_raw_sample": 0.1068713600704407,
+  "sesoi_population_v": 0.05,
+  "approx_power_at_sesoi_alpha_05": 0.2946291262361791,
+  "approx_one_sided_95_upper_population_v": 0.06732770765503716,
+  "practical_equivalence_established": false,
+  "method": "Noncentral chi-square approximation; rounded published statistic; diagnostic, not an exact finite-sample bound."
+}

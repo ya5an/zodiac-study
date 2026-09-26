@@ -1,0 +1,106 @@
+[
+  {
+    "hypothesis": "H2_Leo_actors",
+    "added_q55_people": 2359,
+    "current": {
+      "n": 129306,
+      "obs": 11006,
+      "exp": 11036.695111125871,
+      "z": -0.30553574691073493,
+      "p": 0.7599581486097426,
+      "odds_ratio": 0.9969600664018367,
+      "or_ci_lo": 0.9776534597341789,
+      "or_ci_hi": 1.0166479380845244,
+      "equivalence_verdict": "null_confirmed"
+    },
+    "with_q55_nld": {
+      "n": 131665,
+      "obs": 11230,
+      "exp": 11237.081753344466,
+      "z": -0.06985926162513029,
+      "p": 0.9443056783857469,
+      "odds_ratio": 0.9993110227491037,
+      "or_ci_lo": 0.9801676682272683,
+      "or_ci_hi": 1.0188282602648675,
+      "equivalence_verdict": "null_confirmed"
+    }
+  },
+  {
+    "hypothesis": "H3_Aries_military",
+    "added_q55_people": 1477,
+    "current": {
+      "n": 21692,
+      "obs": 1806,
+      "exp": 1849.6516808188705,
+      "z": -1.0614126343665637,
+      "p": 0.28850241762016826,
+      "odds_ratio": 0.9742567615033929,
+      "or_ci_lo": 0.9279599140913394,
+      "or_ci_hi": 1.0228634048966596,
+      "equivalence_verdict": "null_confirmed"
+    },
+    "with_q55_nld": {
+      "n": 23169,
+      "obs": 1943,
+      "exp": 1976.6011861383956,
+      "z": -0.7903673371643528,
+      "p": 0.4293132717759579,
+      "odds_ratio": 0.9814444134776257,
+      "or_ci_lo": 0.9365607289060772,
+      "or_ci_hi": 1.0284791012660945,
+      "equivalence_verdict": "null_confirmed"
+    }
+  },
+  {
+    "hypothesis": "H3_Aries_athletes",
+    "added_q55_people": 7936,
+    "current": {
+      "n": 380473,
+      "obs": 33585,
+      "exp": 32142.20309043986,
+      "z": 8.411546022274344,
+      "p": 4.046413493901693e-17,
+      "odds_ratio": 1.0492338874961855,
+      "or_ci_lo": 1.0377770427390494,
+      "or_ci_hi": 1.0608172134591909,
+      "equivalence_verdict": "null_confirmed"
+    },
+    "with_q55_nld": {
+      "n": 388409,
+      "obs": 34329,
+      "exp": 32824.8140467227,
+      "z": 8.677921274045955,
+      "p": 4.0306787862564605e-18,
+      "odds_ratio": 1.0502674832934369,
+      "or_ci_lo": 1.0389274758925626,
+      "or_ci_hi": 1.0617312681194304,
+      "equivalence_verdict": "null_confirmed"
+    }
+  },
+  {
+    "hypothesis": "H4_Pisces_music_art",
+    "added_q55_people": 9484,
+    "current": {
+      "n": 169459,
+      "obs": 14963,
+      "exp": 14704.364832395255,
+      "z": 2.2322836912215114,
+      "p": 0.025596219068878986,
+      "odds_ratio": 1.0192925088082323,
+      "or_ci_lo": 1.0024652997398438,
+      "or_ci_hi": 1.03640217649649,
+      "equivalence_verdict": "null_confirmed"
+    },
+    "with_q55_nld": {
+      "n": 178943,
+      "obs": 15840,
+      "exp": 15536.067075641859,
+      "z": 2.5521148320422133,
+      "p": 0.010707122290082105,
+      "odds_ratio": 1.0214629506013213,
+      "or_ci_lo": 1.0050816676738885,
+      "or_ci_hi": 1.0381112232062892,
+      "equivalence_verdict": "null_confirmed"
+    }
+  }
+]

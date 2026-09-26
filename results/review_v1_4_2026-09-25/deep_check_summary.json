@@ -1,0 +1,124 @@
+{
+  "head": "e9f315c",
+  "scope": "Additional review of current project, including unchanged analysis; no production edits",
+  "new_findings": {
+    "P2": [
+      "missing Q55 geography mapping",
+      "baseline comparison confounded by sample change",
+      "Nobel non-significance presented as replicated null"
+    ],
+    "P3": [
+      "writers spring excess misstated"
+    ]
+  },
+  "data_rows_checked": 3077976,
+  "s6_model_checks": {
+    "n": 2247705,
+    "strata": 843,
+    "categories": [
+      "SPORTS",
+      "INSTITUTIONS",
+      "ARTS",
+      "HUMANITIES",
+      "SCIENCE & TECHNOLOGY",
+      "BUSINESS & LAW",
+      "PUBLIC FIGURE",
+      "EXPLORATION"
+    ],
+    "base_effects": {
+      "SCIENCE & TECHNOLOGY": 1.16454914939619,
+      "ARTS": 1.1514960053643701
+    },
+    "gof_observed_deviance": 65455.424361633646,
+    "diagnostic_scope": "Post-hoc model adequacy and country influence; no confirmatory inference.",
+    "gof_bootstrap": {
+      "repetitions": 200,
+      "mean_deviance": 61781.40345639435,
+      "range": [
+        60866.96865800194,
+        62530.6773552879
+      ],
+      "exceedances": 0,
+      "monte_carlo_p_plus_one": 0.004975124378109453
+    },
+    "leave_country_out": {
+      "countries": 129,
+      "or_ranges": {
+        "SCIENCE & TECHNOLOGY": [
+          1.1532233941006373,
+          1.1912395770531559
+        ],
+        "ARTS": [
+          1.140853479808887,
+          1.1883533266767843
+        ]
+      }
+    }
+  },
+  "s6_empirical_bootstrap": {
+    "repetitions": 1000,
+    "countries": 129,
+    "critical_value": 4.080254114803547,
+    "sampling_assumption": "Fixed category-stratum sizes; empirical sign probabilities; exploratory sensitivity only.",
+    "verdict_counts": {
+      "underpowered": 1152,
+      "null_confirmed": 694,
+      "effect": 2
+    },
+    "original_two_effects": [
+      {
+        "sign_a": "Aquarius",
+        "sign_b": "Gemini",
+        "category_a": "SPORTS",
+        "category_b": "ARTS",
+        "or": 1.1514960053643701,
+        "sim_ci_lo": 1.105482741451314,
+        "sim_ci_hi": 1.199424469195566,
+        "equivalence": "effect"
+      },
+      {
+        "sign_a": "Aquarius",
+        "sign_b": "Gemini",
+        "category_a": "SPORTS",
+        "category_b": "SCIENCE & TECHNOLOGY",
+        "or": 1.16454914939619,
+        "sim_ci_lo": 1.1066859978290067,
+        "sim_ci_hi": 1.225437679721083,
+        "equivalence": "effect"
+      }
+    ]
+  },
+  "s6_country_bootstrap": {
+    "repetitions": 1000,
+    "countries": 129,
+    "critical_value": 4.459239768393116,
+    "sampling_assumption": "Exchangeable country clusters; exploratory sensitivity only.",
+    "verdict_counts": {
+      "underpowered": 1401,
+      "null_confirmed": 447
+    },
+    "original_two_effects": [
+      {
+        "sign_a": "Aquarius",
+        "sign_b": "Gemini",
+        "category_a": "SPORTS",
+        "category_b": "ARTS",
+        "or": 1.1514960053643701,
+        "sim_ci_lo": 0.984609869225884,
+        "sim_ci_hi": 1.3466684539863276,
+        "equivalence": "underpowered"
+      },
+      {
+        "sign_a": "Aquarius",
+        "sign_b": "Gemini",
+        "category_a": "SPORTS",
+        "category_b": "SCIENCE & TECHNOLOGY",
+        "or": 1.16454914939619,
+        "sim_ci_lo": 1.0292825709101565,
+        "sim_ci_hi": 1.3175922333554861,
+        "equivalence": "underpowered"
+      }
+    ]
+  },
+  "changed_tracked_files": []
+}
