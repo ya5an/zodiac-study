@@ -1,0 +1,20 @@
+{
+  "head": "1ad7796",
+  "execution_success": true,
+  "matplotlib_backend": "module://matplotlib_inline.backend_inline",
+  "legend_assertions_passed": true,
+  "legend_output": [
+    {
+      "name": "stdout",
+      "output_type": "stream",
+      "text": [
+        "['вся выборка с внешним контролем (n = 1 347 148)', 'инженеры/архитекторы с внешним контролем (n = 25 461)']\n"
+      ]
+    }
+  ],
+  "updated_png_matches_execution": true,
+  "updated_png_pixels_match": true,
+  "published_html_contains_current_images": true,
+  "nobel_wording_fixed": true,
+  "original_notebook_and_html_unchanged": true
+}
