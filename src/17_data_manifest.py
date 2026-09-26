@@ -30,6 +30,7 @@ TARGETS = [  # (уровень, путь, назначение)
     ("versioned", "data/processed/seasonal_births.parquet", "шаг 02; сезонный контроль"),
     ("versioned", "data/reference/country_iso3.parquet", "страна → ISO3 (анализ, шаг 15)"),
     ("versioned", "data/reference/country_continent.parquet", "страна → континент (шаг 06)"),
+    ("versioned", "data/reference/country_overrides.csv", "доп. сопоставления стран (NLD, DNK)"),
     ("versioned", "data/reference/owid_births_monthly.csv", "вход шага 02"),
     ("versioned", "data/manual_occupation_map.csv", "шаг 04"),
     ("versioned", "data/zodiac_profession_hypotheses.csv", "шаг 10"),

@@ -28,15 +28,33 @@ RAE_SOCCER = {"SOCCER PLAYER"}
 RAE_HOCKEY = {"HOCKEY PLAYER"}
 
 
+def _country_map(snapshot: str, column: str) -> pd.Series:
+    """QID страны → значение из снимка data/reference плюс документированные
+    сопоставления country_overrides.csv (правило «страна + королевство»: и сама
+    страна, и составное королевство — в ISO страны; исторические государства
+    намеренно не сопоставляются)."""
+    snap = pd.read_parquet(REFERENCE / snapshot)[["country", column]]
+    over = pd.read_csv(REFERENCE / "country_overrides.csv", dtype=str)[["country", column]]
+    assert not over["country"].isin(snap["country"]).any(), "override дублирует снимок"
+    both = pd.concat([snap.drop_duplicates("country"), over], ignore_index=True)
+    return both.set_index("country")[column]
+
+
+def country_iso3_map() -> pd.Series:
+    return _country_map("country_iso3.parquet", "iso3")
+
+
+def country_continent_map() -> pd.Series:
+    return _country_map("country_continent.parquet", "continent")
+
+
 def load_analysis_frame(exclude_jan1: bool = True) -> pd.DataFrame:
     df = pd.read_parquet(PROCESSED / "dataset_categorized.parquet")
     tax = pd.read_csv(PROCESSED / "occupation_taxonomy.csv", dtype=str)
     qid_occ = tax.dropna(subset=["pantheon_occupation"]).set_index("qid")["pantheon_occupation"]
     qid_domain = tax.dropna(subset=["domain"]).set_index("qid")["domain"]
 
-    iso = pd.read_parquet(REFERENCE / "country_iso3.parquet")
-    qid_iso3 = iso.drop_duplicates("country").set_index("country")["iso3"]
-    df["iso3"] = df["birth_country"].map(qid_iso3)
+    df["iso3"] = df["birth_country"].map(country_iso3_map())
 
     occ_d, dom_d = qid_occ.to_dict(), qid_domain.to_dict()
     flags = {"h2_actor": [], "h3_military": [], "h3_sports": [],

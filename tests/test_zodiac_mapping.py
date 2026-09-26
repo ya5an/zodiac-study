@@ -72,3 +72,16 @@ def test_julian_conversion_1900s():
     assert julian_to_gregorian(1918, 1, 1) == (1918, 1, 14)
     # Октябрьская революция: 25 октября 1917 юл. = 7 ноября 1917 гр.
     assert julian_to_gregorian(1917, 10, 25) == (1917, 11, 7)
+
+
+def test_country_maps_kingdom_rule():
+    """Правило «страна + королевство» (ревью 2026-09-25): и страна, и составное
+    королевство сопоставлены ISO; исторические государства — нет."""
+    from analysis_prep import country_continent_map, country_iso3_map
+    iso, cont = country_iso3_map(), country_continent_map()
+    for qid, code in [("Q55", "NLD"), ("Q29999", "NLD"), ("Q35", "DNK"), ("Q756617", "DNK")]:
+        assert iso[qid] == code
+        assert cont[qid] == "Q46"
+    for historic in ("Q34266", "Q7318", "Q36704", "Q8680"):  # Росс. империя, 3-й рейх, Югославия, Брит. империя
+        assert historic not in iso.index
+    assert iso.index.is_unique and cont.index.is_unique

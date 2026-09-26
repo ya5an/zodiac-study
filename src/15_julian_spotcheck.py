@@ -32,6 +32,8 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from analysis_prep import country_iso3_map
+
 UA = "zodiac-research-bot (asan3demir@gmail.com)"
 N_SAMPLE = 80
 SEED = 20260712
@@ -107,9 +109,7 @@ def classify(y: int, m: int, d: int, found: set) -> str:
 
 def main() -> None:
     df = pd.read_parquet(ROOT / "data" / "processed" / "dataset.parquet")
-    iso = pd.read_parquet(ROOT / "data" / "reference" / "country_iso3.parquet")
-    qid_iso3 = iso.drop_duplicates("country").set_index("country")["iso3"]
-    df["iso3"] = df["birth_country"].map(qid_iso3)
+    df["iso3"] = df["birth_country"].map(country_iso3_map())
 
     risk_cut = df["iso3"].map(RISK)
     pool = df[risk_cut.notna() & (df["year"] < risk_cut) & ~df["was_julian"]]
