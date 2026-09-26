@@ -32,7 +32,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from analysis_prep import country_iso3_map
+from analysis_prep import country_iso3_map, resolve_country
 
 UA = "zodiac-research-bot (asan3demir@gmail.com)"
 N_SAMPLE = 80
@@ -109,7 +109,7 @@ def classify(y: int, m: int, d: int, found: set) -> str:
 
 def main() -> None:
     df = pd.read_parquet(ROOT / "data" / "processed" / "dataset.parquet")
-    df["iso3"] = df["birth_country"].map(country_iso3_map())
+    df["iso3"] = resolve_country(df, country_iso3_map())
 
     risk_cut = df["iso3"].map(RISK)
     pool = df[risk_cut.notna() & (df["year"] < risk_cut) & ~df["was_julian"]]

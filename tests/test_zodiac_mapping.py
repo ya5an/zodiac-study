@@ -74,14 +74,25 @@ def test_julian_conversion_1900s():
     assert julian_to_gregorian(1917, 10, 25) == (1917, 11, 7)
 
 
-def test_country_maps_kingdom_rule():
-    """Правило «страна + королевство» (ревью 2026-09-25): и страна, и составное
-    королевство сопоставлены ISO; исторические государства — нет."""
-    from analysis_prep import country_continent_map, country_iso3_map
+def test_country_maps_realm_rule():
+    """Страна сопоставляется всегда; королевство — только для прокси по
+    гражданству (ревью 2026-09-26: Гренландия/Фареры/Кюрасао не входят в
+    сезонный контроль DNK/NLD). Исторические государства не сопоставляются."""
+    import pandas as pd
+    from analysis_prep import country_continent_map, country_iso3_map, resolve_country
     iso, cont = country_iso3_map(), country_continent_map()
-    for qid, code in [("Q55", "NLD"), ("Q29999", "NLD"), ("Q35", "DNK"), ("Q756617", "DNK")]:
-        assert iso[qid] == code
-        assert cont[qid] == "Q46"
-    for historic in ("Q34266", "Q7318", "Q36704", "Q8680"):  # Росс. империя, 3-й рейх, Югославия, Брит. империя
+    df = pd.DataFrame({
+        "birth_country": ["Q55", "Q35", "Q29999", "Q29999", "Q756617", "Q756617", "Q34266"],
+        "country_source": ["place_of_birth", "place_of_birth", "place_of_birth",
+                           "citizenship_proxy", "place_of_birth", "citizenship_proxy",
+                           "place_of_birth"]})
+    got = resolve_country(df, iso)
+    assert got.tolist()[:2] == ["NLD", "DNK"]
+    assert pd.isna(got[2]) and got[3] == "NLD"
+    assert pd.isna(got[4]) and got[5] == "DNK"
+    assert pd.isna(got[6])  # Российская империя
+    c = resolve_country(df, cont)
+    assert c[0] == "Q46" and pd.isna(c[4]) and c[5] == "Q46"
+    for historic in ("Q34266", "Q7318", "Q36704", "Q8680"):
         assert historic not in iso.index
     assert iso.index.is_unique and cont.index.is_unique

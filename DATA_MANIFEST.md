@@ -1,6 +1,6 @@
 # DATA_MANIFEST
 
-Сгенерировано: 2026-09-26, git 2469714,
+Сгенерировано: 2026-09-26, git 3eeb52b,
 скриптом `src/17_data_manifest.py` (перегенерировать после любого
 изменения данных; проверка: `python src/17_data_manifest.py --check`).
 
@@ -18,7 +18,7 @@
 | versioned | data/processed/seasonal_births.parquet | 5064 | шаг 02; сезонный контроль | `ca8d9f00e3836545e683fd951d8f6f80be5ef529aa488d744649323513478d6f` |
 | versioned | data/reference/country_iso3.parquet | 275 | страна → ISO3 (анализ, шаг 15) | `0c3fd1b831f4f26a7b1cf8958ee59a209faa92f0c25d40bf46ac3e0789e95ab8` |
 | versioned | data/reference/country_continent.parquet | 278 | страна → континент (шаг 06) | `cf6ae620fab05b117267bdc37bb751eeff1ecbdf0bd65c541bf15d0e5042d72e` |
-| versioned | data/reference/country_overrides.csv | 2 | доп. сопоставления стран (NLD, DNK) | `d81394c3270c84c3466fd9ba1a08678e1bce562109a6ac81632bfe71ecb33887` |
+| versioned | data/reference/country_overrides.csv | 2 | доп. сопоставления стран (NLD, DNK) | `a74eb07ac4b3c0dce2eaa09d454db8659bd584974a8475cec1fcfae0771b59a3` |
 | versioned | data/reference/owid_births_monthly.csv | 3979 | вход шага 02 | `ed5298d7d6e885acb7b3683cea44ef399d0c3bfaae155694435b69396f329c89` |
 | versioned | data/manual_occupation_map.csv | 202 | шаг 04 | `42376024abed7a2278375499f5f7846447e34350490dfdd7dee10e7bf6fae41f` |
 | versioned | data/zodiac_profession_hypotheses.csv | 36 | шаг 10 | `1c3d1a1151ea5765957ca97e8108d404339283ee92d6b522e3314d8812be0921` |

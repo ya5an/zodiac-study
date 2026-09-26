@@ -16,7 +16,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from analysis_prep import country_continent_map, load_analysis_frame
+from analysis_prep import country_continent_map, load_analysis_frame, resolve_country
 
 import importlib
 
@@ -33,9 +33,8 @@ RAE_SPECS = [  # (имя, флаг, iso3, месяц отсечки)
 
 
 def run_robustness(df: pd.DataFrame) -> pd.DataFrame:
-    c_map = country_continent_map()
     df = df.copy()
-    df["continent"] = df["birth_country"].map(c_map).map(CONTINENT_NAMES)
+    df["continent"] = resolve_country(df, country_continent_map()).map(CONTINENT_NAMES)
     thr = df["sitelinks"].quantile(0.9)
 
     subsets = {

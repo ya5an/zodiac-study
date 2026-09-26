@@ -28,11 +28,18 @@ RAE_SOCCER = {"SOCCER PLAYER"}
 RAE_HOCKEY = {"HOCKEY PLAYER"}
 
 
+# Составные королевства включают заморские территории, которых нет в сезонной
+# статистике страны (HMD/HFD: без Гренландии, Фарер, Карибских частей). Место
+# рождения с P17 = королевство может быть и Кюрасао, и Гренландией, поэтому для
+# записей по месту рождения территория неоднозначна; для прокси по гражданству
+# королевство означает гражданство страны, как у всех прочих прокси.
+PROXY_ONLY_REALMS = {"Q29999": "Kingdom of the Netherlands", "Q756617": "Kingdom of Denmark"}
+
+
 def _country_map(snapshot: str, column: str) -> pd.Series:
     """QID страны → значение из снимка data/reference плюс документированные
-    сопоставления country_overrides.csv (правило «страна + королевство»: и сама
-    страна, и составное королевство — в ISO страны; исторические государства
-    намеренно не сопоставляются)."""
+    сопоставления country_overrides.csv; исторические государства намеренно
+    не сопоставляются. Для королевств см. resolve_country."""
     snap = pd.read_parquet(REFERENCE / snapshot)[["country", column]]
     over = pd.read_csv(REFERENCE / "country_overrides.csv", dtype=str)[["country", column]]
     assert not over["country"].isin(snap["country"]).any(), "override дублирует снимок"
@@ -48,13 +55,23 @@ def country_continent_map() -> pd.Series:
     return _country_map("country_continent.parquet", "continent")
 
 
+def resolve_country(df: pd.DataFrame, cmap: pd.Series) -> pd.Series:
+    """birth_country → значение карты с правилом для королевств: для
+    PROXY_ONLY_REALMS значение даётся только прокси по гражданству, запись
+    по месту рождения остаётся без ISO/континента (ревью v1.5, 2026-09-26)."""
+    out = df["birth_country"].map(cmap)
+    ambiguous = df["birth_country"].isin(list(PROXY_ONLY_REALMS)) & \
+        (df["country_source"] == "place_of_birth")
+    return out.mask(ambiguous)
+
+
 def load_analysis_frame(exclude_jan1: bool = True) -> pd.DataFrame:
     df = pd.read_parquet(PROCESSED / "dataset_categorized.parquet")
     tax = pd.read_csv(PROCESSED / "occupation_taxonomy.csv", dtype=str)
     qid_occ = tax.dropna(subset=["pantheon_occupation"]).set_index("qid")["pantheon_occupation"]
     qid_domain = tax.dropna(subset=["domain"]).set_index("qid")["domain"]
 
-    df["iso3"] = df["birth_country"].map(country_iso3_map())
+    df["iso3"] = resolve_country(df, country_iso3_map())
 
     occ_d, dom_d = qid_occ.to_dict(), qid_domain.to_dict()
     flags = {"h2_actor": [], "h3_military": [], "h3_sports": [],
