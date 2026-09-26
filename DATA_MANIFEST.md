@@ -1,6 +1,6 @@
 # DATA_MANIFEST
 
-Сгенерировано: 2026-09-26, git 66f5dde,
+Сгенерировано: 2026-09-26, git 99e3e84,
 скриптом `src/17_data_manifest.py` (перегенерировать после любого
 изменения данных; проверка: `python src/17_data_manifest.py --check`).
 
@@ -22,7 +22,7 @@
 | versioned | data/reference/owid_births_monthly.csv | 3979 | вход шага 02 | `ed5298d7d6e885acb7b3683cea44ef399d0c3bfaae155694435b69396f329c89` |
 | versioned | data/manual_occupation_map.csv | 202 | шаг 04 | `42376024abed7a2278375499f5f7846447e34350490dfdd7dee10e7bf6fae41f` |
 | versioned | data/zodiac_profession_hypotheses.csv | 36 | шаг 10 | `1c3d1a1151ea5765957ca97e8108d404339283ee92d6b522e3314d8812be0921` |
-| versioned | PREREGISTRATION.md | - | протокол | `840e10fd62dd6a31ba6b56abf68d6aa9d844b8c0ec99a5d679dac7171e8163f3` |
+| versioned | PREREGISTRATION.md | - | протокол | `3ae6f4a3927ed683ea500d0eaff9447fbdb8285b2e5bce1977b7a10455afe43c` |
 | external | data/raw/pantheon_person_2020.csv.bz2 | - | шаг 04 | `c32c2034bd9f7bbf12ad4f27ab1e381b41568a509b46484e417825f390503e99` |
 | external | data/raw/transfermarkt_players.csv | 48380 | шаг 09 | `3bfb1a6c7bf95eaebb7c9950499ad6499e0bb279a21ff3f97287379dc53c43e3` |
 | external | data/raw/nobel_laureates.json | - | шаги 08, 09 | `354e74e82a1172cc1a00c6cdc8951fc00c199cc8306376105a6a0d04042c06dd` |

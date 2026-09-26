@@ -1,8 +1,8 @@
-group,boundary,doy,jump_log_or,step_or,rank_of_365,pct_days_more_extreme,curve_sd,jump_or,jump_ci_lo,jump_ci_hi,overdispersion,equivalence
-actors,вход в Льва 23 июля,204,0.026,1.0263,107,29.3,0.0269,1.0117,0.9607,1.0655,1.4488,null_confirmed
-actors,выход из Льва 23 августа,235,-0.0208,0.9794,134,36.7,0.0269,0.9764,0.9321,1.0228,1.1688,null_confirmed
-politicians,вход в Льва 23 июля,204,-0.0176,0.9826,161,44.1,0.0239,0.9643,0.926,1.0041,1.6445,null_confirmed
-politicians,выход из Льва 23 августа,235,-0.0408,0.96,29,7.9,0.0239,0.9472,0.9097,0.9862,1.6326,null_confirmed
-athletes_jan1_countries,отсечка 2 января,2,0.2065,1.2294,1,0.3,0.0372,1.2553,1.2024,1.3106,1.8165,effect
-athletes_jan1_countries,граница Овна 21 марта,80,-0.0046,0.9954,297,81.4,0.0372,1.0116,0.9752,1.0493,1.5504,null_confirmed
-athletes_jan1_countries,граница Рыб 19 февраля,50,-0.0086,0.9914,240,65.8,0.0372,1.0175,0.9838,1.0524,1.3115,null_confirmed
+group,boundary,doy,jump_log_or,step_or,rank_of_365,pct_days_more_extreme,curve_sd,jump_or,jump_ci_lo,jump_ci_hi,overdispersion,equivalence,equivalence_all_specs
+actors,вход в Льва 23 июля,204,0.026,1.0263,107,29.3,0.0269,1.0117,0.9607,1.0655,1.4488,null_confirmed,spec_sensitive
+actors,выход из Льва 23 августа,235,-0.0208,0.9794,134,36.7,0.0269,0.9764,0.9321,1.0228,1.1688,null_confirmed,spec_sensitive
+politicians,вход в Льва 23 июля,204,-0.0176,0.9826,161,44.1,0.0239,0.9643,0.926,1.0041,1.6445,null_confirmed,null_confirmed
+politicians,выход из Льва 23 августа,235,-0.0408,0.96,29,7.9,0.0239,0.9472,0.9097,0.9862,1.6326,null_confirmed,null_confirmed
+athletes_jan1_countries,отсечка 2 января,2,0.2065,1.2294,1,0.3,0.0372,1.2553,1.2024,1.3106,1.8165,effect,effect
+athletes_jan1_countries,граница Овна 21 марта,80,-0.0046,0.9954,297,81.4,0.0372,1.0116,0.9752,1.0493,1.5504,null_confirmed,spec_sensitive
+athletes_jan1_countries,граница Рыб 19 февраля,50,-0.0086,0.9914,240,65.8,0.0372,1.0175,0.9838,1.0524,1.3115,null_confirmed,null_confirmed

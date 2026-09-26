@@ -9,11 +9,12 @@ date-released: 2026-07-12
 version: "1.1"
 abstract: >-
   Preregistered test of folk-astrology sign-profession claims on 2.5M
-  Wikidata biographies with seasonal-birth controls, relative age effect
-  positive control, negative controls, sensitivity analyses and
-  triangulation on Wikidata-independent sources. All astrological
-  hypotheses fail preregistered criteria; birth-date clustering in
-  athletes follows national age-cutoff dates, not zodiac boundaries.
+  Wikidata biographies of notable people (not the general population),
+  with seasonal-birth controls, relative age effect positive control,
+  negative controls, sensitivity analyses and triangulation on external
+  sources. All astrological hypotheses fail preregistered criteria;
+  birth-date clustering in athletes is consistent with national
+  age-cutoff dates rather than zodiac boundaries.
 keywords:
   - astrology
   - zodiac
