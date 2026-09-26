@@ -1,0 +1,7 @@
+group,n,winter_oe_dec_jan,spring_oe_apr_jun,capricorn_or_external,capricorn_z_external,capricorn_or_internal,capricorn_z_internal
+engineers_architects,25473,0.9391,1.0536,0.8836,-4.98,0.9009,-4.2
+science_domain,178884,0.9685,1.0395,0.9535,-5.24,0.9621,-4.25
+physicians,24668,0.9716,1.0201,0.9675,-1.36,0.9792,-0.86
+lawyers_judges,26524,0.965,1.0385,0.9292,-3.08,0.9425,-2.48
+politicians,236613,0.9826,1.0096,0.9683,-4.11,0.9796,-2.62
+writers,130264,0.9897,1.0243,0.9859,-1.35,1.0051,0.48

@@ -1,0 +1,127 @@
+{
+  "tables": {
+    "anomaly_capricorn_by_country.csv": {
+      "rows": 18,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "4bb9e93d949eb00574c5cce3aa64c1b0870d00fe53c4c4134b57cd8b5306e0ee"
+    },
+    "anomaly_capricorn_by_decade.csv": {
+      "rows": 9,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "d4222d8dea1ca13701e8487e0ffac29cee46e25124be635ed47990f6aecafbd5"
+    },
+    "anomaly_engineers_monthly.csv": {
+      "rows": 12,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "6f00c473d9b59e9676a3aba08636cfa0474109673c27409babf36f3c2d062f58"
+    },
+    "anomaly_group_summary.csv": {
+      "rows": 6,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "f6d12d394a632472f06218ad42118dc367531ed62455c2886fec288f7e6dc1d9"
+    },
+    "boundary_discontinuity.csv": {
+      "rows": 7,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "bddd10e1dc5c9ec19b6a56387c3b4eefb5f41dc583518a36e6f5bc02d61bee29"
+    },
+    "exploratory_battery.csv": {
+      "rows": 36,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "a08984955e07f51e671653d79d52a352fefdad5c1650de86e412b2c9106994c2"
+    },
+    "h1_multinomial.csv": {
+      "rows": 1848,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "168ac57f33a70a2dd3bcf00b5aed29458264112cc3172456d43c320fea51b08f"
+    },
+    "h_rae.csv": {
+      "rows": 3,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "2b420f6a4a1e440d1f0553cadcb23f2cee871131fec3bc79325d201c22d496a9"
+    },
+    "internal_baseline.csv": {
+      "rows": 35,
+      "numerical_match": true,
+      "byte_match": false,
+      "sha256": "f1deeddfaf14244bfc4e85ff7d18371b0653fefa46c8a9aad246145ad5a4f7d3"
+    },
+    "internal_baseline_no_athletes.csv": {
+      "rows": 2,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "71bd39cb596f663a22e2ac680244079671062b7a078261ffed74d5cccbcc5b2d"
+    },
+    "internal_vs_external_matched.csv": {
+      "rows": 20,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "8239de8811155f20af9d77ee97aeee1d3b5892d05c7d53a31203b592cb65687e"
+    },
+    "primary_results.csv": {
+      "rows": 5,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "5d69ff26dc7c1bafed1a6afd1e9aecd83be91da458673394195e28035c3f17d6"
+    },
+    "rae_decomposition.csv": {
+      "rows": 3,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "c9574b2721534e208e505dd6bef7c14e78813f8e303f67c896c062f196a7ea7f"
+    },
+    "robustness.csv": {
+      "rows": 11,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "361d1aa7a6fc0bf54ac59292a6474cbdb87f0fd1bdfa88fc4aeb8858835ce316"
+    },
+    "seasonality_population_shape.csv": {
+      "rows": 18,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "b7e23baf71133df41b8b527299e429d32773a4e7095ecce7255285240dd066cd"
+    },
+    "sensitivity.csv": {
+      "rows": 26,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "5dda9562f85809168594b7da8391a5e0674b90d7a2df062aa7a02d43a3e75217"
+    },
+    "triangulation.csv": {
+      "rows": 7,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "b17c4e49abf159d64e0bb82eab46eadf4db8f785c06562c7853ebafa4f4296bf"
+    },
+    "wikidata_monthly_oe.csv": {
+      "rows": 12,
+      "numerical_match": true,
+      "byte_match": true,
+      "sha256": "080dc1857cf00efe882c5e19ad005f612a851af142ec73cc2b7bf55888350cbd"
+    }
+  },
+  "figures": {
+    "H2_Leo_actors_obs_vs_exp.png": {
+      "byte_match": true
+    },
+    "H3_Aries_athletes_obs_vs_exp.png": {
+      "byte_match": true
+    },
+    "H3_Aries_military_obs_vs_exp.png": {
+      "byte_match": true
+    },
+    "H4_Pisces_music_art_obs_vs_exp.png": {
+      "byte_match": true
+    }
+  },
+  "changed_tracked_files": []
+}
