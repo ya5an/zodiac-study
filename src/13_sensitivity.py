@@ -167,7 +167,9 @@ def h1_multinomial(df):
            "effect_type": "max_pairwise_cond_or", "ci_lo": extreme["sim_ci_lo"],
            "ci_hi": extreme["sim_ci_hi"], "n_strata": T.shape[2],
            "equivalence": summary_verdict(detail["equivalence"])}
-    cluster_row = {**row, "scenario": "S6_h1_multinomial_country_cluster",
+    # p остаётся модельным LR-тестом из строки S6; кластерный тест не считается,
+    # поэтому в кластерной строке p пуст (ревью v1.7)
+    cluster_row = {**row, "scenario": "S6_h1_multinomial_country_cluster", "p": np.nan,
                    "ci_lo": extreme["cluster_ci_lo"], "ci_hi": extreme["cluster_ci_hi"],
                    "equivalence": summary_verdict(detail["equivalence_cluster"])}
     return row, cluster_row, detail

@@ -1,6 +1,6 @@
 # DATA_MANIFEST
 
-Сгенерировано: 2026-09-26, git 99e3e84,
+Сгенерировано: 2026-09-27, git df0c08a,
 скриптом `src/17_data_manifest.py` (перегенерировать после любого
 изменения данных; проверка: `python src/17_data_manifest.py --check`).
 
