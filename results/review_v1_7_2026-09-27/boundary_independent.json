@@ -1,0 +1,654 @@
+{
+  "head": "ad3bf11",
+  "independent_method": "Two binomial GLMs, one per side, scaled polynomial basis; intercept contrast and sum covariance with pooled Pearson dispersion",
+  "all_42_rows_match": true,
+  "summary": [
+    {
+      "group": "actors",
+      "boundary": "вход в Льва 23 июля",
+      "robust_verdict": "spec_sensitive"
+    },
+    {
+      "group": "actors",
+      "boundary": "выход из Льва 23 августа",
+      "robust_verdict": "spec_sensitive"
+    },
+    {
+      "group": "politicians",
+      "boundary": "вход в Льва 23 июля",
+      "robust_verdict": "null_confirmed"
+    },
+    {
+      "group": "politicians",
+      "boundary": "выход из Льва 23 августа",
+      "robust_verdict": "null_confirmed"
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "отсечка 2 января",
+      "robust_verdict": "effect"
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Овна 21 марта",
+      "robust_verdict": "spec_sensitive"
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Рыб 19 февраля",
+      "robust_verdict": "null_confirmed"
+    }
+  ],
+  "synthetic": [
+    {
+      "t0": 2,
+      "true_or": 1.2214027581601699,
+      "estimate": {
+        "jump_or": 1.2221542942616634,
+        "jump_ci_lo": 1.1192612764005332,
+        "jump_ci_hi": 1.3345062055445496,
+        "overdispersion": 1.0
+      }
+    },
+    {
+      "t0": 150,
+      "true_or": 1.2214027581601699,
+      "estimate": {
+        "jump_or": 1.2222090616486323,
+        "jump_ci_lo": 1.1249974788694972,
+        "jump_ci_hi": 1.327820744875922,
+        "overdispersion": 1.0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "group": "actors",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 20,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0570993464258867,
+        "jump_ci_lo": 0.9915581239859566,
+        "jump_ci_hi": 1.126972792802072,
+        "overdispersion": 1.4748456290600405,
+        "equivalence": "underpowered"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 20,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0172812304251455,
+        "jump_ci_lo": 0.9243267475266707,
+        "jump_ci_hi": 1.1195836370032535,
+        "overdispersion": 1.4493653850376806,
+        "equivalence": "underpowered"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 30,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.011743182570929,
+        "jump_ci_lo": 0.9606954248308747,
+        "jump_ci_hi": 1.0655034270189807,
+        "overdispersion": 1.4488075682226405,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 30,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0536557447638875,
+        "jump_ci_lo": 0.9756155264405482,
+        "jump_ci_hi": 1.1379384587332055,
+        "overdispersion": 1.4138199502869648,
+        "equivalence": "underpowered"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 45,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.036212253813017,
+        "jump_ci_lo": 0.99300918378995,
+        "jump_ci_hi": 1.0812949693518428,
+        "overdispersion": 1.4748643059655546,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 45,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0272183882757222,
+        "jump_ci_lo": 0.9627159985810653,
+        "jump_ci_hi": 1.0960424660720138,
+        "overdispersion": 1.508064912891195,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 20,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9532920393663329,
+        "jump_ci_lo": 0.904437706467757,
+        "jump_ci_hi": 1.0047853001047111,
+        "overdispersion": 1.0,
+        "equivalence": "underpowered"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 20,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9503931579918141,
+        "jump_ci_lo": 0.8773951942758459,
+        "jump_ci_hi": 1.0294644427624706,
+        "overdispersion": 1.0,
+        "equivalence": "underpowered"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 30,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9763712411036436,
+        "jump_ci_lo": 0.9320814969801182,
+        "jump_ci_hi": 1.0227655023116542,
+        "overdispersion": 1.1687532251771482,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 30,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9297172614875227,
+        "jump_ci_lo": 0.8707472987272254,
+        "jump_ci_hi": 0.99268087029534,
+        "overdispersion": 1.03172040609112,
+        "equivalence": "underpowered"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 45,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.962211811472629,
+        "jump_ci_lo": 0.9263162395162678,
+        "jump_ci_hi": 0.9994983685279314,
+        "overdispersion": 1.1824343387062177,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "actors",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 45,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9678679844977105,
+        "jump_ci_lo": 0.9133557706154516,
+        "jump_ci_hi": 1.025633674799506,
+        "overdispersion": 1.2069949970758838,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 20,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.978679588750128,
+        "jump_ci_lo": 0.9360345080536622,
+        "jump_ci_hi": 1.0232675496416728,
+        "overdispersion": 1.3192432321138965,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 20,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9967995783058458,
+        "jump_ci_lo": 0.9308697034846553,
+        "jump_ci_hi": 1.067399009325574,
+        "overdispersion": 1.341856886521938,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 30,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9642704483122913,
+        "jump_ci_lo": 0.9260484134681757,
+        "jump_ci_hi": 1.0040700723260199,
+        "overdispersion": 1.644451860346135,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 30,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0012083316935985,
+        "jump_ci_lo": 0.9452323895870786,
+        "jump_ci_hi": 1.0604991264535288,
+        "overdispersion": 1.445680963919383,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 45,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9850389800673612,
+        "jump_ci_lo": 0.9527806796948575,
+        "jump_ci_hi": 1.0183894498814787,
+        "overdispersion": 1.6805352044366988,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "вход в Льва 23 июля",
+      "bw": 45,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9686280137464912,
+        "jump_ci_lo": 0.9222504904228296,
+        "jump_ci_hi": 1.0173377393210303,
+        "overdispersion": 1.5988786640711463,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 20,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9703151162152844,
+        "jump_ci_lo": 0.9242495021314353,
+        "jump_ci_hi": 1.0186766912880532,
+        "overdispersion": 1.5693213355068378,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 20,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9917147468886978,
+        "jump_ci_lo": 0.9202157044312238,
+        "jump_ci_hi": 1.0687691314770642,
+        "overdispersion": 1.5966915573174807,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 30,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9471792652320864,
+        "jump_ci_lo": 0.9096806499558816,
+        "jump_ci_hi": 0.9862236385143573,
+        "overdispersion": 1.6325683071493802,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 30,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9851012648919728,
+        "jump_ci_lo": 0.9271904426266633,
+        "jump_ci_hi": 1.046629103879266,
+        "overdispersion": 1.6043599631976004,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 45,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9545001370870612,
+        "jump_ci_lo": 0.9238219022455926,
+        "jump_ci_hi": 0.9861971333269125,
+        "overdispersion": 1.6034166450263114,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "politicians",
+      "boundary": "выход из Льва 23 августа",
+      "bw": 45,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9565560387309234,
+        "jump_ci_lo": 0.9110448389830585,
+        "jump_ci_hi": 1.0043407482050517,
+        "overdispersion": 1.577975104411396,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "отсечка 2 января",
+      "bw": 20,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.2728110626814886,
+        "jump_ci_lo": 1.196659638616894,
+        "jump_ci_hi": 1.3538085091236474,
+        "overdispersion": 2.3736542906690508,
+        "equivalence": "effect"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "отсечка 2 января",
+      "bw": 20,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.2909141319482371,
+        "jump_ci_lo": 1.1620286046508101,
+        "jump_ci_hi": 1.434094900412922,
+        "overdispersion": 2.4773283185613426,
+        "equivalence": "effect"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "отсечка 2 января",
+      "bw": 30,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.2553439838711478,
+        "jump_ci_lo": 1.2024105782644374,
+        "jump_ci_hi": 1.3106076629133838,
+        "overdispersion": 1.8164606747622243,
+        "equivalence": "effect"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "отсечка 2 января",
+      "bw": 30,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.296696073863729,
+        "jump_ci_lo": 1.2101207484334486,
+        "jump_ci_hi": 1.3894652332424493,
+        "overdispersion": 1.832165591296532,
+        "equivalence": "effect"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "отсечка 2 января",
+      "bw": 45,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.2610981971013884,
+        "jump_ci_lo": 1.2209445487006316,
+        "jump_ci_hi": 1.3025723931728872,
+        "overdispersion": 1.591597121478085,
+        "equivalence": "effect"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "отсечка 2 января",
+      "bw": 45,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.2538372810462186,
+        "jump_ci_lo": 1.1927824964387512,
+        "jump_ci_hi": 1.3180172680561306,
+        "overdispersion": 1.552459440296494,
+        "equivalence": "effect"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Овна 21 марта",
+      "bw": 20,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0128407784464422,
+        "jump_ci_lo": 0.966430399021518,
+        "jump_ci_hi": 1.0614798991449708,
+        "overdispersion": 1.7033106308978152,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Овна 21 марта",
+      "bw": 20,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0364485211835257,
+        "jump_ci_lo": 0.9640665953066128,
+        "jump_ci_hi": 1.1142648674823856,
+        "overdispersion": 1.7686951163443116,
+        "equivalence": "underpowered"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Овна 21 марта",
+      "bw": 30,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.011590163653435,
+        "jump_ci_lo": 0.9752210709341715,
+        "jump_ci_hi": 1.0493155754111656,
+        "overdispersion": 1.5503638036592728,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Овна 21 марта",
+      "bw": 30,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0197938191267053,
+        "jump_ci_lo": 0.96428191096164,
+        "jump_ci_hi": 1.07850144413878,
+        "overdispersion": 1.6021749297274293,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Овна 21 марта",
+      "bw": 45,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0211268506706779,
+        "jump_ci_lo": 0.9920707494044121,
+        "jump_ci_hi": 1.051033956788465,
+        "overdispersion": 1.44730213895316,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Овна 21 марта",
+      "bw": 45,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0053678648204267,
+        "jump_ci_lo": 0.9628799339296813,
+        "jump_ci_hi": 1.0497306133366775,
+        "overdispersion": 1.43347891980081,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Рыб 19 февраля",
+      "bw": 20,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.014489017395312,
+        "jump_ci_lo": 0.9726234842772262,
+        "jump_ci_hi": 1.0581566074157809,
+        "overdispersion": 1.3582910285119911,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Рыб 19 февраля",
+      "bw": 20,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9994314791886525,
+        "jump_ci_lo": 0.9384240876862945,
+        "jump_ci_hi": 1.0644049899187238,
+        "overdispersion": 1.3141621435942856,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Рыб 19 февраля",
+      "bw": 30,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0175164386599453,
+        "jump_ci_lo": 0.9838130456714188,
+        "jump_ci_hi": 1.0523744399390784,
+        "overdispersion": 1.3114696402497983,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Рыб 19 февраля",
+      "bw": 30,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0209285945648956,
+        "jump_ci_lo": 0.9693988297186497,
+        "jump_ci_hi": 1.0751974968886235,
+        "overdispersion": 1.3559261192316499,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Рыб 19 февраля",
+      "bw": 45,
+      "degree": 1,
+      "matches": true,
+      "actual": {
+        "jump_or": 0.9973214551568496,
+        "jump_ci_lo": 0.969244635000224,
+        "jump_ci_hi": 1.026211597153639,
+        "overdispersion": 1.4214824947618385,
+        "equivalence": "null_confirmed"
+      }
+    },
+    {
+      "group": "athletes_jan1_countries",
+      "boundary": "граница Рыб 19 февраля",
+      "bw": 45,
+      "degree": 2,
+      "matches": true,
+      "actual": {
+        "jump_or": 1.0277808475885915,
+        "jump_ci_lo": 0.9849872181669008,
+        "jump_ci_hi": 1.0724336835921595,
+        "overdispersion": 1.384282895023224,
+        "equivalence": "null_confirmed"
+      }
+    }
+  ]
+}

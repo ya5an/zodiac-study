@@ -1,0 +1,22 @@
+{
+  "n": 2247705,
+  "strata": 843,
+  "countries": 129,
+  "ngroup_keys_equal": true,
+  "cluster_replication_vs_weighting_max_logor_differences": [
+    5.176414852314792e-15,
+    5.800915303666443e-15,
+    5.171210681886862e-15
+  ],
+  "point_or_max_difference": 2.220446049250313e-16,
+  "model_verdicts": {
+    "underpowered": 1140,
+    "null_confirmed": 706,
+    "effect": 2
+  },
+  "cluster_verdicts": {
+    "underpowered": 1388,
+    "null_confirmed": 460
+  },
+  "all_ci_symmetric_in_log_or_and_verdicts_correct": true
+}

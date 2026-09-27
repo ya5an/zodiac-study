@@ -1,0 +1,38 @@
+{
+  "sensitivity.csv": {
+    "rows": 27,
+    "numerical_match": true,
+    "byte_match": true
+  },
+  "h1_multinomial.csv": {
+    "rows": 1848,
+    "numerical_match": true,
+    "byte_match": true
+  },
+  "boundary_discontinuity.csv": {
+    "rows": 7,
+    "numerical_match": true,
+    "byte_match": true
+  },
+  "boundary_spec_grid.csv": {
+    "rows": 42,
+    "numerical_match": true,
+    "byte_match": true
+  },
+  "internal_baseline_no_athletes.csv": {
+    "rows": 2,
+    "numerical_match": true,
+    "byte_match": true
+  },
+  "02_primary_analysis": {
+    "execution_ok": true,
+    "png_byte_match": true,
+    "n_png": 8
+  },
+  "03_report": {
+    "execution_ok": true,
+    "png_byte_match": true,
+    "n_png": 4
+  },
+  "tracked_files_unchanged": true
+}
