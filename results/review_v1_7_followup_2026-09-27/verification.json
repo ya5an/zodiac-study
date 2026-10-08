@@ -1,0 +1,12 @@
+{
+  "head": "e44411d",
+  "both_findings_closed": true,
+  "only_csv_change": "cluster p now empty",
+  "point_estimates_above_1_10": 90,
+  "cluster_effects": 0,
+  "report_notebook_html_synchronized": true,
+  "notebook_code_unchanged": true,
+  "notebook_execution_ok": true,
+  "png_byte_match": true,
+  "n_png": 4
+}
