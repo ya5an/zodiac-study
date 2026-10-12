@@ -70,8 +70,8 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python src/07_negative_controls.py # отрицательные контроли (~40 мин)
 .venv/bin/python src/08_verify_dates.py      # сверка дат с Nobel API
 .venv/bin/python src/09_triangulation.py     # Transfermarkt / Nobel / EveryPolitician
-.venv/bin/python src/10_exploratory_battery.py  # 36 фольклорных пар (exploratory)
-.venv/bin/python src/11_anomaly_investigation.py  # расследование аномалий батареи (Козерог/инженеры и др.)
+.venv/bin/python src/10_exploratory_battery.py  # 36 популярных утверждений (exploratory)
+.venv/bin/python src/11_anomaly_investigation.py  # расследование аномалий набора (Козерог/инженеры и др.)
 .venv/bin/python src/12_seasonality_shape.py # форма сезонности: население (OWID) vs Wikidata
 .venv/bin/python src/13_sensitivity.py       # сенситивити S1-S6 (обещания пререга)
 .venv/bin/python src/14_internal_baseline.py # внутренний бейзлайн + RAE-декомпозиция
