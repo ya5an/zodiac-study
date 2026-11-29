@@ -6,8 +6,8 @@ data/raw/qlever_people_YYYY.parquet — при падении скрипт пр�
 Итог объединяется в data/interim/wikidata_all.parquet.
 """
 
+import argparse
 import io
-import sys
 import time
 from pathlib import Path
 
@@ -137,7 +137,39 @@ def merge() -> None:
     print(f"merged: {len(allp)} rows -> {INTERIM / 'wikidata_all.parquet'}", flush=True)
 
 
+def fetch_geography(reference: Path) -> None:
+    """Обновить коды и континенты. При нескольких ответах сохранить прежний,
+    если он всё ещё есть в Wikidata, иначе выбрать первый код по алфавиту."""
+    for column, prop, filename in [("iso3", "P298", "country_iso3.parquet"),
+                                   ("continent", "P30", "country_continent.parquet")]:
+        old = pd.read_parquet(reference / filename)
+        countries = sorted(set(old["country"]) | {"Q55", "Q756617"})
+        values = " ".join("wd:" + qid for qid in countries)
+        selector = "{ VALUES ?country { " + values + " } } UNION { ?country wdt:P298 ?code . }"
+        label = ' OPTIONAL { ?country rdfs:label ?label . FILTER(LANG(?label)="en") }'
+        include_label = column == "iso3"
+        query = (PREFIXES + "SELECT DISTINCT ?country ?" + column
+                 + (" ?label" if include_label else "") + " WHERE { { " + selector
+                 + " } ?country wdt:" + prop + " ?" + column + " . "
+                 + (label if include_label else "") + " }")
+        df = run_query(query)
+        df["country"] = strip_entity_prefix(df["country"])
+        if column == "continent":
+            df[column] = strip_entity_prefix(df[column])
+        prior = old[["country", column]].drop_duplicates("country").assign(previous=True)
+        df = df.merge(prior, on=["country", column], how="left")
+        df = df.sort_values(["country", "previous", column], ascending=[True, False, True])
+        df = df.drop_duplicates("country").drop(columns="previous").reset_index(drop=True)
+        df.to_parquet(reference / filename, index=False)
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--geography", action="store_true",
+                        help="также обновить справочники P298 и P30 из текущего индекса")
+    args = parser.parse_args()
+    if args.geography:
+        fetch_geography(ROOT / "data/reference")
     fetch_people()
     fetch_aux()
     merge()

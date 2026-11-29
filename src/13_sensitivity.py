@@ -35,8 +35,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from analysis_prep import control_sign_probs, control_sign_var, load_analysis_frame
-from stats_lib import (equivalence_verdict, homogeneous_association, observed_vs_expected,
+from analysis_prep import control_sign_probs, control_sign_var, julian_risk_mask, load_analysis_frame
+from stats_lib import (bh_fdr, equivalence_verdict, homogeneous_association, observed_vs_expected,
                        offset_logit_or, pairwise_log_or, simultaneous_ci)
 from utils import SIGNS
 
@@ -48,14 +48,6 @@ GROUPS = [
     ("H3_Aries_athletes", "h3_sports", "Aries"),
     ("H4_Pisces_music_art", "h4_music_art", "Pisces"),
 ]
-
-# Национальные переходы на григорианский календарь (год, с которого даты надёжны)
-JULIAN_RISK = {
-    **{c: 1918 for c in ("RUS UKR BLR ARM AZE GEO KAZ KGZ TJK TKM UZB MDA "
-                         "LVA LTU EST").split()},
-    "GRC": 1923, "SRB": 1919, "BGR": 1916,
-}
-
 
 def strata_for(df, mask, sign, exclude_jan1=True, with_var=False):
     strata = []
@@ -107,7 +99,7 @@ def h1_multinomial(df):
     Кластерные отвечают на вопрос, обобщается ли контраст на другие страны;
     вердикт equivalence_cluster — по ним.
     """
-    sub, cats = primary.h1_subset(df)
+    sub, cats = primary.h1_subset(df[["birth_country", "decade", "sign", "category_primary"]])
     grouped = sub.groupby(["birth_country", "decade"])
     strata = grouped.ngroup().to_numpy()
     stratum_country = pd.factorize(
@@ -199,12 +191,13 @@ def main() -> None:
     rows = []
 
     # S1: рождённые 1 января включены, ожидания безусловные
-    df1 = load_analysis_frame(exclude_jan1=False)
+    df1 = load_analysis_frame(exclude_jan1=False, columns=["decade", "year", "sign", "n_categories"])
     print(f"S1 jan1_included: n={len(df1)}")
     rows.append(h1_row("S1_jan1_included", df1))
     rows += group_rows("S1_jan1_included", df1, exclude_jan1=False)
 
-    df = load_analysis_frame()
+    df = df1.loc[~df1["born_jan1"]]
+    del df1
 
     # S2: только настоящий P19
     df2 = df[df["country_source"] == "place_of_birth"]
@@ -212,17 +205,22 @@ def main() -> None:
     rows.append(h1_row("S2_p19_only", df2))
     rows += group_rows("S2_p19_only", df2)
 
+    del df2
+
     # S3: исключение мультикатегорийных (только H1 — группы H2-H4 флаговые)
     df3 = df[df["n_categories"] == 1]
     print(f"S3 single_category: n={len(df3)}")
     rows.append(h1_row("S3_single_category", df3))
 
+    del df3
+
     # S4: исключение юлиански-рисковых когорт
-    risk = df["iso3"].map(JULIAN_RISK)
-    df4 = df[risk.isna() | (df["year"] >= risk)]
+    df4 = df[~julian_risk_mask(df)]
     print(f"S4 no_julian_risk: n={len(df4)} (исключено {len(df) - len(df4)})")
     rows.append(h1_row("S4_no_julian_risk", df4))
     rows += group_rows("S4_no_julian_risk", df4)
+
+    del df4
 
     # S5: неопределённость контроля в CI (основная выборка)
     print("S5 control_var")
@@ -242,6 +240,10 @@ def main() -> None:
     out = pd.DataFrame(rows)
     (ROOT / "results" / "tables").mkdir(parents=True, exist_ok=True)
     out.to_csv(ROOT / "results" / "tables" / "sensitivity.csv", index=False)
+    # Строгая спецификация §3.6 при превышении порога в спот-чеке.
+    strict = out.loc[out["scenario"].eq("S4_no_julian_risk")].copy()
+    strict["p_fdr"] = bh_fdr(strict["p"].tolist())
+    strict.to_csv(ROOT / "results/tables/primary_julian_excluded.csv", index=False)
     detail.to_csv(ROOT / "results" / "tables" / "h1_multinomial.csv", index=False)
     print(out.to_string(index=False))
 

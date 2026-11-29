@@ -23,7 +23,8 @@ import importlib
 primary = importlib.import_module("05_analysis_primary")
 
 CONTINENT_NAMES = {"Q46": "Europe", "Q48": "Asia", "Q49": "North America",
-                   "Q18": "South America", "Q15": "Africa", "Q538": "Oceania"}
+                   "Q18": "South America", "Q15": "Africa", "Q538": "Oceania",
+                   "Q55643": "Oceania"}
 
 RAE_SPECS = [  # (имя, флаг, iso3, месяц отсечки)
     ("soccer_England", "rae_soccer", "GBR", 9),
@@ -33,24 +34,26 @@ RAE_SPECS = [  # (имя, флаг, iso3, месяц отсечки)
 
 
 def run_robustness(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
+    df = df[["birth_country", "decade", "year", "country_source", "sign",
+             "category_primary", "sitelinks", "gender"]].copy()
     df["continent"] = resolve_country(df, country_continent_map()).map(CONTINENT_NAMES)
     thr = df["sitelinks"].quantile(0.9)
 
     subsets = {
-        "all": df,
-        **{f"continent_{v}": df[df["continent"] == v]
-           for v in ("Europe", "Asia", "North America")},
-        "era_1900_1929": df[df["decade"] <= 1920],
-        "era_1930_1959": df[(df["decade"] >= 1930) & (df["decade"] <= 1950)],
-        "era_1960_1989": df[df["decade"] >= 1960],
-        "gender_male": df[df["gender"] == "male"],
-        "gender_female": df[df["gender"] == "female"],
-        "top10pct_sitelinks": df[df["sitelinks"] >= thr],
-        "bottom90pct_sitelinks": df[df["sitelinks"] < thr],
+        "all": slice(None),
+        **{f"continent_{v}": df["continent"] == v
+           for v in sorted(df["continent"].dropna().unique())},
+        "era_1900_1929": df["year"].between(1900, 1929),
+        "era_1930_1959": df["year"].between(1930, 1959),
+        "era_1960_1989": df["year"].between(1960, 1989),
+        "gender_male": df["gender"] == "male",
+        "gender_female": df["gender"] == "female",
+        "top10pct_sitelinks": df["sitelinks"] >= thr,
+        "bottom90pct_sitelinks": df["sitelinks"] < thr,
     }
     rows = []
-    for name, sub in subsets.items():
+    for name, mask in subsets.items():
+        sub = df.loc[mask, ["birth_country", "decade", "sign", "category_primary"]]
         if len(sub) < 20000:
             continue
         r = primary.run_h1(sub)
@@ -99,6 +102,6 @@ def run_rae(df: pd.DataFrame) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "year", "month", "sign", "sitelinks", "gender"])
     run_robustness(df).to_csv(ROOT / "results" / "tables" / "robustness.csv", index=False)
     run_rae(df).to_csv(ROOT / "results" / "tables" / "h_rae.csv", index=False)

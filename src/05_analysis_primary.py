@@ -40,16 +40,22 @@ def h1_subset(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
 
 
 def run_h1(df: pd.DataFrame) -> dict:
-    sub, cats = h1_subset(df)
+    sub, cats = h1_subset(df[["birth_country", "decade", "sign", "category_primary"]])
 
-    tables = []
-    for _, g in sub.groupby(["birth_country", "decade"]):
-        t = pd.crosstab(g["sign"], g["category_primary"]) \
-            .reindex(index=SIGNS, columns=cats, fill_value=0)
-        tables.append(t.to_numpy())
+    if sub.empty or sub["category_primary"].nunique() < 2:
+        return {"stat": np.nan, "df": 0, "p": np.nan, "n": len(sub),
+                "n_categories": len(cats), "n_strata": sub.groupby(["birth_country", "decade"]).ngroups,
+                "cramers_v_pooled": np.nan}
+
+    group = sub.groupby(["birth_country", "decade"]).ngroup().to_numpy()
+    sign = pd.Categorical(sub["sign"], categories=SIGNS).codes.astype(np.int64)
+    category = pd.Categorical(sub["category_primary"], categories=cats).codes
+    n_strata = int(group.max()) + 1
+    cell = (group * len(SIGNS) + sign) * len(cats) + category
+    counts = np.bincount(cell, minlength=n_strata * len(SIGNS) * len(cats))
+    tables = counts.reshape(n_strata, len(SIGNS), len(cats))
     res = gcmh(tables)
-    pooled = pd.crosstab(sub["sign"], sub["category_primary"]) \
-        .reindex(index=SIGNS, columns=cats, fill_value=0).to_numpy()
+    pooled = tables.sum(axis=0)
     res["cramers_v_pooled"] = cramers_v(pooled)
     res["n"] = int(sub.shape[0])
     res["n_categories"] = len(cats)
@@ -58,17 +64,21 @@ def run_h1(df: pd.DataFrame) -> dict:
 
 def strata_for_group(df: pd.DataFrame, mask: pd.Series, target_sign: str):
     """Страты iso3×decade с контролем: n, obs целевого знака, ожидаемая вероятность."""
-    strata, skipped = [], 0
+    strata = []
+    missing_iso = int((mask & df["iso3"].isna()).sum())
+    missing_decade = 0
     g = df[mask & df["iso3"].notna()]
     for (iso3, decade), grp in g.groupby(["iso3", "decade"]):
         probs = control_sign_probs(iso3, int(decade))
         if probs is None:
-            skipped += len(grp)
+            missing_decade += len(grp)
             continue
         strata.append({"n": len(grp), "obs": int((grp["sign"] == target_sign).sum()),
                        "p": float(probs[target_sign]),
                        "probs_all": probs, "iso3": iso3, "decade": decade})
-    return strata, skipped
+    return strata, {"skipped_missing_iso3": missing_iso,
+                    "skipped_missing_seasonal": missing_decade,
+                    "skipped_no_control": missing_iso + missing_decade}
 
 
 def plot_group(df, mask, strata, name):
@@ -93,7 +103,7 @@ def plot_group(df, mask, strata, name):
 def main() -> None:
     from stats_lib import observed_vs_expected
 
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "sign"])
     print(f"аналитическая выборка: {len(df)}")
 
     rows = []
@@ -114,14 +124,14 @@ def main() -> None:
             print(f"{name}: нет страт с контролем")
             continue
         res = observed_vs_expected(strata)
-        res["skipped_no_control"] = skipped
+        res.update(skipped)
         print(name, res)
         rows.append({"hypothesis": name, "stat": res["z"], "df": np.nan, "p": res["p"],
                      "n": res["n"], "n_strata": len(strata),
                      "odds_ratio": res["odds_ratio"],
                      "or_ci": f"[{res['or_ci_lo']:.3f}, {res['or_ci_hi']:.3f}]",
                      "obs": res["obs"], "exp": round(res["exp"], 1),
-                     "skipped_no_control": skipped})
+                     **skipped})
         plot_group(df, df[flag], strata, name)
 
     tab = pd.DataFrame(rows)

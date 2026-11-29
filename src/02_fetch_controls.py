@@ -2,7 +2,7 @@
 
 Основной источник: Our World in Data `births-per-month-annual` (Human Mortality Database).
 Семантика: среднесуточное число рождений на миллион населения, по месяцам года.
-45 стран, 1840-2024 — покрывает основные страны Wikidata-выборки.
+Покрытие по странам и годам определяется загруженным снимком.
 
 Дополнительный источник (UNdata Demographic Yearbook table 55) докачивается при
 доступности; при недоступности фиксируется как ограничение (см. PREREGISTRATION §5:
@@ -34,16 +34,19 @@ MONTHS = ["January", "February", "March", "April", "May", "June",
 
 
 def fetch_owid(refresh: bool = False) -> pd.DataFrame:
-    """По умолчанию — версионируемый снимок OWID от 2026-07-11 (data/reference).
-    refresh=True скачивает текущую версию в data/raw: это новый сбор данных,
+    """По умолчанию — версионируемый снимок OWID из data/reference.
+    refresh=True сохраняет текущую версию в data/raw и data/reference: это новый сбор данных,
     а не воспроизведение опубликованных результатов (OWID обновляется)."""
     if not refresh:
         return pd.read_csv(REFERENCE / "owid_births_monthly.csv")
     r = requests.get(OWID_URL, headers={"User-Agent": UA}, timeout=300)
     r.raise_for_status()
     RAW.mkdir(parents=True, exist_ok=True)
+    df = pd.read_csv(io.BytesIO(r.content))
+    valid_years(df)  # проверить схему перед заменой снимка
     (RAW / "owid_births_monthly.csv").write_bytes(r.content)
-    return pd.read_csv(io.BytesIO(r.content))
+    (REFERENCE / "owid_births_monthly.csv").write_bytes(r.content)
+    return df
 
 
 MAX_MONTH_RATIO = 5.0

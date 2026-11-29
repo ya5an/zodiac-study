@@ -48,7 +48,7 @@ NON_JAN_CUTOFF = {"GBR": 9, "JPN": 4}  # футбольные отсечки н�
 
 def mh_internal(df: pd.DataFrame, flag: str, sign: str) -> dict:
     """MH-OR «знак × принадлежность к группе» по стратам страна×декада."""
-    d = df[df["birth_country"].notna()]
+    d = df.loc[df["birth_country"].notna(), ["birth_country", "decade", "sign", flag]]
     base = d.groupby(["birth_country", "decade"], observed=True).agg(
         N=("sign", "size"), S=("sign", lambda s: int((s == sign).sum())))
     grp = d[d[flag]].groupby(["birth_country", "decade"], observed=True).agg(
@@ -153,7 +153,7 @@ def matched_decomposition(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "sign"])
     print(f"аналитическая выборка: {len(df)}")
     tables_dir = ROOT / "results" / "tables"
     tables_dir.mkdir(parents=True, exist_ok=True)

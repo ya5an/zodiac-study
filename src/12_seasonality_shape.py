@@ -86,7 +86,7 @@ def main() -> None:
     print("== население: индекс суточного темпа (100 = средний день) ==")
     print(shape.to_string(index=False))
 
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "month"])
     oe = wikidata_monthly_oe(df, seasonal)
     oe.to_csv(RESULTS / "wikidata_monthly_oe.csv", index=False)
     print(f"\n== O/E всей выборки Wikidata против населения (n={oe['obs'].sum()}) ==")

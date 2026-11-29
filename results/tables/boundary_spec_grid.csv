@@ -1,43 +1,43 @@
 group,boundary,bandwidth,trend_degree,jump_or,jump_ci_lo,jump_ci_hi,overdispersion,equivalence
-actors,вход в Льва 23 июля,20,1,1.0571,0.9916,1.127,1.4748,underpowered
-actors,вход в Льва 23 июля,20,2,1.0173,0.9243,1.1196,1.4494,underpowered
-actors,вход в Льва 23 июля,30,1,1.0117,0.9607,1.0655,1.4488,null_confirmed
-actors,вход в Льва 23 июля,30,2,1.0537,0.9756,1.1379,1.4138,underpowered
-actors,вход в Льва 23 июля,45,1,1.0362,0.993,1.0813,1.4749,null_confirmed
-actors,вход в Льва 23 июля,45,2,1.0272,0.9627,1.096,1.5081,null_confirmed
-actors,выход из Льва 23 августа,20,1,0.9533,0.9044,1.0048,1.0,underpowered
-actors,выход из Льва 23 августа,20,2,0.9504,0.8774,1.0295,1.0,underpowered
-actors,выход из Льва 23 августа,30,1,0.9764,0.9321,1.0228,1.1688,null_confirmed
-actors,выход из Льва 23 августа,30,2,0.9297,0.8707,0.9927,1.0317,underpowered
-actors,выход из Льва 23 августа,45,1,0.9622,0.9263,0.9995,1.1824,null_confirmed
-actors,выход из Льва 23 августа,45,2,0.9679,0.9134,1.0256,1.207,null_confirmed
-politicians,вход в Льва 23 июля,20,1,0.9787,0.936,1.0233,1.3192,null_confirmed
-politicians,вход в Льва 23 июля,20,2,0.9968,0.9309,1.0674,1.3419,null_confirmed
-politicians,вход в Льва 23 июля,30,1,0.9643,0.926,1.0041,1.6445,null_confirmed
-politicians,вход в Льва 23 июля,30,2,1.0012,0.9452,1.0605,1.4457,null_confirmed
-politicians,вход в Льва 23 июля,45,1,0.985,0.9528,1.0184,1.6805,null_confirmed
-politicians,вход в Льва 23 июля,45,2,0.9686,0.9223,1.0173,1.5989,null_confirmed
-politicians,выход из Льва 23 августа,20,1,0.9703,0.9242,1.0187,1.5693,null_confirmed
-politicians,выход из Льва 23 августа,20,2,0.9917,0.9202,1.0688,1.5967,null_confirmed
-politicians,выход из Льва 23 августа,30,1,0.9472,0.9097,0.9862,1.6326,null_confirmed
-politicians,выход из Льва 23 августа,30,2,0.9851,0.9272,1.0466,1.6044,null_confirmed
-politicians,выход из Льва 23 августа,45,1,0.9545,0.9238,0.9862,1.6034,null_confirmed
-politicians,выход из Льва 23 августа,45,2,0.9566,0.911,1.0043,1.578,null_confirmed
-athletes_jan1_countries,отсечка 2 января,20,1,1.2728,1.1967,1.3538,2.3737,effect
-athletes_jan1_countries,отсечка 2 января,20,2,1.2909,1.162,1.4341,2.4773,effect
-athletes_jan1_countries,отсечка 2 января,30,1,1.2553,1.2024,1.3106,1.8165,effect
-athletes_jan1_countries,отсечка 2 января,30,2,1.2967,1.2101,1.3895,1.8322,effect
-athletes_jan1_countries,отсечка 2 января,45,1,1.2611,1.2209,1.3026,1.5916,effect
-athletes_jan1_countries,отсечка 2 января,45,2,1.2538,1.1928,1.318,1.5525,effect
-athletes_jan1_countries,граница Овна 21 марта,20,1,1.0128,0.9664,1.0615,1.7033,null_confirmed
-athletes_jan1_countries,граница Овна 21 марта,20,2,1.0364,0.9641,1.1143,1.7687,underpowered
-athletes_jan1_countries,граница Овна 21 марта,30,1,1.0116,0.9752,1.0493,1.5504,null_confirmed
-athletes_jan1_countries,граница Овна 21 марта,30,2,1.0198,0.9643,1.0785,1.6022,null_confirmed
-athletes_jan1_countries,граница Овна 21 марта,45,1,1.0211,0.9921,1.051,1.4473,null_confirmed
-athletes_jan1_countries,граница Овна 21 марта,45,2,1.0054,0.9629,1.0497,1.4335,null_confirmed
-athletes_jan1_countries,граница Рыб 19 февраля,20,1,1.0145,0.9726,1.0582,1.3583,null_confirmed
-athletes_jan1_countries,граница Рыб 19 февраля,20,2,0.9994,0.9384,1.0644,1.3142,null_confirmed
-athletes_jan1_countries,граница Рыб 19 февраля,30,1,1.0175,0.9838,1.0524,1.3115,null_confirmed
-athletes_jan1_countries,граница Рыб 19 февраля,30,2,1.0209,0.9694,1.0752,1.3559,null_confirmed
-athletes_jan1_countries,граница Рыб 19 февраля,45,1,0.9973,0.9692,1.0262,1.4215,null_confirmed
-athletes_jan1_countries,граница Рыб 19 февраля,45,2,1.0278,0.985,1.0724,1.3843,null_confirmed
+actors,вход в Льва 23 июля,20,1,1.0486,0.9828,1.1188,1.5596,underpowered
+actors,вход в Льва 23 июля,20,2,1.0084,0.9155,1.1108,1.5229,underpowered
+actors,вход в Льва 23 июля,30,1,1.0018,0.9507,1.0557,1.5321,null_confirmed
+actors,вход в Льва 23 июля,30,2,1.0443,0.9663,1.1287,1.4861,underpowered
+actors,вход в Льва 23 июля,45,1,1.0277,0.984,1.0734,1.5849,null_confirmed
+actors,вход в Льва 23 июля,45,2,1.0173,0.9522,1.0869,1.6198,null_confirmed
+actors,выход из Льва 23 августа,20,1,0.951,0.903,1.0015,1.0,underpowered
+actors,выход из Льва 23 августа,20,2,0.9535,0.8813,1.0316,1.0,underpowered
+actors,выход из Льва 23 августа,30,1,0.9764,0.9322,1.0227,1.2019,null_confirmed
+actors,выход из Льва 23 августа,30,2,0.9281,0.8694,0.9909,1.0603,underpowered
+actors,выход из Льва 23 августа,45,1,0.9617,0.9259,0.999,1.2154,null_confirmed
+actors,выход из Льва 23 августа,45,2,0.9684,0.914,1.0262,1.2424,null_confirmed
+politicians,вход в Льва 23 июля,20,1,0.9828,0.9411,1.0263,1.303,null_confirmed
+politicians,вход в Льва 23 июля,20,2,0.9953,0.9311,1.0639,1.3302,null_confirmed
+politicians,вход в Льва 23 июля,30,1,0.9713,0.9326,1.0116,1.7424,null_confirmed
+politicians,вход в Льва 23 июля,30,2,1.0044,0.9485,1.0637,1.4979,null_confirmed
+politicians,вход в Льва 23 июля,45,1,0.9909,0.9587,1.0242,1.7335,null_confirmed
+politicians,вход в Льва 23 июля,45,2,0.9746,0.9285,1.023,1.6316,null_confirmed
+politicians,выход из Льва 23 августа,20,1,0.9773,0.934,1.0225,1.424,null_confirmed
+politicians,выход из Льва 23 августа,20,2,1.003,0.9358,1.0751,1.4372,null_confirmed
+politicians,выход из Льва 23 августа,30,1,0.9518,0.9159,0.9891,1.5495,null_confirmed
+politicians,выход из Льва 23 августа,30,2,0.9959,0.9409,1.0542,1.4799,null_confirmed
+politicians,выход из Льва 23 августа,45,1,0.9557,0.9256,0.9867,1.6067,null_confirmed
+politicians,выход из Льва 23 августа,45,2,0.9635,0.9185,1.0106,1.5857,null_confirmed
+athletes_jan1_countries,отсечка 2 января,20,1,1.2687,1.1924,1.3498,2.4668,effect
+athletes_jan1_countries,отсечка 2 января,20,2,1.2946,1.165,1.4387,2.5644,effect
+athletes_jan1_countries,отсечка 2 января,30,1,1.2549,1.2012,1.311,1.9235,effect
+athletes_jan1_countries,отсечка 2 января,30,2,1.2935,1.2058,1.3876,1.9453,effect
+athletes_jan1_countries,отсечка 2 января,45,1,1.2576,1.2175,1.2991,1.6416,effect
+athletes_jan1_countries,отсечка 2 января,45,2,1.253,1.1916,1.3177,1.6215,effect
+athletes_jan1_countries,граница Овна 21 марта,20,1,1.0088,0.9629,1.0569,1.7289,null_confirmed
+athletes_jan1_countries,граница Овна 21 марта,20,2,1.0303,0.9588,1.1072,1.7978,underpowered
+athletes_jan1_countries,граница Овна 21 марта,30,1,1.0068,0.9714,1.0435,1.5245,null_confirmed
+athletes_jan1_countries,граница Овна 21 марта,30,2,1.0158,0.9617,1.0729,1.5749,null_confirmed
+athletes_jan1_countries,граница Овна 21 марта,45,1,1.0174,0.9891,1.0465,1.4193,null_confirmed
+athletes_jan1_countries,граница Овна 21 марта,45,2,1.0012,0.9601,1.0441,1.3936,null_confirmed
+athletes_jan1_countries,граница Рыб 19 февраля,20,1,1.0097,0.9687,1.0524,1.3512,null_confirmed
+athletes_jan1_countries,граница Рыб 19 февраля,20,2,0.9904,0.9309,1.0537,1.3068,null_confirmed
+athletes_jan1_countries,граница Рыб 19 февраля,30,1,1.0143,0.9809,1.0488,1.3345,null_confirmed
+athletes_jan1_countries,граница Рыб 19 февраля,30,2,1.0134,0.9625,1.0669,1.3773,null_confirmed
+athletes_jan1_countries,граница Рыб 19 февраля,45,1,0.9972,0.9693,1.0259,1.4391,null_confirmed
+athletes_jan1_countries,граница Рыб 19 февраля,45,2,1.0231,0.9806,1.0675,1.4205,null_confirmed

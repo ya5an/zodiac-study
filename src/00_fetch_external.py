@@ -5,8 +5,8 @@
 результаты; несовпадение хеша — ошибка):
 - Pantheon 2020 (шаг 04, таксономия профессий);
 - Transfermarkt players.csv, HF ngeorgea/transfermarkt-player-scores, ревизия
-  от 2026-06-29 (шаг 09);
-- индекс EveryPolitician countries.json, коммит e6dc9b4 (шаг 09); popolo-файлы
+  проверена 2026-11-29 (шаг 09);
+- индекс EveryPolitician countries.json, коммит 158e95f (шаг 09); popolo-файлы
   легислатур адресуются в нём по конкретному коммиту, поэтому сборка политиков
   детерминирована и её результат тоже проверяется по SHA256.
 
@@ -36,17 +36,17 @@ PINNED = {
         "c32c2034bd9f7bbf12ad4f27ab1e381b41568a509b46484e417825f390503e99"),
     "transfermarkt_players.csv": (
         "https://huggingface.co/datasets/ngeorgea/transfermarkt-player-scores/resolve/"
-        "7dbc5b38ba6efdc439933b00c2f4b4a7405dd681/players.csv",
-        "3bfb1a6c7bf95eaebb7c9950499ad6499e0bb279a21ff3f97287379dc53c43e3"),
+        "76d6fcbd6e23af5133a8a075f4fbbf764b804715/players.csv",
+        "ea3a3903eda7d40cbf265b3e470307ea60622d7d03a7de06a055b2f1d36bc727"),
     "everypolitician_countries.json": (
         "https://raw.githubusercontent.com/everypolitician/everypolitician-data/"
-        "e6dc9b4adcd34af74aa9199bb98b2f43787d0b74/countries.json",  # последний коммит, 2019-07-02
+        "158e95fcb8e9cb4c9b4f547f24a5bdfd3c8dae23/countries.json",  # ревизия индекса
         "368b46673874f492b73b1d90d20b7e7d222b10703d6b3063f6f3bade12fd0d25"),
 }
 # сборка из закреплённых popolo-файлов детерминирована: хеш результата известен
 EP_PERSONS_SHA256 = "2e65badf4cb800828a9521fa0e21e4519ad80413bc96761069940ec9004d128c"
 NOBEL_URL = "https://api.nobelprize.org/2.1/laureates"
-NOBEL_SHA256 = "354e74e82a1172cc1a00c6cdc8951fc00c199cc8306376105a6a0d04042c06dd"  # выгрузка 2026-09-25
+NOBEL_SHA256 = "b7d78c6bc1cf466d1c19dcbcabf2ae8e285b1a4e7fa70c03f6c4c0d4048b30fc"  # выгрузка 2026-11-29
 
 
 def sha256(path: Path) -> str:

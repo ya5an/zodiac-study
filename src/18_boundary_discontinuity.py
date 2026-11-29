@@ -152,7 +152,7 @@ def boundary_rows(group: str, curve: np.ndarray, targets: list[tuple[str, int]],
 
 
 def main() -> None:
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "month", "day", "sign"])
     print(f"аналитическая выборка: {len(df)}")
     tax = pd.read_csv(ROOT / "data" / "processed" / "occupation_taxonomy.csv", dtype=str)
     pat = anomaly_mod.qid_pattern(tax, occs=["POLITICIAN"])

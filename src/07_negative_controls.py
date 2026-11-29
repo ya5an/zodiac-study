@@ -34,7 +34,8 @@ N_PERMUTATIONS = 200
 def gcmh_for_variable(df: pd.DataFrame, var: str) -> dict:
     cats = df["category_primary"].value_counts()
     cats = cats[cats >= MIN_CATEGORY].index.tolist()
-    sub = df[df["category_primary"].isin(cats) & df["birth_country"].notna()]
+    sub = df.loc[df["category_primary"].isin(cats) & df["birth_country"].notna(),
+                 ["birth_country", "decade", "category_primary", var]]
     sizes = sub.groupby(["birth_country", "decade"]).size()
     good = sizes[sizes >= MIN_STRATUM].index
     sub = sub.set_index(["birth_country", "decade"]).loc[good].reset_index()
@@ -48,7 +49,8 @@ def gcmh_for_variable(df: pd.DataFrame, var: str) -> dict:
 def permutation_control(df: pd.DataFrame, n_perm: int = N_PERMUTATIONS) -> dict:
     cats = df["category_primary"].value_counts()
     cats = cats[cats >= MIN_CATEGORY].index.tolist()
-    sub = df[df["category_primary"].isin(cats) & df["birth_country"].notna()].copy()
+    sub = df.loc[df["category_primary"].isin(cats) & df["birth_country"].notna(),
+                 ["birth_country", "decade", "category_primary", "sign"]]
     sizes = sub.groupby(["birth_country", "decade"]).size()
     good = sizes[sizes >= MIN_STRATUM].index
     sub = sub.set_index(["birth_country", "decade"]).loc[good].reset_index()
@@ -60,17 +62,21 @@ def permutation_control(df: pd.DataFrame, n_perm: int = N_PERMUTATIONS) -> dict:
     strata_codes = strata_codes[order]
     bounds = np.flatnonzero(np.r_[1, np.diff(strata_codes)]).tolist() + [len(sub)]
 
-    signs = sub["sign"].to_numpy().copy()
-    pvals = []
     from utils import SIGNS
+    signs = pd.Categorical(sub["sign"], categories=SIGNS).codes.astype(np.int64)
+    category = pd.Categorical(sub["category_primary"], categories=cats).codes
+    n_signs, n_categories = len(SIGNS), len(cats)
+    n_strata = len(bounds) - 1
+    # При перестановке меняется только знак. Считаем те же таблицы K×S×C,
+    # что crosstab по каждой страте, с одинаковыми порядком строк и seed.
+    cell_base = strata_codes * (n_signs * n_categories) + category
+    n_cells = n_strata * n_signs * n_categories
+    pvals = []
     for it in range(n_perm):
-        for i in range(len(bounds) - 1):
-            lo, hi = bounds[i], bounds[i + 1]
+        for lo, hi in zip(bounds, bounds[1:]):
             rng.shuffle(signs[lo:hi])
-        sub["sign_perm"] = signs
-        tables = [pd.crosstab(g["sign_perm"], g["category_primary"])
-                  .reindex(index=SIGNS, columns=cats, fill_value=0).to_numpy()
-                  for _, g in sub.groupby(["birth_country", "decade"])]
+        counts = np.bincount(cell_base + signs * n_categories, minlength=n_cells)
+        tables = counts.reshape(n_strata, n_signs, n_categories)
         pvals.append(gcmh(tables)["p"])
         if (it + 1) % 50 == 0:
             print(f"  permutation {it + 1}/{n_perm}", flush=True)
@@ -81,7 +87,7 @@ def permutation_control(df: pd.DataFrame, n_perm: int = N_PERMUTATIONS) -> dict:
 
 
 def main() -> None:
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "year", "month", "day", "sign"])
     df["day_parity"] = np.where(df["day"] % 2 == 0, "even", "odd")
     df["weekday"] = [dt.date(y, m, d).weekday()
                      for y, m, d in zip(df["year"], df["month"], df["day"])]

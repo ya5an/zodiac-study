@@ -5,10 +5,10 @@ type: software
 authors:
   - name: "zodiac-study authors"
     email: asan3demir@gmail.com
-date-released: 2026-07-12
-version: "1.1"
+date-released: 2026-11-29
+version: "1.8"
 abstract: >-
-  Preregistered test of folk-astrology sign-profession claims on 2.5M
+  Preregistered test of folk-astrology sign-profession claims on 2.6M
   Wikidata biographies of notable people (not the general population),
   with seasonal-birth controls, relative age effect positive control,
   negative controls, sensitivity analyses and triangulation on external

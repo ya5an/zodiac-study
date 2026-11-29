@@ -1,0 +1,125 @@
+"""Regression checks for the November refresh and the six review findings."""
+import importlib
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+primary = importlib.import_module("05_analysis_primary")
+robustness = importlib.import_module("06_analysis_robustness")
+battery = importlib.import_module("10_exploratory_battery")
+validation = importlib.import_module("16_taxonomy_validation")
+from analysis_prep import julian_risk_mask
+
+
+def test_historical_julian_risk_uses_birth_country():
+    frame = pd.DataFrame({"iso3": [None, "SUN", "RUS", None, "GRC", "CAN"],
+                          "birth_country": ["Q34266", "Q15180", "Q159", "Q34266", "Q41", "Q16"],
+                          "year": [1917, 1900, 1918, 1918, 1922, 1900]})
+    assert julian_risk_mask(frame).tolist() == [True, True, False, False, True, False]
+    historic = pd.DataFrame({"iso3": [None]*4, "birth_country": ["Q241748", "Q241748", "Q2305208", "Q36704"],
+                             "year": [1918, 1919, 1917, 1915]})
+    assert julian_risk_mask(historic).tolist() == [True, False, True, False]
+
+
+def test_finance_flags_use_labeled_finance_occupations():
+    groups = {(sign, rank): qids for sign, rank, _, _, qids in battery.BATTERY}
+    taxonomy = pd.read_csv(battery.ROOT / "data/processed/occupation_taxonomy.csv").set_index("qid")
+    for key in [("Taurus", 1), ("Capricorn", 3)]:
+        assert set(taxonomy.loc[list(groups[key]), "label"]) == {"banker", "financier"}
+
+
+def test_primary_coverage_accounts_for_every_group_member(monkeypatch):
+    frame = pd.DataFrame({"iso3": [None, "X", "X", "Y"], "decade": [1900]*4,
+                          "sign": ["Leo"]*4})
+    monkeypatch.setattr(primary, "control_sign_probs",
+                        lambda country, decade: {"Leo": .1} if country == "X" else None)
+    rows, skips = primary.strata_for_group(frame, frame.sign.eq("Leo"), "Leo")
+    assert skips == {"skipped_missing_iso3": 1, "skipped_missing_seasonal": 1,
+                     "skipped_no_control": 2}
+    assert sum(r["n"] for r in rows) + skips["skipped_no_control"] == len(frame)
+
+
+def test_taxonomy_review_is_tied_to_the_reviewed_mapping():
+    sample = pd.DataFrame({"qid": ["a", "b", "c"], "label": ["a", "b", "c"],
+                           "domain": ["X"]*3, "pantheon_occupation": ["old", "new", None]})
+    reviewed = sample.iloc[:2].copy()
+    reviewed["pantheon_occupation"] = "old"
+    reviewed["domain_verdict"] = reviewed["occ_verdict"] = "correct"
+    reviewed["note"] = ""
+    reviewed["review_source"] = "fixture"
+    result = validation.assess(sample, reviewed)
+    assert result.occ_verdict.tolist() == ["correct", "unreviewed", "unmapped"]
+    assert result.domain_verdict.tolist() == ["correct", "unreviewed", "unreviewed"]
+
+
+def test_robustness_includes_eligible_regions_and_stops_at_1989(monkeypatch):
+    n = 20000
+    df = pd.DataFrame({"birth_country": np.repeat(["Q1", "Q2", "Q3"], n),
+                       "country_source": "place_of_birth", "year": np.tile([1989, 1990], 3*n//2),
+                       "sitelinks": 5, "gender": "male", "sign": "Leo", "category_primary": "X"})
+    df["decade"] = df.year // 10 * 10
+    monkeypatch.setattr(robustness, "country_continent_map",
+                        lambda: pd.Series({"Q1": "Q15", "Q2": "Q18", "Q3": "Q55643"}))
+    def summarize(group):
+        return dict(stat=0, df=1, p=1, n=len(group), n_strata=1, cramers_v_pooled=0)
+    monkeypatch.setattr(primary, "run_h1", summarize)
+    size = robustness.run_robustness(df).set_index("subset").n
+    assert size["era_1960_1989"] == 30000
+    for region in ["Africa", "South America", "Oceania"]:
+        assert size["continent_"+region] == n
+
+
+def test_permutation_counts_preserve_strata_and_rng_order(monkeypatch):
+    neg = importlib.import_module("07_negative_controls")
+    from stats_lib import gcmh
+    from utils import SIGNS
+
+    monkeypatch.setattr(neg, "MIN_CATEGORY", 1)
+    monkeypatch.setattr(neg, "MIN_STRATUM", 1)
+    rng = np.random.default_rng(12)
+    df = pd.DataFrame({"birth_country": np.tile(["C", "A", "B"], 60),
+                       "decade": 1970, "sign": rng.choice(SIGNS, 180),
+                       "category_primary": rng.choice(["X", "Y", "Z"], 180)})
+    ordered = df.sort_values(["birth_country", "decade"], kind="stable").copy()
+    cats = df.category_primary.value_counts().index
+    rng = np.random.default_rng(20260711)
+    pvals = []
+    signs = ordered.sign.to_numpy().copy()
+    for _ in range(3):
+        for start in range(0, len(ordered), 60):
+            rng.shuffle(signs[start:start+60])
+        ordered["permuted"] = signs
+        tables = [pd.crosstab(g.permuted, g.category_primary)
+                  .reindex(index=SIGNS, columns=cats, fill_value=0).to_numpy()
+                  for _, g in ordered.groupby("birth_country")]
+        pvals.append(gcmh(tables)["p"])
+    assert neg.permutation_control(df, 3)["min_p"] == pytest.approx(min(pvals))
+
+
+def test_dual_calendar_date_in_parentheses():
+    spot = importlib.import_module("15_julian_spotcheck")
+    for date in ["4 (17) March 1910", "4 (17) марта 1910"]:
+        found = spot.extract_dates("{{birth date|df=yes|1910|3|4}} " + date)
+        assert spot.classify(1910, 3, 17, found) == "ok"
+
+
+def test_h1_integer_counts_match_stratified_crosstabs(monkeypatch):
+    from stats_lib import gcmh, cramers_v
+    from utils import SIGNS
+
+    monkeypatch.setattr(primary, "MIN_CATEGORY", 1)
+    monkeypatch.setattr(primary, "MIN_STRATUM", 1)
+    rng = np.random.default_rng(4)
+    df = pd.DataFrame({"sign": rng.choice(SIGNS, 320), "category_primary": rng.choice(list("ABC"), 320),
+                       "birth_country": rng.choice(["country1", "country2"], 320),
+                       "decade": rng.choice([1910, 1970], 320)})
+    sub, cats = primary.h1_subset(df)
+    tables = [pd.crosstab(g.sign, g.category_primary).reindex(index=SIGNS, columns=cats, fill_value=0).to_numpy()
+              for _, g in sub.groupby(["birth_country", "decade"])]
+    computed = primary.run_h1(df)
+    assert computed["stat"] == pytest.approx(gcmh(tables)["stat"])
+    assert computed["cramers_v_pooled"] == pytest.approx(cramers_v(np.sum(tables, axis=0)))

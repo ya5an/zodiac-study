@@ -1,101 +1,101 @@
-qid,label,n_people,pantheon_occupation,domain,map_source,domain_verdict,occ_verdict,note
-Q1622272,university teacher,124814,,SCIENCE & TECHNOLOGY,manual,correct,correct,
-Q662729,public figure,1542,CELEBRITY,PUBLIC FIGURE,manual,correct,correct,
-Q2526255,film director,45758,FILM DIRECTOR,ARTS,label_match,correct,correct,
-Q644687,illustrator,14948,,ARTS,manual,correct,correct,
-Q183945,record producer,11231,MUSICIAN,ARTS,pantheon_vote,correct,correct,
-Q1930187,journalist,85451,JOURNALIST,HUMANITIES,label_match,correct,correct,
-Q40348,lawyer,41010,LAWYER,INSTITUTIONS,label_match,correct,correct,
-Q593644,chemist,14910,CHEMIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q3400985,academic,7915,,SCIENCE & TECHNOLOGY,manual,correct,correct,
-Q1028181,painter,67045,PAINTER,ARTS,label_match,correct,correct,
-Q82955,politician,389695,POLITICIAN,INSTITUTIONS,label_match,correct,correct,
-Q937857,association football player,195808,SOCCER PLAYER,SPORTS,pantheon_vote,correct,correct,
-Q36180,writer,154104,WRITER,HUMANITIES,label_match,correct,correct,
-Q82594,computer scientist,7469,COMPUTER SCIENTIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q876864,editing staff,10122,WRITER,HUMANITIES,pantheon_vote,correct,imprecise,editing staff -> WRITER; домен верен
-Q15296811,draftsperson,9594,,ARTS,manual,borderline,correct,draftsperson -> ARTS; технический чертёжник ближе к S&T
-Q36834,composer,56982,COMPOSER,ARTS,label_match,correct,correct,
-Q378622,racing driver,4156,RACING DRIVER,SPORTS,label_match,correct,correct,
-Q158852,conductor,12755,CONDUCTOR,ARTS,label_match,correct,correct,
-Q28389,screenwriter,45598,,ARTS,manual,correct,correct,
-Q81096,engineer,25127,ENGINEER,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q12369333,amateur wrestler,7325,WRESTLER,SPORTS,pantheon_vote,correct,correct,
-Q170790,mathematician,17639,MATHEMATICIAN,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q3282637,film producer,20500,ACTOR,ARTS,pantheon_vote,correct,imprecise,film producer -> ACTOR; в словаре есть PRODUCER — загрязняет группу H2 (актёры)
-Q16267607,classical philologist,2623,,HUMANITIES,manual,correct,correct,
-Q1076502,choir director,2966,COMPOSER,ARTS,pantheon_vote,correct,imprecise,choir director -> COMPOSER; ближе CONDUCTOR
-Q14467526,linguist,10937,LINGUIST,HUMANITIES,label_match,correct,correct,
-Q133485,rabbi,1327,RELIGIOUS FIGURE,INSTITUTIONS,manual,correct,correct,
-Q212980,psychologist,10050,PSYCHOLOGIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q10800557,film actor,53201,ACTOR,ARTS,pantheon_vote,correct,correct,
-Q482980,author,16369,WRITER,HUMANITIES,manual,correct,correct,
-Q14089670,rugby union player,14278,RUGBY PLAYER,SPORTS,manual,correct,correct,
-Q15117302,volleyball player,11054,VOLLEYBALL PLAYER,SPORTS,label_match,correct,correct,
-Q639669,musician,59842,MUSICIAN,ARTS,label_match,correct,correct,
-Q33999,actor,177745,ACTOR,ARTS,label_match,correct,correct,
-Q2259451,stage actor,24378,ACTOR,ARTS,pantheon_vote,correct,correct,
-Q12299841,cricketer,21213,CRICKETER,SPORTS,label_match,correct,correct,
-Q43845,businessperson,42945,BUSINESSPERSON,BUSINESS & LAW,label_match,correct,correct,
-Q131524,entrepreneur,16841,BUSINESSPERSON,BUSINESS & LAW,manual,correct,correct,
-Q10379007,theatrologist,1231,,HUMANITIES,manual,correct,correct,
-Q4164507,art critic,2036,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q11569986,printmaker,3048,PAINTER,ARTS,pantheon_vote,correct,imprecise,printmaker -> PAINTER; домен верен
-Q13382605,Nordic combined skier,839,SKIER,SPORTS,pantheon_vote,correct,correct,
-Q11513337,athletics competitor,29227,ATHLETE,SPORTS,pantheon_vote,correct,correct,
-Q45199,sailor,1144,MILITARY PERSONNEL,INSTITUTIONS,manual,borderline,correct,sailor -> MILITARY PERSONNEL; матрос не обязательно военный
-Q42973,architect,24196,ARCHITECT,ARTS,label_match,correct,correct,
-Q635734,archivist,4512,,HUMANITIES,manual,correct,correct,
-Q5137576,ice hockey coach,3285,HOCKEY PLAYER,SPORTS,pantheon_vote,correct,imprecise,ice hockey coach -> HOCKEY PLAYER; есть COACH — слегка загрязняет H-RAE Канада
-Q728711,Playboy Playmate,839,ACTOR,ARTS,pantheon_vote,error,correct,Playboy Playmate -> ACTOR/ARTS; корректно MODEL/PUBLIC FIGURE
-Q37226,teacher,36708,PUBLIC WORKER,INSTITUTIONS,manual,correct,correct,
-Q18702210,bandy player,1038,,SPORTS,manual,correct,correct,
-Q2504617,romanist,2119,,HUMANITIES,manual,correct,correct,
-Q11774891,ice hockey player,27201,HOCKEY PLAYER,SPORTS,pantheon_vote,correct,correct,
-Q1925963,graphic artist,14245,,ARTS,manual,correct,correct,
-Q774306,surgeon,4659,PHYSICIAN,SCIENCE & TECHNOLOGY,manual,correct,correct,
-Q4263842,literary critic,8158,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q10843263,field hockey player,4186,ATHLETE,SPORTS,pantheon_vote,correct,correct,
-Q13382603,ski jumper,1825,SKIER,SPORTS,pantheon_vote,correct,correct,
-Q49757,poet,44009,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q2066131,athlete,15492,ATHLETE,SPORTS,label_match,correct,correct,
-Q10732476,art collector,2167,,HUMANITIES,manual,correct,correct,
-Q12840545,handball player,8350,HANDBALL PLAYER,SPORTS,label_match,correct,correct,
-Q13418253,philologist,9398,,HUMANITIES,manual,correct,correct,
-Q250867,Catholic priest,20195,RELIGIOUS FIGURE,INSTITUTIONS,pantheon_vote,correct,correct,
-Q10798782,television actor,36544,ACTOR,ARTS,pantheon_vote,correct,correct,
-Q708492,council member,1826,POLITICIAN,INSTITUTIONS,manual,correct,correct,
-Q2405480,voice actor,12195,ACTOR,ARTS,pantheon_vote,correct,correct,
-Q189290,military officer,16403,MILITARY PERSONNEL,INSTITUTIONS,manual,correct,correct,
-Q212238,civil servant,21867,POLITICIAN,INSTITUTIONS,pantheon_vote,correct,imprecise,civil servant -> POLITICIAN; ближе PUBLIC WORKER
-Q169470,physicist,18053,PHYSICIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q6625963,novelist,16593,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q1607826,editor,9204,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q4853732,children's writer,8000,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q333634,translator,29013,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q9379869,lecturer,1924,,SCIENCE & TECHNOLOGY,manual,correct,correct,
-Q3665646,basketball player,70757,BASKETBALL PLAYER,SPORTS,label_match,correct,correct,
-Q17167049,literary scholar,9753,WRITER,HUMANITIES,pantheon_vote,correct,correct,
-Q715301,comics artist,6537,COMIC ARTIST,ARTS,pantheon_vote,correct,correct,
-Q488111,pornographic actor,6490,PORNOGRAPHIC ACTOR,PUBLIC FIGURE,label_match,correct,correct,
-Q188094,economist,26478,ECONOMIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q1650915,researcher,21433,,SCIENCE & TECHNOLOGY,manual,correct,correct,
-Q47064,military personnel,28943,MILITARY PERSONNEL,INSTITUTIONS,label_match,correct,correct,
-Q182436,librarian,7959,,HUMANITIES,manual,correct,correct,
-Q11124885,martial artist,502,ACTOR,ARTS,pantheon_vote,error,correct,martial artist -> ACTOR/ARTS (голосование актёрами боевиков); корректно MARTIAL ARTS/SPORTS
-Q177220,singer,71486,SINGER,ARTS,label_match,correct,correct,
-Q2962070,production designer,1563,FILM DIRECTOR,ARTS,pantheon_vote,correct,imprecise,production designer -> FILM DIRECTOR; домен верен
-Q7541856,ceramicist,3907,PAINTER,ARTS,pantheon_vote,correct,imprecise,ceramicist -> PAINTER; ближе SCULPTOR
-Q2251335,school teacher,2217,PUBLIC WORKER,INSTITUTIONS,manual,correct,correct,
-Q2705098,tarento,3515,CELEBRITY,PUBLIC FIGURE,manual,correct,correct,
-Q19841381,Canadian football player,3672,,SPORTS,manual,correct,correct,
-Q3410028,psychoanalyst,1070,PSYCHOLOGIST,SCIENCE & TECHNOLOGY,pantheon_vote,correct,correct,
-Q205375,inventor,2725,INVENTOR,SCIENCE & TECHNOLOGY,label_match,correct,correct,
-Q15978655,consultant,1728,,BUSINESS & LAW,manual,correct,correct,
-Q2462658,manager,5475,,BUSINESS & LAW,manual,correct,correct,
-Q12800682,saxophonist,3003,MUSICIAN,ARTS,pantheon_vote,correct,correct,
-Q13382566,canoeist,3587,ATHLETE,SPORTS,pantheon_vote,correct,correct,
-Q2722764,radio personality,8833,PRESENTER,PUBLIC FIGURE,manual,correct,correct,
-Q611644,Catholic bishop,11443,RELIGIOUS FIGURE,INSTITUTIONS,pantheon_vote,correct,correct,
-Q6665249,judoka,5065,WRESTLER,SPORTS,pantheon_vote,correct,imprecise,judoka -> WRESTLER; домен верен
-Q185351,jurist,29678,POLITICIAN,INSTITUTIONS,pantheon_vote,correct,imprecise,jurist -> POLITICIAN; ближе LAWYER/JUDGE
+qid,label,n_people,pantheon_occupation,domain,map_source,domain_verdict,occ_verdict,note,review_source
+Q1622272,university teacher,143658,,SCIENCE & TECHNOLOGY,manual,correct,unmapped,,manual_2026-07-12
+Q1225716,ornithologist,1664,BIOLOGIST,SCIENCE & TECHNOLOGY,manual,correct,correct,,codex_2026-11-29
+Q201788,historian,51831,HISTORIAN,HUMANITIES,label_match,correct,correct,,codex_2026-11-29
+Q2066131,athlete,16319,ATHLETE,SPORTS,label_match,correct,correct,,manual_2026-07-12
+Q1238570,political scientist,12161,POLITICAL SCIENTIST,INSTITUTIONS,label_match,correct,correct,,codex_2026-11-29
+Q1930187,journalist,91476,JOURNALIST,HUMANITIES,label_match,correct,correct,,manual_2026-07-12
+Q40348,lawyer,43652,LAWYER,INSTITUTIONS,label_match,correct,correct,,manual_2026-07-12
+Q593644,chemist,16107,CHEMIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,,manual_2026-07-12
+Q5716684,dancer,8488,DANCER,ARTS,label_match,correct,correct,,codex_2026-11-29
+Q3665646,basketball player,71681,BASKETBALL PLAYER,SPORTS,label_match,correct,correct,,manual_2026-07-12
+Q82955,politician,403315,POLITICIAN,INSTITUTIONS,label_match,correct,correct,,manual_2026-07-12
+Q36180,writer,165777,WRITER,HUMANITIES,label_match,correct,correct,,manual_2026-07-12
+Q937857,association football player,197276,SOCCER PLAYER,SPORTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q121594,professor,11415,,SCIENCE & TECHNOLOGY,manual,borderline,unmapped,Профессор может преподавать и гуманитарные дисциплины.,codex_2026-11-29
+Q5137571,basketball coach,7815,BASKETBALL PLAYER,SPORTS,pantheon_vote,correct,imprecise,Тренер по баскетболу имеет отдельную категорию COACH.,codex_2026-11-29
+Q15296811,draftsperson,10653,,ARTS,manual,borderline,unmapped,draftsperson -> ARTS; технический чертёжник ближе к S&T,manual_2026-07-12
+Q36834,composer,60591,COMPOSER,ARTS,label_match,correct,correct,,manual_2026-07-12
+Q10547393,local politician,4434,POLITICIAN,INSTITUTIONS,manual,correct,correct,,codex_2026-11-29
+Q158852,conductor,13841,CONDUCTOR,ARTS,label_match,correct,correct,,manual_2026-07-12
+Q10871364,baseball player,27301,BASEBALL PLAYER,SPORTS,label_match,correct,correct,,codex_2026-11-29
+Q2526255,film director,47142,FILM DIRECTOR,ARTS,label_match,correct,correct,,manual_2026-07-12
+Q131512,farmer,7689,POLITICIAN,INSTITUTIONS,pantheon_vote,error,not_assessed,Фермеру приписан домен политика.,codex_2026-11-29
+Q169470,physicist,19634,PHYSICIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,,manual_2026-07-12
+Q250867,Catholic priest,21567,RELIGIOUS FIGURE,INSTITUTIONS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q205375,inventor,2841,INVENTOR,SCIENCE & TECHNOLOGY,label_match,correct,correct,,manual_2026-07-12
+Q832136,business manager,3200,,BUSINESS & LAW,manual,correct,unmapped,,codex_2026-11-29
+Q876864,editing staff,11376,WRITER,HUMANITIES,pantheon_vote,correct,imprecise,editing staff -> WRITER; домен верен,manual_2026-07-12
+Q183945,record producer,11658,MUSICIAN,ARTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q13219637,cellist,1425,MUSICIAN,ARTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q10800557,film actor,54575,ACTOR,ARTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q189290,military officer,17228,MILITARY PERSONNEL,INSTITUTIONS,manual,correct,correct,,manual_2026-07-12
+Q4964182,philosopher,15566,PHILOSOPHER,HUMANITIES,label_match,correct,correct,,codex_2026-11-29
+Q3391743,visual artist,12138,ARTIST,ARTS,manual,correct,correct,,codex_2026-11-29
+Q639669,musician,63264,MUSICIAN,ARTS,label_match,correct,correct,,manual_2026-07-12
+Q2309784,sport cyclist,25392,CYCLIST,SPORTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q33999,actor,182894,ACTOR,ARTS,label_match,correct,correct,,manual_2026-07-12
+Q947873,television presenter,18083,PRESENTER,PUBLIC FIGURE,manual,correct,correct,,codex_2026-11-29
+Q901,scientist,21785,,SCIENCE & TECHNOLOGY,manual,correct,unmapped,,codex_2026-11-29
+Q43845,businessperson,44641,BUSINESSPERSON,BUSINESS & LAW,label_match,correct,correct,,manual_2026-07-12
+Q15924224,internist,2185,PHYSICIAN,SCIENCE & TECHNOLOGY,manual,correct,correct,,codex_2026-11-29
+Q483501,artist,34101,ARTIST,ARTS,label_match,correct,correct,,codex_2026-11-29
+Q998550,bookseller,1290,,BUSINESS & LAW,manual,correct,unmapped,,codex_2026-11-29
+Q765778,organist,3387,COMPOSER,ARTS,pantheon_vote,correct,imprecise,"Органист — исполнитель, категория COMPOSER требует сведений о сочинении музыки.",codex_2026-11-29
+Q8359428,social activist,1229,SOCIAL ACTIVIST,INSTITUTIONS,label_match,correct,correct,,codex_2026-11-29
+Q2159907,criminal,824,EXTREMIST,PUBLIC FIGURE,pantheon_vote,borderline,not_assessed,"Criminal шире категории EXTREMIST, принадлежность к PUBLIC FIGURE спорна.",codex_2026-11-29
+Q12144794,prose writer,4837,WRITER,HUMANITIES,pantheon_vote,correct,correct,,codex_2026-11-29
+Q2259451,stage actor,25135,ACTOR,ARTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q202883,veterinarian,3499,PHYSICIAN,SCIENCE & TECHNOLOGY,manual,correct,imprecise,"Ветеринар лечит животных, в группу PHYSICIAN попадают также врачи людей.",codex_2026-11-29
+Q2251335,school teacher,2316,PUBLIC WORKER,INSTITUTIONS,manual,correct,correct,,manual_2026-07-12
+Q188094,economist,29703,ECONOMIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,,manual_2026-07-12
+Q628099,association football coach,37787,SOCCER PLAYER,SPORTS,pantheon_vote,correct,imprecise,"Футбольный тренер отнесён к игрокам, доступна категория COACH.",codex_2026-11-29
+Q13382981,luger,814,ATHLETE,SPORTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q18702210,bandy player,1041,,SPORTS,manual,correct,unmapped,,manual_2026-07-12
+Q486748,pianist,15258,MUSICIAN,ARTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q1397808,resistance fighter,5026,MILITARY PERSONNEL,INSTITUTIONS,manual,borderline,not_assessed,Участие в сопротивлении не всегда указывает на военную профессию.,codex_2026-11-29
+Q4263842,literary critic,8691,WRITER,HUMANITIES,pantheon_vote,correct,correct,,manual_2026-07-12
+Q17486376,sport shooter,4478,ATHLETE,SPORTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q1900167,psychotherapist,1952,PSYCHOLOGIST,SCIENCE & TECHNOLOGY,pantheon_vote,correct,imprecise,Психотерапевт может иметь медицинское образование и не быть психологом.,codex_2026-11-29
+Q2732142,statistician,2393,STATISTICIAN,SCIENCE & TECHNOLOGY,label_match,correct,correct,,codex_2026-11-29
+Q49757,poet,46219,WRITER,HUMANITIES,pantheon_vote,correct,correct,,manual_2026-07-12
+Q1925963,graphic artist,16467,,ARTS,manual,correct,unmapped,,manual_2026-07-12
+Q182436,librarian,8949,,HUMANITIES,manual,correct,unmapped,,manual_2026-07-12
+Q13382576,rower,10023,ATHLETE,SPORTS,pantheon_vote,correct,imprecise,"Гребцу присвоен общий класс ATHLETE, доступна категория ROWER.",codex_2026-11-29
+Q12299841,cricketer,21475,CRICKETER,SPORTS,label_match,correct,correct,,manual_2026-07-12
+Q10798782,television actor,37244,ACTOR,ARTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q860918,Esperantist,1960,,HUMANITIES,manual,borderline,unmapped,Владение эсперанто само по себе не задаёт профессию.,codex_2026-11-29
+Q11338576,boxer,13040,BOXER,SPORTS,label_match,correct,correct,,codex_2026-11-29
+Q1650915,researcher,23808,,SCIENCE & TECHNOLOGY,manual,correct,unmapped,,manual_2026-07-12
+Q16533,judge,19699,JUDGE,INSTITUTIONS,label_match,correct,correct,,codex_2026-11-29
+Q6625963,novelist,17421,WRITER,HUMANITIES,pantheon_vote,correct,correct,,manual_2026-07-12
+Q753110,songwriter,17629,MUSICIAN,ARTS,manual,correct,correct,,codex_2026-11-29
+Q82594,computer scientist,8659,COMPUTER SCIENTIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,,manual_2026-07-12
+Q13414980,Australian rules football player,9752,,SPORTS,manual,correct,unmapped,,codex_2026-11-29
+Q15117302,volleyball player,11144,VOLLEYBALL PLAYER,SPORTS,label_match,correct,correct,,manual_2026-07-12
+Q3332711,medievalist,2061,HISTORIAN,HUMANITIES,manual,correct,correct,,codex_2026-11-29
+Q11513337,athletics competitor,30305,ATHLETE,SPORTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q1028181,painter,72774,PAINTER,ARTS,label_match,correct,correct,,manual_2026-07-12
+Q1371925,announcer,6839,PRESENTER,PUBLIC FIGURE,manual,correct,correct,,codex_2026-11-29
+Q212238,civil servant,22740,POLITICIAN,INSTITUTIONS,pantheon_vote,correct,imprecise,civil servant -> POLITICIAN; ближе PUBLIC WORKER,manual_2026-07-12
+Q11774891,ice hockey player,27597,HOCKEY PLAYER,SPORTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q715301,comics artist,6702,COMIC ARTIST,ARTS,pantheon_vote,correct,correct,,manual_2026-07-12
+Q4853732,children's writer,8594,WRITER,HUMANITIES,pantheon_vote,correct,correct,,manual_2026-07-12
+Q47064,military personnel,30119,MILITARY PERSONNEL,INSTITUTIONS,label_match,correct,correct,,manual_2026-07-12
+Q1415090,film score composer,2489,COMPOSER,ARTS,manual,correct,correct,,codex_2026-11-29
+Q18814623,autobiographer,1711,WRITER,HUMANITIES,manual,correct,correct,,codex_2026-11-29
+Q11986654,lobbyist,525,POLITICIAN,INSTITUTIONS,pantheon_vote,correct,imprecise,"Лоббист представляет интересы перед политиками, а сам может не занимать политическую должность.",codex_2026-11-29
+Q13474373,professional wrestler,3843,WRESTLER,SPORTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q386854,drummer,4217,MUSICIAN,ARTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q177220,singer,74035,SINGER,ARTS,label_match,correct,correct,,manual_2026-07-12
+Q1781198,agronomist,3988,,SCIENCE & TECHNOLOGY,manual,correct,unmapped,,codex_2026-11-29
+Q808967,barrister,2949,POLITICIAN,INSTITUTIONS,pantheon_vote,correct,imprecise,Барристер — юрист; в таксономии доступен LAWYER.,codex_2026-11-29
+Q185351,jurist,34905,POLITICIAN,INSTITUTIONS,pantheon_vote,correct,imprecise,jurist -> POLITICIAN; ближе LAWYER/JUDGE,manual_2026-07-12
+Q5137576,ice hockey coach,3315,HOCKEY PLAYER,SPORTS,pantheon_vote,correct,imprecise,ice hockey coach -> HOCKEY PLAYER; есть COACH — слегка загрязняет H-RAE Канада,manual_2026-07-12
+Q1792450,art historian,13003,HISTORIAN,HUMANITIES,manual,correct,correct,,codex_2026-11-29
+Q215536,merchant,3923,,BUSINESS & LAW,manual,correct,unmapped,,codex_2026-11-29
+Q846750,jockey,1839,,SPORTS,manual,correct,unmapped,,codex_2026-11-29
+Q1075651,keyboardist,1108,MUSICIAN,ARTS,pantheon_vote,correct,correct,,codex_2026-11-29
+Q2462658,manager,5822,,BUSINESS & LAW,manual,correct,unmapped,,manual_2026-07-12
+Q3621491,archaeologist,9278,ARCHAEOLOGIST,SCIENCE & TECHNOLOGY,label_match,correct,correct,,codex_2026-11-29
+Q2095549,aircraft pilot,5700,ASTRONAUT,EXPLORATION,pantheon_vote,correct,imprecise,Для пилота самолёта доступна категория PILOT.,codex_2026-11-29

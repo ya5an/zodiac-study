@@ -1,8 +1,8 @@
 """Триангуляция на источниках, независимых от Wikidata (PREREGISTRATION §9).
 
 Источники:
-1. Transfermarkt (HF ngeorgea/transfermarkt-player-scores, обновление 2026-06) —
-   собственная база Transfermarkt, полностью независима от Wikidata. 43K футболистов
+1. Transfermarkt (HF ngeorgea/transfermarkt-player-scores, снимок 2026-11-29) —
+   собственная база Transfermarkt, полностью независима от Wikidata. Футболисты
    с полными датами и страной рождения. Проверяем: RAE Англия/Япония, «эффект Овна».
 2. Nobel Prize API — независимый источник. Тест независимости знак × категория премии.
 3. EveryPolitician (архив 2019) — ЧАСТИЧНО независим (даты собирались из парламентских

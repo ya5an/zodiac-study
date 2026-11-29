@@ -26,7 +26,7 @@ BATTERY = [
     ("Aries", 1, "предприниматель", {"BUSINESSPERSON"}, set()),
     ("Aries", 2, "спортсмен/тренер [dup H3b]", {"__SPORTS_DOMAIN__"}, set()),
     ("Aries", 3, "военный/спасатель [dup H3a]", {"MILITARY PERSONNEL"}, set()),
-    ("Taurus", 1, "финансист/банкир", set(), {"Q806798", "Q15895020"}),
+    ("Taurus", 1, "финансист/банкир", set(), {"Q806798", "Q1979607"}),
     ("Taurus", 2, "дизайнер", {"DESIGNER", "FASHION DESIGNER"}, set()),
     ("Taurus", 3, "шеф-повар/ресторатор", {"CHEF"}, set()),
     ("Gemini", 1, "журналист", {"JOURNALIST"}, set()),
@@ -54,7 +54,7 @@ BATTERY = [
     ("Sagittarius", 3, "тревел-блогер", None, None),
     ("Capricorn", 1, "руководитель/CEO", {"BUSINESSPERSON"}, set()),
     ("Capricorn", 2, "инженер/архитектор", {"ENGINEER", "ARCHITECT"}, set()),
-    ("Capricorn", 3, "финансист", set(), {"Q806798", "Q15895020"}),
+    ("Capricorn", 3, "финансист", set(), {"Q806798", "Q1979607"}),
     ("Aquarius", 1, "IT/программист", {"COMPUTER SCIENTIST"}, {"Q5482740"}),
     ("Aquarius", 2, "учёный/изобретатель (домен науки)", {"__SCIENCE_DOMAIN__"},
      {"Q205375"}),
@@ -99,7 +99,7 @@ def build_flags(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "sign"])
     df = build_flags(df)
     rows = []
     for sign, rank, name, occs, qids in BATTERY:

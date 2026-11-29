@@ -42,8 +42,8 @@ def _country_map(snapshot: str, column: str) -> pd.Series:
     не сопоставляются. Для королевств см. resolve_country."""
     snap = pd.read_parquet(REFERENCE / snapshot)[["country", column]]
     over = pd.read_csv(REFERENCE / "country_overrides.csv", dtype=str)[["country", column]]
-    assert not over["country"].isin(snap["country"]).any(), "override дублирует снимок"
-    both = pd.concat([snap.drop_duplicates("country"), over], ignore_index=True)
+    # Дополнения заполняют отсутствующие страны в текущем снимке.
+    both = pd.concat([snap, over], ignore_index=True).drop_duplicates("country")
     return both.set_index("country")[column]
 
 
@@ -65,8 +65,42 @@ def resolve_country(df: pd.DataFrame, cmap: pd.Series) -> pd.Series:
     return out.mask(ambiguous)
 
 
-def load_analysis_frame(exclude_jan1: bool = True) -> pd.DataFrame:
-    df = pd.read_parquet(PROCESSED / "dataset_categorized.parquet")
+# Национальные переходы на григорианский календарь (год, с которого даты надёжны)
+JULIAN_RISK = {
+    **{c: 1918 for c in ("RUS UKR BLR ARM AZE GEO KAZ KGZ TJK TKM UZB MDA "
+                         "LVA LTU EST").split()},
+    "GRC": 1923, "SRB": 1919, "BGR": 1916,
+}
+
+
+# Исторические обозначения тех же рисковых территорий в снимке. Год относится
+# к когорте рождения даже при позднейшем гражданстве. Югославия без конкретной
+# республики не локализует место рождения в Сербии.
+HISTORICAL_JULIAN_RISK = {
+    "Q34266": 1918, "Q15180": 1918,  # Российская империя, СССР
+    "Q2305208": 1918, "Q2184": 1918,  # РСФСР
+    "Q2895": 1918, "Q133356": 1918, "Q132856": 1918, "Q131337": 1918,  # союзные республики
+    "Q243610": 1918, "Q457167": 1918, "Q4470663": 1918,  # Украина
+    "Q68682": 1918, "Q61291": 1918, "Q746558": 1918,  # Бухара и Хорезм
+    "Q241748": 1919,  # Королевство Сербия
+}
+
+
+def julian_risk_mask(df: pd.DataFrame) -> pd.Series:
+    """Рисковые годы рождения по ISO3 или историческому идентификатору."""
+    cutoff = df["birth_country"].map(HISTORICAL_JULIAN_RISK).fillna(df["iso3"].map(JULIAN_RISK))
+    return df["year"].lt(cutoff).fillna(False)
+
+
+def load_analysis_frame(exclude_jan1: bool = True, columns: list[str] | None = None) -> pd.DataFrame:
+    required = ["birth_country", "country_source", "category_primary", "born_jan1", "occupations"]
+    selected = None if columns is None else list(dict.fromkeys(required + columns))
+    df = pd.read_parquet(PROCESSED / "dataset_categorized.parquet", columns=selected,
+                         use_threads=False, pre_buffer=False)
+    keep = df["category_primary"].notna()
+    if exclude_jan1:
+        keep &= ~df["born_jan1"]
+    df = df.loc[keep]
     tax = pd.read_csv(PROCESSED / "occupation_taxonomy.csv", dtype=str)
     qid_occ = tax.dropna(subset=["pantheon_occupation"]).set_index("qid")["pantheon_occupation"]
     qid_domain = tax.dropna(subset=["domain"]).set_index("qid")["domain"]
@@ -76,7 +110,8 @@ def load_analysis_frame(exclude_jan1: bool = True) -> pd.DataFrame:
     occ_d, dom_d = qid_occ.to_dict(), qid_domain.to_dict()
     flags = {"h2_actor": [], "h3_military": [], "h3_sports": [],
              "h4_music_art": [], "rae_soccer": [], "rae_hockey": []}
-    for occs in df["occupations"].fillna(""):
+    codes, distinct = pd.factorize(df["occupations"].fillna(""))
+    for occs in distinct:
         qids = occs.split("|") if occs else []
         occ_set = {occ_d[q] for q in qids if q in occ_d}
         dom_set = {dom_d[q] for q in qids if q in dom_d}
@@ -87,12 +122,7 @@ def load_analysis_frame(exclude_jan1: bool = True) -> pd.DataFrame:
         flags["rae_soccer"].append(bool(occ_set & RAE_SOCCER))
         flags["rae_hockey"].append(bool(occ_set & RAE_HOCKEY))
     for k, v in flags.items():
-        df[k] = v
-
-    keep = df["category_primary"].notna()
-    if exclude_jan1:
-        keep &= ~df["born_jan1"]
-    df = df[keep].copy()
+        df[k] = pd.array(v, dtype=bool).take(codes)
     return df
 
 

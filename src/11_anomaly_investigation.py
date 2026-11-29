@@ -104,7 +104,7 @@ def internal_baseline(df: pd.DataFrame, flag: str, sign: str) -> dict:
 
 
 def main() -> None:
-    df = load_analysis_frame()
+    df = load_analysis_frame(columns=["decade", "month", "sign"])
     tax = pd.read_csv(ROOT / "data" / "processed" / "occupation_taxonomy.csv",
                       dtype={"qid": str})
 

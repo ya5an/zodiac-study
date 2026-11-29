@@ -1,81 +1,81 @@
-person,name,iso3,date,article,verdict
-Q16388704,Hovhannes Mamikonyan,ARM,1907-02-20,,no_article
-Q12161534,Vladimir Tkachenko,UKR,1903-01-02,"ru.wikipedia.org/Ткаченко, Владимир Матвеевич",unparsed
-Q1226580,Dinmukhamed Konayev,KAZ,1912-01-12,en.wikipedia.org/Dinmukhamed Kunaev,ok
-Q4536660,Pavel Yakimov,RUS,1910-07-13,"ru.wikipedia.org/Якимов, Павел Никитович",unparsed
-Q22342817,Grigori Tšutšelov,EST,1907-11-30,"ru.wikipedia.org/Чучелов, Григорий Алексеевич",ok
-Q6069761,Irina Belotelkin,UKR,1913-01-01,en.wikipedia.org/Irina Belotelkin,ok
-Q14102356,Elektra Apostolou,GRC,1912-02-20,en.wikipedia.org/Ilektra Apostolou,ok
-Q12364301,Ida Loo-Talvari,EST,1901-06-19,en.wikipedia.org/Ida Loo-Talvari,ok
-Q2587279,Vladimir Svetilko,RUS,1915-09-28,en.wikipedia.org/Vladimir Svetilko,ok
-Q1964696,Mariya Oktyabrskaya,UKR,1907-07-21,en.wikipedia.org/Mariya Oktyabrskaya,unparsed
-Q24352627,Konstantine Koberidze,GEO,1917-01-05,"ru.wikipedia.org/Коберидзе, Константин Ефимович",unparsed
-Q4153658,Timurbäk Däwlätşin,RUS,1904-05-26,en.wikipedia.org/Tamurbek Dawletschin,ok
-Q4159978,Aghashirin Jafarov,AZE,1906-07-10,en.wikipedia.org/Aghashirin Jafarov,ok
-Q4164888,Isidore Dolidze,GEO,1915-04-05,"ru.wikipedia.org/Долидзе, Исидор Самсонович",unparsed
-Q98830008,Abdusalom Rakhimov,TJK,1917-11-09,"ru.wikipedia.org/Рахимов, Абдусалом Рахимович",unparsed
-Q4095489,,RUS,1914-04-24,"ru.wikipedia.org/Бояркин, Василий Илларионович",unparsed
-Q4421956,Semen Skliarenko,UKR,1901-03-07,"ru.wikipedia.org/Скляренко, Семён Дмитриевич",unparsed
-Q12271193,Adalbert Antonov,BGR,1909-12-10,"ru.wikipedia.org/Антонов, Адалберт",unparsed
-Q215540,Joe Hajos,SRB,1907-03-10,,no_article
-Q3635479,Baruch Korff,UKR,1914-07-04,en.wikipedia.org/Baruch Korff,ok
-Q4397460,Vasily Romanyuk,UKR,1910-01-30,"ru.wikipedia.org/Романюк, Василий Григорьевич",ok
-Q12085454,,UKR,1914-10-04,"ru.wikipedia.org/Бузник, Виктор Михайлович",unparsed
-Q1002280,Ernő Fodor,UKR,1906-06-01,,no_article
-Q22482241,Matthias Giljum,SRB,1902-04-09,en.wikipedia.org/Matthias Giljum,ok
-Q15071311,,RUS,1909-10-28,"ru.wikipedia.org/Ломодуров, Николай Зиновьевич",unparsed
-Q1984491,Vasyl Kuk,UKR,1913-01-11,en.wikipedia.org/Vasyl Kuk,ok
-Q17420791,Kostas Loules,GRC,1906-04-18,,no_article
-Q2895992,Chaim Mordechai Aizik Hodakov,RUS,1902-01-12,en.wikipedia.org/Chaim Mordechai Aizik Hodakov,ok
-Q4525605,,RUS,1913-01-18,"ru.wikipedia.org/Шмарёв, Алексей Тихонович",ok
-Q1280992,Žikica Jovanović Španac,SRB,1914-03-17,en.wikipedia.org/Žikica Jovanović Španac,ok
-Q7367915,Rose Rand,UKR,1903-06-14,en.wikipedia.org/Rose Rand,ok
-Q11038494,Józef Obrębski,UKR,1905-02-18,,no_article
-Q17388305,Boris Dimitrov,BGR,1912-07-21,en.wikipedia.org/Boris Dimitrov,ok
-Q19612991,Frumenty Abakumov,RUS,1915-12-13,"ru.wikipedia.org/Абакумов, Фрументий Николаевич",unparsed
-Q176962,Jacques Companéez,UKR,1906-03-05,en.wikipedia.org/Jacques Companeez,unparsed
-Q326266,Irving Chernev,UKR,1900-01-29,en.wikipedia.org/Irving Chernev,unparsed
-Q370346,Maxim Hermaniuk,UKR,1911-10-30,en.wikipedia.org/Maxim Hermaniuk,ok
-Q13055011,Venera Hakobyan,GEO,1904-08-15,,no_article
-Q13052523,Garegin Petrosyan,ARM,1902-09-10,"ru.wikipedia.org/Петросян, Гарегин Бахшиевич",ok
-Q28357505,Irina Savuskan,UKR,1905-07-04,"ru.wikipedia.org/Савускан, Ирина Александровна",ok
-Q9147754,Alfred Majewski,UKR,1907-05-29,,no_article
-Q17266366,Grigory Tikhonov,KAZ,1912-04-10,"ru.wikipedia.org/Тихонов, Григорий Матвеевич",ok
-Q4290294,Isaak Menaker,RUS,1905-01-17,"ru.wikipedia.org/Менакер, Исаак Михайлович",unparsed
-Q20622586,Spiridon Grigoryev,RUS,1910-12-12,"ru.wikipedia.org/Григорьев, Спиридон Алексеевич",ok
-Q12165236,Aleksey Falin,RUS,1908-10-08,"ru.wikipedia.org/Фалин, Алексей Иванович",ok
-Q86002462,Veronika Leonidovna Voronina,RUS,1910-05-14,"ru.wikipedia.org/Воронина, Вероника Леонидовна",unparsed
-Q9342793,Stanisław Piasecki,UKR,1900-12-15,en.wikipedia.org/Stanisław Piasecki,ok
-Q15480223,Yuri Yakovlevich Basilevsky,RUS,1912-05-03,"ru.wikipedia.org/Базилевский, Юрий Яковлевич",ok
-Q12093427,Volodymyr Shayan,UKR,1908-08-02,en.wikipedia.org/Volodymyr Shaian,ok
-Q7490788,Shaul Yisraeli,BLR,1909-07-14,en.wikipedia.org/Shaul Yisraeli,unparsed
-Q12281269,Ivan Funev,BGR,1900-07-24,"ru.wikipedia.org/Фунев, Иван",ok
-Q124135,Zino Davidoff,UKR,1906-03-11,en.wikipedia.org/Zino Davidoff,ok
-Q16658480,Vasil Varanianski,UKR,1901-08-25,"ru.wikipedia.org/Воронянский, Василий Трофимович",unparsed
-Q2640856,Aleksis Dreimanis,LVA,1914-08-13,en.wikipedia.org/Aleksis Dreimanis,unparsed
-Q13031752,Natallia Vishnewskaya,LTU,1907-05-03,,no_article
-Q766031,Anatole Jakovsky,MDA,1907-08-13,en.wikipedia.org/Anatole Jakovsky,unparsed
-Q20512752,Hovhannes Ghanalanyan,GEO,1911-02-19,,no_article
-Q2910381,Shalom Levin,BLR,1916-03-27,en.wikipedia.org/Shalom Levin,ok
-Q4151534,,RUS,1911-03-07,"ru.wikipedia.org/Гуденко, Павел Гаврилович",ok
-Q3615112,Anatoly Kharlampiyev,RUS,1906-10-29,en.wikipedia.org/Anatoly Kharlampiyev,ok
-Q3919801,Iwan Kasiak,BLR,1909-11-01,"ru.wikipedia.org/Косяк, Иван",unparsed
-Q4216979,Moisey Kasyanik,UKR,1911-11-10,en.wikipedia.org/Moisey Kasyanik,mismatch
-Q4457222,,UKR,1916-01-05,"ru.wikipedia.org/Тикунов, Григорий Яковлевич",unparsed
-Q153322,Alexander Pechersky,UKR,1909-02-22,en.wikipedia.org/Alexander Pechersky,ok
-Q4382141,Vasiliy Prokhorov,RUS,1906-02-12,"ru.wikipedia.org/Прохоров, Василий Ильич",unparsed
-Q18278782,Oleg Tolstikov,RUS,1905-12-27,en.wikipedia.org/Oleg Tolstikov,ok
-Q4089087,,UKR,1914-01-18,"ru.wikipedia.org/Богатырь, Пётр Устинович",unparsed
-Q4076872,Rūdolfs Baltaisvilks,LVA,1903-08-13,"ru.wikipedia.org/Балтайсвилкс, Рудольф",unparsed
-Q4086690,Kuzma Bilibin,RUS,1908-03-14,"ru.wikipedia.org/Билибин, Кузьма Яковлевич",unparsed
-Q1287890,Geza Šifliš,SRB,1907-02-25,en.wikipedia.org/Geza Šifliš,ok
-Q7153400,Paul Saagpakk,EST,1910-09-02,en.wikipedia.org/Paul Saagpakk,ok
-Q8431268,Zinaida Bandaryna,BLR,1909-10-11,"ru.wikipedia.org/Бондарина, Зинаида Александровна",unparsed
-Q4521943,Ivan Shevelev,RUS,1904-07-31,"ru.wikipedia.org/Шевелёв, Иван Григорьевич",ok
-Q12668665,Paula Radziulytė,RUS,1905-11-14,en.wikipedia.org/Paulina Radziulytė,mismatch
-Q12106673,Mariya Zerova,UKR,1902-04-07,en.wikipedia.org/Mariya Zerova,ok
-Q4099858,Arnolds Burovs,LVA,1915-04-29,"ru.wikipedia.org/Буровс, Арнолдс",unparsed
-Q4064611,Iosif Amusin,BLR,1910-11-29,en.wikipedia.org/Iosif Amusin,unparsed
-Q7938582,Vladimir Potapov,UKR,1914-01-24,en.wikipedia.org/Vladimir Potapov,ok
-Q7279404,Ray Simons,LVA,1913-01-02,en.wikipedia.org/Ray Alexander Simons,mismatch
-Q38120931,Maria Dimadi,GRC,1907-05-07,en.wikipedia.org/Maria Dimadi,unparsed
+person,name,iso3,birth_country,date,article,revision,verdict
+Q4245245,,RUS,Q159,1903-06-06,"ru.wikipedia.org/Кузовков, Иван Александрович",153368717,unparsed
+Q15066464,Viktor Yershov,RUS,Q159,1905-11-22,"ru.wikipedia.org/Ершов, Виктор Захарович",148709006,unparsed
+Q11710951,Icikas Meskupas-Adomas,LTU,Q37,1907-08-20,en.wikipedia.org/Icikas Meskupas-Adomas,1372896035,ok
+Q88681319,,RUS,Q159,1903-01-23,"ru.wikipedia.org/Орлова, Мария Андреевна",149278341,ok
+Q4069555,David Lvovich Armand,RUS,Q159,1905-04-14,"ru.wikipedia.org/Арманд, Давид Львович",155717295,ok
+Q4157998,Osip Denisov,RUS,Q159,1912-08-02,"ru.wikipedia.org/Денисов, Осип Андреевич",148708075,unparsed
+Q1509195,Georgiy Shilov,RUS,Q159,1917-02-03,en.wikipedia.org/Georgiy Shilov,1372612173,ok
+Q4142297,Vasily Golubev,RUS,Q159,1912-11-16,"ru.wikipedia.org/Голубев, Василий Фёдорович",152288662,unparsed
+Q1252079,Fricis Kaņeps,LVA,Q211,1916-08-10,en.wikipedia.org/Fricis Kaņeps,1382842817,ok
+Q4503581,Semyon Tsvigun,UKR,Q212,1917-09-28,en.wikipedia.org/Semyon Tsvigun,1380877643,ok
+Q6073538,Petr Emelyanovich Nedbailo,RUS,Q159,1907-07-12,"ru.wikipedia.org/Недбайло, Пётр Емельянович",148002128,unparsed
+Q4227911,Kostas Koligiannis,GRC,Q41,1909-07-26,en.wikipedia.org/Kostas Koligiannis,1365880650,unparsed
+Q10991816,Georgy Ergis,RUS,Q159,1908-04-03,"ru.wikipedia.org/Эргис, Георгий Устинович",154541190,unparsed
+Q4140986,Nikoloz Gogichaishvili,GEO,Q230,1903-05-07,"ru.wikipedia.org/Гогичаишвили, Николай Иванович",153242953,unparsed
+Q983248,Menachem Savidor,UKR,Q212,1917-08-20,en.wikipedia.org/Menachem Savidor,1352225485,ok
+Q4159562,Abdusalim Dehqonboyev,UZB,Q265,1906-10-26,"ru.wikipedia.org/Дехканбаев, Абдусалим",151615896,unparsed
+Q4525605,,RUS,Q159,1913-01-18,"ru.wikipedia.org/Шмарёв, Алексей Тихонович",148289518,ok
+Q567321,Xhafer Deva,SRB,Q403,1904-02-21,en.wikipedia.org/Xhafer Deva,1382489002,ok
+Q9179008,Branko Ćirlić,SRB,Q403,1916-07-08,,,no_article
+Q12282479,Kamen Zidarov,BGR,Q219,1902-09-16,"ru.wikipedia.org/Зидаров, Камен",151668849,unparsed
+Q63226220,Mate Mirianashvili,GEO,Q230,1906-10-05,"ru.wikipedia.org/Мирианашвили, Матвей Михайлович",152761251,ok
+Q8861685,Stanisław Herbst,EST,Q191,1907-07-12,en.wikipedia.org/Stanisław Herbst,1386980252,ok
+Q1969846,Alexander Golovanov,RUS,Q159,1904-08-07,en.wikipedia.org/Alexander Golovanov,1379854430,ok
+Q4232177,Nikolay Antonovich Kopaev,RUS,Q159,1914-01-11,"ru.wikipedia.org/Копаев, Николай Антонович",155802975,unparsed
+Q4249675,,RUS,Q159,1900-10-02,"ru.wikipedia.org/Кутушев, Ахмет Шагиахметович",152601773,unparsed
+Q28355015,Erika Aland-Vernik,EST,Q191,1913-05-03,,,no_article
+Q98830008,Abdusalom Rakhimov,TJK,Q863,1917-11-09,"ru.wikipedia.org/Рахимов, Абдусалом Рахимович",153438208,unparsed
+Q4295575,,KAZ,Q232,1909-01-13,"ru.wikipedia.org/Мирза-Ахмедов, Мансур Зияевич",151293720,unparsed
+Q10330692,Misha Black,AZE,Q227,1910-10-16,en.wikipedia.org/Misha Black,1384124629,ok
+Q2051861,Parashkev Hadjiev,BGR,Q219,1912-04-27,en.wikipedia.org/Parashkev Hadjiev,1360122162,ok
+Q4252209,Leonid Lavrov,RUS,Q159,1906-11-11,"ru.wikipedia.org/Лавров, Леонид Алексеевич",151405561,unparsed
+Q3657409,Gary Koshnitsky,MDA,Q217,1907-10-06,en.wikipedia.org/Gary Koshnitsky,1388180950,ok
+Q12361102,Eduard Männik,EST,Q191,1906-01-12,"ru.wikipedia.org/Мянник, Эдуард Янович",146882157,unparsed
+Q5993901,Igor Śmiałowski,RUS,Q159,1917-06-20,en.wikipedia.org/Igor Śmiałowski,1364671118,ok
+Q16437759,Ibrahim Tazhiyev,SUN,Q15180,1904-01-20,"ru.wikipedia.org/Тажиев, Ибрагим Тажиевич",148746704,unparsed
+Q29329953,Tatyana Tolstoy-Paus,RUS,Q159,1914-09-20,en.wikipedia.org/Tatiana Tolstoy-Paus,1347359937,ok
+Q4054891,Aleksandr Abramov,RUS,Q159,1900-12-01,"ru.wikipedia.org/Абрамов, Александр Иванович (писатель)",147494183,unparsed
+Q132524,Ayn Rand,RUS,Q159,1905-02-02,en.wikipedia.org/Ayn Rand,1388528996,ok
+Q4460026,Vladimir Tolubko,UKR,Q212,1914-11-25,"ru.wikipedia.org/Толубко, Владимир Фёдорович",153420355,unparsed
+Q543676,Sergei Bunyachenko,RUS,Q159,1902-10-05,en.wikipedia.org/Sergei Bunyachenko,1380125980,ok
+Q15073927,Mariya Motruk,UKR,Q212,1916-07-01,"ru.wikipedia.org/Мотрук, Мария Леонидовна",146538624,unparsed
+Q125040044,Vladimir Pruss,RUS,Q159,1906-04-22,en.wikipedia.org/Vladimir Pruss,1341438316,unparsed
+Q16408363,August Kukk,EST,Q191,1908-04-24,en.wikipedia.org/August Kukk,1365937551,ok
+Q6306244,Julia Brystiger,UKR,Q212,1902-11-25,en.wikipedia.org/Julia Brystiger,1385540839,ok
+Q461820,Janina Lewandowska,UKR,Q212,1908-04-22,en.wikipedia.org/Janina Lewandowska,1371325427,ok
+Q15066016,,UKR,Q212,1913-05-31,"ru.wikipedia.org/Дребот, Иван Захарович",153437243,unparsed
+Q15071326,Mikhail Lorin,UKR,Q212,1909-09-06,"ru.wikipedia.org/Лорин, Михаил Васильевич",148713201,ok
+Q22665511,Shushanik Nazaryan,ARM,Q399,1913-12-22,,,no_article
+Q8075489,Zuzanna Ginczanka,UKR,Q212,1917-03-21,en.wikipedia.org/Zuzanna Ginczanka,1379611810,mismatch
+Q259539,Archbishop Dositheus II,SRB,Q403,1906-12-07,en.wikipedia.org/Dositej II of Ohrid and Macedonia,1379737463,ok
+Q30346654,,GEO,Q230,1903-06-25,"ru.wikipedia.org/Атовмьян, Арташес Эрвандович",150154838,unparsed
+Q23042848,Koit Annamaa,EST,Q191,1912-09-16,en.wikipedia.org/Koit Annamaa,1364219620,ok
+Q4410517,Anatolii Nicolaevich Svetovidov,RUS,Q159,1903-11-03,"ru.wikipedia.org/Световидов, Анатолий Николаевич",155984394,unparsed
+Q4298070,Anatolii Nikolaevich Mikheev,RUS,Q159,1911-06-03,"ru.wikipedia.org/Михеев, Анатолий Николаевич",148706424,unparsed
+Q4185439,Zhanakait Zalikhanov,RUS,Q159,1917-11-08,"ru.wikipedia.org/Залиханов, Жанакаит Жунусович",149768044,unparsed
+Q4421925,Georgy Skleznyov,BLR,Q184,1911-01-20,"ru.wikipedia.org/Склезнёв, Георгий Михайлович",150480509,unparsed
+Q4450651,Sidi Tal,UKR,Q212,1912-08-08,en.wikipedia.org/Sidi Tal,1346380093,mismatch
+Q15148215,Ivan Fadeev,RUS,Q159,1906-03-24,en.wikipedia.org/Ivan Fadeev,1348935514,ok
+Q13033304,,BLR,Q184,1903-09-22,,,no_article
+Q2025779,Nasiba Zeynalova,AZE,Q227,1916-04-20,en.wikipedia.org/Nasiba Zeynalova,1355083845,ok
+Q318405,Abel Ehrlich,RUS,Q159,1915-09-03,en.wikipedia.org/Abel Ehrlich,1363493397,unparsed
+Q4105426,Vasily Vakhrushev,RUS,Q159,1902-02-28,en.wikipedia.org/Vasily Vakhrushev,1343900613,ok
+Q15132077,Nikifor Kudryavtsev,UKR,Q212,1915-04-15,"ru.wikipedia.org/Кудрявцев, Никифор Лаврентьевич",155169363,unparsed
+Q4370579,Konstantin Nikolayevich Polozov,BLR,Q184,1914-06-26,"ru.wikipedia.org/Полозов, Константин Николаевич",148705289,unparsed
+Q20180659,Voldemar Piperal,EST,Q191,1900-10-17,,,no_article
+Q4227847,Vasily Kolesov,RUS,Q159,1904-09-24,en.wikipedia.org/Vasilii Kolesov,1372003889,ok
+Q438286,Hillel Kook,LTU,Q37,1915-07-24,en.wikipedia.org/Hillel Kook,1363784754,ok
+Q12160174,Fedir Tatsynets,UKR,Q212,1912-01-01,"ru.wikipedia.org/Тацинец, Фёдор Иванович",156242123,unparsed
+Q4234397,Aleksey Kortunov,RUS,Q159,1907-03-28,"ru.wikipedia.org/Кортунов, Алексей Кириллович",151259914,unparsed
+Q4215413,Afanasy Karmanov,RUS,Q159,1907-01-18,"ru.wikipedia.org/Карманов, Афанасий Георгиевич",151617021,unparsed
+Q643831,Dmitri Bystrolyotov,,Q34266,1901-01-04,en.wikipedia.org/Dmitri Bystrolyotov,1375990442,unparsed
+Q4104059,Nikolay Varchuk,UKR,Q212,1912-08-28,"ru.wikipedia.org/Варчук, Николай Изотович",155166764,unparsed
+Q15066496,Matvey Yefimov,RUS,Q159,1909-08-05,"ru.wikipedia.org/Ефимов, Матвей Андреевич",154268566,unparsed
+Q87963,Else Frenkel-Brunswik,UKR,Q212,1908-08-18,en.wikipedia.org/Else Frenkel-Brunswik,1372339882,unparsed
+Q15066763,Khalik Shakirovich Zaimov,RUS,Q159,1914-11-13,"ru.wikipedia.org/Заимов, Халик Шакирович",148710960,ok
+Q4451013,Yehoshua Tan Pai,MDA,Q217,1914-07-02,en.wikipedia.org/Yehoshua Tan Pai,1371893621,ok
+Q17044103,,BLR,Q184,1909-06-27,,,no_article
+Q976333,Paul Kuusberg,EST,Q191,1916-04-30,en.wikipedia.org/Paul Kuusberg,1363363386,ok
+Q3397196,Keraca Visulčeva,GRC,Q41,1911-04-07,en.wikipedia.org/Keraca Visulčeva,1344817418,ok
+Q39082784,,RUS,Q159,1909-03-03,"ru.wikipedia.org/Каде, Халид Баткериевич",153550651,ok
