@@ -259,11 +259,12 @@ def equivalence_verdict(ci_lo: float, ci_hi: float, sesoi: float = 1.10) -> str:
 
 
 def bh_fdr(pvals: list[float]) -> list[float]:
-    """Benjamini-Hochberg корректировка."""
+    """Поправка Бенджамини–Хохберга по вычисленным тестам. Пропуски сохраняются."""
     p = np.asarray(pvals, dtype=float)
-    order = np.argsort(p)
-    m = len(p)
-    adj = np.empty(m)
+    tested = np.flatnonzero(~np.isnan(p))
+    order = tested[np.argsort(p[tested])]
+    m = len(tested)
+    adj = np.full(p.shape, np.nan)
     running = 1.0
     for rank_from_end, idx in enumerate(order[::-1]):
         rank = m - rank_from_end

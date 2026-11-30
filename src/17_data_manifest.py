@@ -16,6 +16,7 @@ versioned/external — ошибка, отсутствие prep — предуп�
 
 import argparse
 import hashlib
+import json
 import subprocess
 import sys
 from datetime import date
@@ -79,6 +80,8 @@ def nrows(paths: list[Path]) -> str:
 def generate() -> None:
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
                             capture_output=True, text=True).stdout.strip()
+    index = json.loads((ROOT / "data/reference/qlever_index.json").read_text())
+    collected = date.fromisoformat(index["collection_date_utc"])
     lines = [
         "# DATA_MANIFEST",
         "",
@@ -88,7 +91,7 @@ def generate() -> None:
         "",
         "Уровни: **versioned** — в Git; **external** — скачиваются",
         "`src/00_fetch_external.py` с проверкой хеша; **prep** — выгрузка QLever",
-        "(живой индекс, выгрузка 2026-11-29 UTC), побайтово не",
+        f"(живой индекс, выгрузка {collected} UTC), побайтово не",
         "воспроизводится и нужна только для пересборки data/processed.",
         "Происхождение и лицензии справочников — `data/reference/README.md`.",
         "",

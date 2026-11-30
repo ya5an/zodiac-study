@@ -53,7 +53,7 @@ QLever-индекс Wikidata обновляется, поэтому повтор
 
 Nobel Prize API (шаги 08, 09) и статьи Википедии (шаг 15) обновляются.
 Манифест сверяет выгрузку Nobel. Результаты проверки статей фиксируются
-в `results/tables/julian_spotcheck.csv`.
+в `results/tables/julian_spotcheck.csv` вместе с номерами ревизий.
 
 Известная особенность источника: литерал `timeValue` в RDF/QLever уже нормализован
 в григорианский календарь; `calendarModel` — только метка календаря ввода.
@@ -79,7 +79,7 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python src/12_seasonality_shape.py # форма сезонности: население (OWID) vs Wikidata
 .venv/bin/python src/13_sensitivity.py       # сенситивити S1–S6 и строгие H1–H4 без календарно-рисковых когорт
 .venv/bin/python src/14_internal_baseline.py # внутренний бейзлайн + RAE-декомпозиция
-.venv/bin/python src/15_julian_spotcheck.py  # спот-чек юлианского загрязнения (сеть, живая Википедия)
+.venv/bin/python src/15_julian_spotcheck.py --replay  # та же выборка и те же ревизии Википедии (нужна сеть)
 .venv/bin/python src/16_taxonomy_validation.py  # валидация таксономии (100 QID)
 .venv/bin/python src/18_boundary_discontinuity.py  # диагностика формы у границ знаков + бейзлайн без спортсменов
 ```
@@ -99,7 +99,7 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python src/02_fetch_controls.py --refresh  # текущая версия OWID
 .venv/bin/python src/03_clean_merge.py       # очистка, дедупликация, страны, знаки
 .venv/bin/python src/04_occupation_taxonomy.py  # P106 -> домены Pantheon
-# далее шаги 05+ как в разделе A, затем:
+# далее шаги 05+ как в разделе A. Для новой выборки на шаге 15 опустите --replay. Затем:
 .venv/bin/python src/17_data_manifest.py     # перегенерация DATA_MANIFEST.md
 ```
 

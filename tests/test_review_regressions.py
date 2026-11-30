@@ -123,3 +123,51 @@ def test_h1_integer_counts_match_stratified_crosstabs(monkeypatch):
     computed = primary.run_h1(df)
     assert computed["stat"] == pytest.approx(gcmh(tables)["stat"])
     assert computed["cramers_v_pooled"] == pytest.approx(cramers_v(np.sum(tables, axis=0)))
+
+
+@pytest.mark.parametrize(("source", "expected"), [
+    ("|дата рождения = 6.06.1903 (24.05)", {(1903, 6, 6)}),
+    ("|birth_date = August 18, 1908", {(1908, 8, 18)}),
+    ("'''Dmitri''' (January 3, 1901 – May 3, 1975)", {(1901, 1, 3)}),
+    ("Родился [[2 августа]] [[1912 год]]а.", {(1912, 8, 2)}),
+    ("|Дата рождения = 29.6.1907\nРодился {{СС|12|июля|1907|29|июня}}.", {(1907, 7, 12)}),
+    ("Родился {{ЮГК|14 апреля 1905 года}} в Москве.", set()),
+    ("|birth_date = {{birth date text|1906}}\n|death_date = August 18, 1908", set()),
+])
+def test_birth_dates_from_pinned_article_formats(source, expected):
+    spot = importlib.import_module("15_julian_spotcheck")
+    assert spot.extract_dates(source) == expected
+
+
+def test_unknown_h1_keeps_missing_adjusted_p(monkeypatch):
+    from stats_lib import bh_fdr
+
+    monkeypatch.setattr(primary, "MIN_CATEGORY", 1)
+    monkeypatch.setattr(primary, "MIN_STRATUM", 1)
+    df = pd.DataFrame([{"sign": "Leo", "category_primary": "A", "birth_country": "X", "decade": 1910}])
+    h1 = primary.run_h1(df)
+    adjusted = bh_fdr([h1["p"], .02, .04])
+    assert np.isnan(adjusted[0])
+    assert adjusted[1:] == pytest.approx([.04, .04])
+    assert np.isnan(bh_fdr([np.nan])[0])
+
+
+def test_new_and_resumed_qlever_index(tmp_path, monkeypatch):
+    from datetime import UTC, datetime
+    import json
+    from unittest.mock import Mock
+
+    fetch = importlib.import_module("01_fetch_wikidata")
+    monkeypatch.setattr(fetch, "RAW", tmp_path / "raw")
+    fetch.RAW.mkdir()
+    path = tmp_path / "qlever_index.json"
+    path.write_text('{"name-index": "old", "collection_date_utc": "2000-01-01"}')
+    request = Mock(return_value=Mock(**{"json.return_value": {"name-index": "new"}}))
+    monkeypatch.setattr(fetch.requests, "get", request)
+    fetch.record_index(tmp_path)
+    recorded = path.read_bytes()
+    assert json.loads(recorded) == {"name-index": "new", "collection_date_utc": datetime.now(UTC).date().isoformat()}
+    (fetch.RAW / "qlever_people_1900.parquet").touch()
+    fetch.record_index(tmp_path)
+    assert path.read_bytes() == recorded
+    request.assert_called_once()

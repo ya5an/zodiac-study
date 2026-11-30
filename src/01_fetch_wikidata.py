@@ -8,8 +8,11 @@ data/raw/qlever_people_YYYY.parquet — при падении скрипт пр�
 
 import argparse
 import io
+import json
 import time
+from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 import requests
@@ -95,6 +98,27 @@ def strip_entity_prefix(s: pd.Series) -> pd.Series:
     return s.str.replace("http://www.wikidata.org/entity/", "", regex=False)
 
 
+def record_index(reference: Path) -> None:
+    target = reference / "qlever_index.json"
+    if any(RAW.glob("qlever_people_*.parquet")):
+        # При возобновлении годовые файлы принадлежат начатой ранее выгрузке.
+        if not json.loads(target.read_text()).get("collection_date_utc"):
+            raise ValueError("Для существующей выгрузки не указана дата начала")
+        return
+    started = datetime.now(UTC).date().isoformat()
+    response = requests.get(ENDPOINT, params={"cmd": "stats"},
+                            headers={"User-Agent": UA}, timeout=60)
+    response.raise_for_status()
+    stats = response.json()
+    if not stats.get("name-index"):
+        raise ValueError("QLever не вернул описание индекса")
+    stats["collection_date_utc"] = started
+    with TemporaryDirectory(dir=reference) as directory:
+        tmp = Path(directory) / target.name
+        tmp.write_text(json.dumps(stats, ensure_ascii=False, indent=4) + "\n")
+        tmp.replace(target)
+
+
 def fetch_people() -> None:
     RAW.mkdir(parents=True, exist_ok=True)
     for y in YEARS:
@@ -168,6 +192,7 @@ if __name__ == "__main__":
     parser.add_argument("--geography", action="store_true",
                         help="также обновить справочники P298 и P30 из текущего индекса")
     args = parser.parse_args()
+    record_index(ROOT / "data/reference")
     if args.geography:
         fetch_geography(ROOT / "data/reference")
     fetch_people()

@@ -1,6 +1,6 @@
 # DATA_MANIFEST
 
-Сгенерировано: 2026-11-29, базовый git cbd944b,
+Сгенерировано: 2026-11-30, базовый git 3a02aaa,
 скриптом `src/17_data_manifest.py` (перегенерировать после любого
 изменения данных; проверка: `python src/17_data_manifest.py --check`).
 
@@ -19,7 +19,7 @@
 | versioned | data/reference/country_iso3.parquet | 274 | страна → ISO3 (анализ, шаг 15) | `7c052cbc9df47be5b601c3d582670fa1a1fe1a8af366da4b6df9de0163f624ac` |
 | versioned | data/reference/country_continent.parquet | 269 | страна → континент (шаг 06) | `94130856992de4611c582adca041fd129944e79da89a0ccc49779e0463c688f1` |
 | versioned | data/reference/country_overrides.csv | 2 | доп. сопоставления стран (NLD, DNK) | `a74eb07ac4b3c0dce2eaa09d454db8659bd584974a8475cec1fcfae0771b59a3` |
-| versioned | data/reference/qlever_index.json | - | состояние сервера при начале сбора | `37e4de0a3ae5a53d227e43b5ebcb7c3359945acf05aee1c68c8fd7a8bb348696` |
+| versioned | data/reference/qlever_index.json | - | состояние сервера при начале сбора | `20517a36334e0234aed85ace6cb42afa49a1e1c5bb60e04c717d20509dc79d78` |
 | versioned | data/reference/taxonomy_review.csv | 152 | проверенные назначения, шаг 16 | `276120f180f2a962a42e85c19656394a6a78b644ddba71bbb22b22462a6661ab` |
 | versioned | data/reference/owid_births_monthly.csv | 3982 | вход шага 02 | `dc510eb29eb07b6507083ee8b824464dcfaf6b99595a80dab7088d5f558a6b5d` |
 | versioned | data/manual_occupation_map.csv | 202 | шаг 04 | `42376024abed7a2278375499f5f7846447e34350490dfdd7dee10e7bf6fae41f` |

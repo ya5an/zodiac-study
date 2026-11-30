@@ -44,3 +44,54 @@ def test_shares_sum_to_one_with_leap_years():
     feb = s[s["month"] == 2]["share_of_year"].iloc[0]
     days = sum(calendar.monthrange(1911, m)[1] for m in range(1, 13))
     assert feb == pytest.approx((28 / days + 29 / (days + 1)) / 2, rel=1e-12)
+
+
+@pytest.mark.parametrize("invalid", ["missing_key", "no_valid_years"])
+def test_failed_refresh_preserves_all_files(tmp_path, monkeypatch, invalid):
+    from unittest.mock import Mock
+
+    for directory in ("RAW", "REFERENCE", "PROCESSED"):
+        path = tmp_path / directory
+        path.mkdir()
+        monkeypatch.setattr(fc, directory, path)
+    files = [fc.RAW / "owid_births_monthly.csv", fc.REFERENCE / "owid_births_monthly.csv",
+             fc.PROCESSED / "seasonal_births.parquet"]
+    for path in files:
+        path.write_bytes(b"previous snapshot")
+    data = owid_rows({1910: [10] * 12})
+    if invalid == "missing_key":
+        data = data.drop(columns="Code")
+    else:
+        data["January"] = np.nan
+    monkeypatch.setattr(fc.requests, "get", Mock(return_value=Mock(content=data.to_csv(index=False).encode())))
+    with pytest.raises(ValueError):
+        fc.update_controls(True)
+    assert all(path.read_bytes() == b"previous snapshot" for path in files)
+
+
+def test_refresh_rolls_back_on_publish_failure(tmp_path, monkeypatch):
+    from unittest.mock import Mock
+
+    for directory in ("RAW", "REFERENCE", "PROCESSED"):
+        path = tmp_path / directory
+        path.mkdir()
+        monkeypatch.setattr(fc, directory, path)
+    reference = fc.REFERENCE / "owid_births_monthly.csv"
+    reference.write_bytes(b"previous reference")
+    processed = fc.PROCESSED / "seasonal_births.parquet"
+    processed.write_bytes(b"previous control")
+    replace = Path.replace
+
+    def fail_on_processed(source, target):
+        if target == processed:
+            raise OSError("test publish failure")
+        return replace(source, target)
+
+    monkeypatch.setattr(Path, "replace", fail_on_processed)
+    data = owid_rows({1910: [10] * 12}).to_csv(index=False).encode()
+    monkeypatch.setattr(fc.requests, "get", Mock(return_value=Mock(content=data)))
+    with pytest.raises(OSError, match="publish failure"):
+        fc.update_controls(True)
+    assert reference.read_bytes() == b"previous reference"
+    assert processed.read_bytes() == b"previous control"
+    assert not (fc.RAW / reference.name).exists()

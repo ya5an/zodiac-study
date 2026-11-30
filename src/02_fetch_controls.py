@@ -17,7 +17,10 @@
 import argparse
 import calendar
 import io
+import shutil
+from contextlib import ExitStack
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pandas as pd
 import requests
@@ -31,22 +34,6 @@ UA = "zodiac-research-bot (asan3demir@gmail.com)"
 
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]
-
-
-def fetch_owid(refresh: bool = False) -> pd.DataFrame:
-    """По умолчанию — версионируемый снимок OWID из data/reference.
-    refresh=True сохраняет текущую версию в data/raw и data/reference: это новый сбор данных,
-    а не воспроизведение опубликованных результатов (OWID обновляется)."""
-    if not refresh:
-        return pd.read_csv(REFERENCE / "owid_births_monthly.csv")
-    r = requests.get(OWID_URL, headers={"User-Agent": UA}, timeout=300)
-    r.raise_for_status()
-    RAW.mkdir(parents=True, exist_ok=True)
-    df = pd.read_csv(io.BytesIO(r.content))
-    valid_years(df)  # проверить схему перед заменой снимка
-    (RAW / "owid_births_monthly.csv").write_bytes(r.content)
-    (REFERENCE / "owid_births_monthly.csv").write_bytes(r.content)
-    return df
 
 
 MAX_MONTH_RATIO = 5.0
@@ -64,10 +51,14 @@ def valid_years(df: pd.DataFrame) -> pd.Series:
     """
     complete = df[MONTHS].notna().all(axis=1)
     ratio = df[MONTHS].max(axis=1) / df[MONTHS].min(axis=1)
-    return complete & (ratio <= MAX_MONTH_RATIO)
+    return complete & df[MONTHS].min(axis=1).gt(0) & (ratio <= MAX_MONTH_RATIO)
 
 
 def build_seasonal(df: pd.DataFrame) -> pd.DataFrame:
+    required = {"Entity", "Code", "Year", *MONTHS}
+    missing = required.difference(df.columns)
+    if missing:
+        raise ValueError(f"В OWID отсутствуют столбцы: {sorted(missing)}")
     ok = valid_years(df)
     for _, r in df.loc[~ok, ["Entity", "Year"]].iterrows():
         print(f"  исключён год контроля: {r['Entity']} {r['Year']}")
@@ -103,24 +94,50 @@ def build_seasonal(df: pd.DataFrame) -> pd.DataFrame:
     # ренормировка: средние по годам доли могут суммироваться не ровно в 1
     tot = seasonal.groupby(["country", "decade"])["share_of_year"].transform("sum")
     seasonal["share_of_year"] = seasonal["share_of_year"] / tot
+    totals = seasonal.groupby(["country", "decade"])["share_of_year"].sum()
+    if seasonal.empty or not (totals - 1).abs().lt(1e-9).all():
+        raise ValueError("OWID не содержит пригодного сезонного контроля")
     return seasonal
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--refresh", action="store_true",
-                    help="скачать текущую версию OWID вместо зафиксированного снимка")
-    df = fetch_owid(refresh=ap.parse_args().refresh)
+def update_controls(refresh: bool) -> None:
+    name = "owid_births_monthly.csv"
+    outputs = {}
+    if refresh:
+        response = requests.get(OWID_URL, headers={"User-Agent": UA}, timeout=300)
+        response.raise_for_status()
+        df = pd.read_csv(io.BytesIO(response.content))
+        outputs = {RAW / name: response.content, REFERENCE / name: response.content}
+    else:
+        df = pd.read_csv(REFERENCE / name)
     seasonal = build_seasonal(df)
-    PROCESSED.mkdir(parents=True, exist_ok=True)
     out = PROCESSED / "seasonal_births.parquet"
-    seasonal.to_parquet(out, index=False)
-    check = seasonal.groupby(["country", "decade"])["share_of_year"].sum()
-    assert ((check - 1).abs() < 1e-9).all(), "доли месяцев не суммируются в 1"
+    outputs[out] = seasonal.to_parquet(index=False)
+    # Полностью подготовить все файлы перед заменой любого из снимков.
+    with ExitStack() as stack:
+        staged = {}
+        for target, content in outputs.items():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            directory = stack.enter_context(TemporaryDirectory(dir=target.parent))
+            staged[target] = Path(directory) / target.name
+            staged[target].write_bytes(content)
+        with ExitStack() as rollback:
+            for target, tmp in staged.items():
+                if target.exists():
+                    previous = tmp.with_name("previous")
+                    shutil.copy2(target, previous)
+                    tmp.replace(target)
+                    rollback.callback(previous.replace, target)
+                else:
+                    tmp.replace(target)
+                    rollback.callback(target.unlink)
+            rollback.pop_all()
     print(f"{out}: {len(seasonal)} rows, "
           f"{seasonal.country.nunique()} стран, "
           f"декады {seasonal.decade.min()}-{seasonal.decade.max()}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh", action="store_true", help="обновить снимок OWID")
+    update_controls(parser.parse_args().refresh)

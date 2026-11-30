@@ -240,7 +240,7 @@ def main() -> None:
     out = pd.DataFrame(rows)
     (ROOT / "results" / "tables").mkdir(parents=True, exist_ok=True)
     out.to_csv(ROOT / "results" / "tables" / "sensitivity.csv", index=False)
-    # Строгая спецификация §3.6 при превышении порога в спот-чеке.
+    # Оценки без рисковых когорт для проверки чувствительности и правила §3.6.
     strict = out.loc[out["scenario"].eq("S4_no_julian_risk")].copy()
     strict["p_fdr"] = bh_fdr(strict["p"].tolist())
     strict.to_csv(ROOT / "results/tables/primary_julian_excluded.csv", index=False)
