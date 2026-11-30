@@ -1,0 +1,124 @@
+{
+  "commit": "1fec824",
+  "shifted_zodiacs_h1": {
+    "n": 2343821,
+    "n_strata": 858,
+    "df": 77,
+    "real_zodiac_stat": 747.06,
+    "calendar_month_stat": 865.78,
+    "n_shifts": 122,
+    "shifted_median": 736.09,
+    "shifted_min": 684.98,
+    "shifted_max": 873.15,
+    "share_shifted_ge_real": 0.418
+  },
+  "v_at_sesoi": {
+    "n_categories": 8,
+    "v_at_or_1_10": 0.0097,
+    "v_at_or_1_25": 0.0238,
+    "v_at_or_1_50": 0.0462,
+    "or_for_v_0_05": 1.544
+  },
+  "spotcheck": {
+    "current_counts": {
+      "ok": 66,
+      "no_article": 6,
+      "unparsed": 5,
+      "mismatch": 3
+    },
+    "v1_8_initial_2_of_37_ci95": [
+      0.0066,
+      0.1819
+    ],
+    "current_3_of_69_ci95": [
+      0.0091,
+      0.1218
+    ],
+    "chi2_q05_df55": 38.96
+  },
+  "everypolitician": {
+    "persons_1900_1990": 42937,
+    "united_states_of_america_unmapped": 2069,
+    "usa_seasonal_decades": [
+      1930,
+      2020
+    ],
+    "top_unmapped": {
+      "United States of America": 2069,
+      "Turkey": 895,
+      "Brazil": 685,
+      "Romania": 646,
+      "Cameroon": 640,
+      "Tanzania": 632,
+      "Egypt": 599,
+      "Mexico": 577,
+      "India": 539,
+      "Vietnam": 500
+    }
+  },
+  "calendar_and_heaping": {
+    "analysis_n": 2604152,
+    "missing_calendar_risk_cohorts": {
+      "ROU<1919": 3007,
+      "MNE<1919": 196,
+      "MKD<1919": 298,
+      "TUR<1917": 929
+    },
+    "was_julian_in_analysis": 7587,
+    "was_julian_born_1918_or_later": 91,
+    "day1_excess_feb_dec": 1.121,
+    "day15_excess_feb_dec": 1.08,
+    "day1_excess_by_month": {
+      "2": 1.087,
+      "3": 1.128,
+      "4": 1.137,
+      "5": 1.169,
+      "6": 1.131,
+      "7": 1.193,
+      "8": 1.124,
+      "9": 1.067,
+      "10": 1.145,
+      "11": 1.067,
+      "12": 1.085
+    },
+    "day1_excess_by_decade": {
+      "1900": 1.089,
+      "1910": 1.131,
+      "1920": 1.155,
+      "1930": 1.159,
+      "1940": 1.163,
+      "1950": 1.149,
+      "1960": 1.118,
+      "1970": 1.091,
+      "1980": 1.059,
+      "1990": 1.122
+    },
+    "share_without_country": 0.074
+  },
+  "taxonomy_by_source": {
+    "codex_2026-11-29": {
+      "domain": {
+        "correct": 47,
+        "borderline": 4,
+        "error": 1
+      },
+      "occupation": {
+        "correct": 31,
+        "unmapped": 9,
+        "imprecise": 9,
+        "not_assessed": 3
+      }
+    },
+    "manual_2026-07-12": {
+      "domain": {
+        "correct": 47,
+        "borderline": 1
+      },
+      "occupation": {
+        "correct": 37,
+        "unmapped": 7,
+        "imprecise": 4
+      }
+    }
+  }
+}
