@@ -49,11 +49,11 @@ GROUPS = [
     ("H4_Pisces_music_art", "h4_music_art", "Pisces"),
 ]
 
-def strata_for(df, mask, sign, exclude_jan1=True, with_var=False):
+def strata_for(df, mask, sign, exclude_jan1=True, with_var=False, excluded_days=()):
     strata = []
     g = df[mask & df["iso3"].notna()]
     for (iso3, decade), grp in g.groupby(["iso3", "decade"]):
-        probs = control_sign_probs(iso3, int(decade), exclude_jan1)
+        probs = control_sign_probs(iso3, int(decade), exclude_jan1, excluded_days)
         if probs is None:
             continue
         s = {"n": len(grp), "obs": int((grp["sign"] == sign).sum()),
@@ -158,19 +158,21 @@ def h1_multinomial(df):
            "n": len(sub), "p": res["p"], "effect": extreme["cond_or"],
            "effect_type": "max_pairwise_cond_or", "ci_lo": extreme["sim_ci_lo"],
            "ci_hi": extreme["sim_ci_hi"], "n_strata": T.shape[2],
-           "equivalence": summary_verdict(detail["equivalence"])}
+           "equivalence": extreme["equivalence"],
+           "family_equivalence": summary_verdict(detail["equivalence"])}
     # p остаётся модельным LR-тестом из строки S6; кластерный тест не считается,
     # поэтому в кластерной строке p пуст (ревью v1.7)
     cluster_row = {**row, "scenario": "S6_h1_multinomial_country_cluster", "p": np.nan,
                    "ci_lo": extreme["cluster_ci_lo"], "ci_hi": extreme["cluster_ci_hi"],
-                   "equivalence": summary_verdict(detail["equivalence_cluster"])}
+                   "equivalence": extreme["equivalence_cluster"],
+                   "family_equivalence": summary_verdict(detail["equivalence_cluster"])}
     return row, cluster_row, detail
 
 
-def group_rows(scenario, df, exclude_jan1=True, with_var=False):
+def group_rows(scenario, df, exclude_jan1=True, with_var=False, excluded_days=()):
     rows = []
     for name, flag, sign in GROUPS:
-        strata = strata_for(df, df[flag], sign, exclude_jan1, with_var)
+        strata = strata_for(df, df[flag], sign, exclude_jan1, with_var, excluded_days)
         if not strata:
             continue
         res = observed_vs_expected(strata)
@@ -241,7 +243,7 @@ def main() -> None:
     (ROOT / "results" / "tables").mkdir(parents=True, exist_ok=True)
     out.to_csv(ROOT / "results" / "tables" / "sensitivity.csv", index=False)
     # Оценки без рисковых когорт для проверки чувствительности и правила §3.6.
-    strict = out.loc[out["scenario"].eq("S4_no_julian_risk")].copy()
+    strict = out.loc[out["scenario"].eq("S4_no_julian_risk")].drop(columns="family_equivalence")
     strict["p_fdr"] = bh_fdr(strict["p"].tolist())
     strict.to_csv(ROOT / "results/tables/primary_julian_excluded.csv", index=False)
     detail.to_csv(ROOT / "results" / "tables" / "h1_multinomial.csv", index=False)

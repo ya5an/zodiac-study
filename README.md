@@ -82,7 +82,12 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 .venv/bin/python src/15_julian_spotcheck.py --replay  # та же выборка и те же ревизии Википедии (нужна сеть)
 .venv/bin/python src/16_taxonomy_validation.py  # валидация таксономии (100 QID)
 .venv/bin/python src/18_boundary_discontinuity.py  # диагностика формы у границ знаков + бейзлайн без спортсменов
+.venv/bin/python src/19_calendar_diagnostics.py  # разведочные проверки, поправка 9
+.venv/bin/python src/20_report.py                # сборка results/REPORT.md
+.venv/bin/python src/21_notebooks.py             # исполнение ноутбуков и экспорт HTML
 ```
+
+Для проверки одного отчёта достаточно версионируемых файлов и команды `.venv/bin/python src/20_report.py --check`. Для небольшого рабочего каталога без старых снимков Parquet можно использовать поверхностное клонирование (`git clone --depth 1`).
 
 Шаг 02 пересобирает `data/processed/seasonal_births.parquet` побайтово так же,
 как в Git; его можно пропустить.

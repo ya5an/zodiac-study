@@ -171,3 +171,52 @@ def test_new_and_resumed_qlever_index(tmp_path, monkeypatch):
     fetch.record_index(tmp_path)
     assert path.read_bytes() == recorded
     request.assert_called_once()
+
+
+def test_nobel_upper_bound_including_lower_tail():
+    from scipy.stats import ncx2
+
+    bound = importlib.import_module("09_triangulation").upper_cramers_v
+    assert bound(38, 55, 975, 5) == 0
+    v = bound(57.01, 55, 975, 5)
+    assert ncx2.cdf(57.01, 55, 975 * 5 * v**2) == pytest.approx(.05)
+    assert bound(1e4, 1, 2, 1) == 1
+
+
+def test_excluded_days_condition_seasonal_control():
+    from stats_lib import expected_sign_probs
+
+    # Все рождения в январе. Без 1 и 15 января на Козерог приходятся 17 из 29 дней.
+    shares = pd.Series(0., index=range(1, 13))
+    shares[1] = 1.
+    result = expected_sign_probs(shares, exclude_jan1=True, excluded_days=(1, 15))
+    assert result["Capricorn"] == pytest.approx(17 / 29)
+    assert result.sum() == pytest.approx(1.)
+
+
+def test_v_calibration_uses_cross_product_odds_ratio(monkeypatch):
+    diagnostic = importlib.import_module("19_calendar_diagnostics")
+    monkeypatch.setattr(diagnostic, "MIN_CATEGORY", 1)
+    frame = pd.DataFrame({"category_primary": ["A", "B"]})
+    # Два разных собственных знака при равных долях категорий.
+    w = np.sqrt(1.10)
+    v = (w - 1) / np.sqrt((w + 11) * (w + 1))
+    assert diagnostic.v_at_sesoi(frame)["v_at_or_1_10"] == round(v, 4)
+
+
+def test_s6_published_verdict_matches_interval_and_family():
+    from stats_lib import equivalence_verdict
+
+    sensitivity = importlib.import_module("13_sensitivity")
+    directory = sensitivity.ROOT / "results/tables"
+    rows = pd.read_csv(directory / "sensitivity.csv").set_index("scenario")
+    detail = pd.read_csv(directory / "h1_multinomial.csv")
+    for suffix, field in [("", "equivalence"), ("_country_cluster", "equivalence_cluster")]:
+        row = rows.loc["S6_h1_multinomial" + suffix]
+        assert row.equivalence == equivalence_verdict(row.ci_lo, row.ci_hi)
+        assert row.family_equivalence == sensitivity.summary_verdict(detail[field])
+
+
+def test_report_matches_published_markdown():
+    report = importlib.import_module("20_report")
+    assert report.render() == report.REPORT.read_text()

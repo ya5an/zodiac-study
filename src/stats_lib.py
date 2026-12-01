@@ -22,7 +22,8 @@ def sign_day_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def expected_sign_probs(month_shares: pd.Series, exclude_jan1: bool = False) -> pd.Series:
+def expected_sign_probs(month_shares: pd.Series, exclude_jan1: bool = False,
+                        excluded_days: tuple[int, ...] = ()) -> pd.Series:
     """Вероятности знаков из месячных долей рождений (равномерно по дням месяца).
 
     month_shares: Series index=1..12, сумма = 1.
@@ -35,9 +36,9 @@ def expected_sign_probs(month_shares: pd.Series, exclude_jan1: bool = False) -> 
     days_in_month = tbl.groupby("month")["weight"].sum()
     tbl["p_day"] = tbl.apply(
         lambda r: month_shares[r["month"]] * r["weight"] / days_in_month[r["month"]], axis=1)
-    if exclude_jan1:
-        jan1 = (tbl["month"] == 1) & (tbl["day"] == 1)
-        tbl.loc[jan1, "p_day"] = 0.0
+    if exclude_jan1 or excluded_days:
+        excluded = tbl["day"].isin(excluded_days) | (exclude_jan1 & (tbl["month"] == 1) & (tbl["day"] == 1))
+        tbl.loc[excluded, "p_day"] = 0.0
         tbl["p_day"] /= tbl["p_day"].sum()
     probs = tbl.groupby("sign")["p_day"].sum().reindex(SIGNS)
     assert abs(probs.sum() - 1.0) < 1e-9

@@ -1,5 +1,5 @@
 {
-  "commit": "1fec824",
+  "base_commit": "6930a6d",
   "shifted_zodiacs_h1": {
     "n": 2343821,
     "n_strata": 858,
@@ -14,10 +14,10 @@
   },
   "v_at_sesoi": {
     "n_categories": 8,
-    "v_at_or_1_10": 0.0097,
-    "v_at_or_1_25": 0.0238,
-    "v_at_or_1_50": 0.0462,
-    "or_for_v_0_05": 1.544
+    "v_at_or_1_10": 0.0048,
+    "v_at_or_1_25": 0.0114,
+    "v_at_or_1_50": 0.0215,
+    "or_for_v_0_05": 2.384
   },
   "spotcheck": {
     "current_counts": {
@@ -30,21 +30,22 @@
       0.0066,
       0.1819
     ],
-    "current_3_of_69_ci95": [
+    "current_ci95": [
       0.0091,
       0.1218
     ],
     "chi2_q05_df55": 38.96
   },
   "everypolitician": {
+    "usa_before_filters": 2069,
+    "usa_eligible": 1772,
     "persons_1900_1990": 42937,
-    "united_states_of_america_unmapped": 2069,
+    "united_states_of_america_unmapped": 0,
     "usa_seasonal_decades": [
       1930,
       2020
     ],
     "top_unmapped": {
-      "United States of America": 2069,
       "Turkey": 895,
       "Brazil": 685,
       "Romania": 646,
@@ -53,7 +54,8 @@
       "Egypt": 599,
       "Mexico": 577,
       "India": 539,
-      "Vietnam": 500
+      "Vietnam": 500,
+      "Uganda": 414
     }
   },
   "calendar_and_heaping": {

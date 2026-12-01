@@ -1,7 +1,7 @@
 """Общая подготовка данных для анализа (шаги 05-07).
 
 - Аналитическая выборка по критериям PREREGISTRATION §3: исключены born_jan1,
-  требуется category_primary и страна рождения.
+  требуется category_primary. Страна требуется для стратифицированных сравнений.
 - Флаги профессиональных групп H2-H4/H-RAE (операционализация из §1).
 - Ожидаемые вероятности знаков по стратам iso3×decade из сезонного контроля.
 """
@@ -133,7 +133,7 @@ def _seasonal() -> pd.DataFrame:
 
 @lru_cache(maxsize=8192)
 def control_sign_probs(iso3: str, decade: int,
-                       exclude_jan1: bool = True) -> pd.Series | None:
+                       exclude_jan1: bool = True, excluded_days: tuple[int, ...] = ()) -> pd.Series | None:
     """Вероятности знаков для страты iso3×decade; None если контроля нет.
 
     По умолчанию условные на «не рождён 1 января» — аналитическая выборка
@@ -144,7 +144,7 @@ def control_sign_probs(iso3: str, decade: int,
     if len(sub) != 12:
         return None
     shares = sub.set_index("month")["share_of_year"]
-    return expected_sign_probs(shares, exclude_jan1=exclude_jan1)
+    return expected_sign_probs(shares, exclude_jan1=exclude_jan1, excluded_days=excluded_days)
 
 
 @lru_cache(maxsize=8192)

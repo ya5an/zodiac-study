@@ -1,0 +1,27 @@
+{
+  "shifted_zodiacs_h1": {
+    "n": 2343821,
+    "n_strata": 858,
+    "df": 77,
+    "real_zodiac_stat": 747.06,
+    "calendar_month_stat": 865.78,
+    "n_shifts": 122,
+    "shifted_median": 736.09,
+    "shifted_min": 684.98,
+    "shifted_max": 873.15,
+    "share_shifted_ge_real": 0.418
+  },
+  "v_at_sesoi": {
+    "n_categories": 8,
+    "v_at_or_1_10": 0.0048,
+    "v_at_or_1_25": 0.0114,
+    "v_at_or_1_50": 0.0215,
+    "or_for_v_0_05": 2.384
+  },
+  "date_quality": {
+    "first_day_ratio": 1.1214855200736387,
+    "fifteenth_day_ratio": 1.0800177584525956,
+    "julian_label_from_1918": 91
+  },
+  "extra_calendar_exclusions": 4457
+}

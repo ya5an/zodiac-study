@@ -41,7 +41,7 @@ NAME_TO_ISO3 = {
     "Hungary": "HUN", "Greece": "GRC", "Bulgaria": "BGR", "Croatia": "HRV",
     "Slovenia": "SVN", "Estonia": "EST", "Latvia": "LVA", "Lithuania": "LTU",
     "Russia": "RUS", "Ukraine": "UKR", "Belarus": "BLR", "Ireland": "IRL",
-    "Iceland": "ISL", "Luxembourg": "LUX", "United States": "USA", "USA": "USA",
+    "Iceland": "ISL", "Luxembourg": "LUX", "United States of America": "USA", "United States": "USA", "USA": "USA",
     "Australia": "AUS", "New Zealand": "NZL", "Chile": "CHL", "Israel": "ISR",
     "South Korea": "KOR", "Korea, South": "KOR", "Taiwan": "TWN", "Hong Kong": "HKG",
 }
@@ -107,6 +107,18 @@ def load_transfermarkt() -> pd.DataFrame:
     return p
 
 
+def upper_cramers_v(chi2: float, dof: int, n: int, k: int) -> float:
+    """Односторонняя 95%-я граница по нецентральному χ² на области V ∈ [0, 1]."""
+    def residual(v):
+        return stats.ncx2.cdf(chi2, dof, n * k * v**2) - 0.05
+
+    if residual(0) <= 0:
+        return 0.0
+    if residual(1) >= 0:
+        return 1.0
+    return optimize.brentq(residual, 0, 1)
+
+
 def nobel_independence() -> dict:
     d = json.load(open(RAW / "nobel_laureates.json"))
     rows = []
@@ -129,7 +141,7 @@ def nobel_independence() -> dict:
     # нецентральному χ² (λ = n·k·V²) и мощность при V = SESOI 0.05
     n, k = len(df), min(tab.shape) - 1
     lam = lambda v: n * k * v * v
-    v_hi = optimize.brentq(lambda v: stats.ncx2.cdf(chi2, dof, lam(v)) - 0.05, 1e-6, 1.0)
+    v_hi = upper_cramers_v(chi2, dof, n, k)
     power = stats.ncx2.sf(stats.chi2.ppf(0.95, dof), dof, lam(0.05))
     return {"n": n, "chi2": round(chi2, 2), "df": dof, "p": round(p, 4),
             # сырое V при df=55 и n≈1000 смещено вверх (E χ² = df уже при нуле)
