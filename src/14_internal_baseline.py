@@ -17,7 +17,8 @@ src/12_seasonality_shape.py) — внутренний бейзлайн от эт
 (matched_decomposition).
 
 Выход: results/tables/internal_baseline.csv, results/tables/rae_decomposition.csv,
-       results/tables/internal_vs_external_matched.csv
+       results/tables/internal_vs_external_matched.csv,
+       results/figures/H3_Aries_athletes_by_country.png
 """
 
 import importlib
@@ -32,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import control_sign_probs, load_analysis_frame
+from figures import plot_odds_ratios, sample_note
 from stats_lib import bh_fdr, equivalence_verdict, observed_vs_expected, offset_logit_or
 
 battery_mod = importlib.import_module("10_exploratory_battery")
@@ -121,6 +123,19 @@ def rae_decomposition(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def plot_rae(rae: pd.DataFrame) -> None:
+    """OR Овна у спортсменов отдельно для Великобритании, Японии и остальных стран."""
+    labels = {"GBR_sep_cutoff": ("Великобритания", "отсечка 1 сентября"),
+              "JPN_apr_cutoff": ("Япония", "отсечка 1 апреля"),
+              "jan1_cutoff_countries": ("Остальные страны", "условно 1 января")}
+    t = rae.set_index("subset")
+    rows = [{"label": label, "note": f"{cutoff}, {sample_note(t.at[key, 'n'])}",
+             "or": t.at[key, "or_pooled"], "lo": t.at[key, "ci_lo"], "hi": t.at[key, "ci_hi"]}
+            for key, (label, cutoff) in labels.items() if key in t.index]
+    plot_odds_ratios(rows, "Овен среди спортсменов: страны с разными датами возрастной отсечки",
+                     ROOT / "results/figures/H3_Aries_athletes_by_country.png")
+
+
 def matched_decomposition(df: pd.DataFrame) -> pd.DataFrame:
     """Разложение «внешний контроль vs внутренний бейзлайн» (ревью 2026-09-25):
     внешний тест покрывает только страты с сезонным контролем, внутренний — все,
@@ -164,6 +179,7 @@ def main() -> None:
 
     rae = rae_decomposition(df)
     rae.to_csv(tables_dir / "rae_decomposition.csv", index=False)
+    plot_rae(rae)
 
     dec = matched_decomposition(battery_mod.build_flags(df))
     dec.to_csv(tables_dir / "internal_vs_external_matched.csv", index=False)

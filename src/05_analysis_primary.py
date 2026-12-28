@@ -5,7 +5,8 @@ H2-H4: наблюдаемое vs ожидаемое (из сезонного к�
 стратифицированно по iso3×decade.
 FDR Бенджамини-Хохберга по вычислимым тестам семейства {H1..H4}.
 
-Выход: results/tables/primary_results.csv, results/figures/h*_obs_vs_exp.png
+Выход: results/tables/primary_results.csv, results/figures/H*_obs_vs_exp.png,
+results/figures/H2-H4_odds_ratios.png (сводный график для README)
 """
 
 import sys
@@ -22,10 +23,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import MIN_CATEGORY, MIN_STRATUM, control_sign_probs, load_analysis_frame
+from figures import inside_zone, plot_odds_ratios, sample_note
 from stats_lib import bh_fdr, cramers_v, gcmh
 from utils import SIGNS
 
 RESULTS = ROOT / "results"
+CLAIMS = {
+    "H2_Leo_actors": "Лев — актёры",
+    "H3_Aries_military": "Овен — военные",
+    "H3_Aries_athletes": "Овен — спортсмены",
+    "H4_Pisces_music_art": "Рыбы — музыка и искусство",
+}
 
 
 def h1_subset(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
@@ -100,6 +108,18 @@ def plot_group(df, mask, strata, name):
     plt.close(fig)
 
 
+def plot_claims(tab: pd.DataFrame) -> None:
+    """Сводный график OR для утверждений H2–H4."""
+    rows = []
+    for _, r in tab[tab["hypothesis"].isin(CLAIMS)].iterrows():
+        lo, hi = map(float, r["or_ci"].strip("[]").split(", "))
+        rows.append({"label": CLAIMS[r["hypothesis"]], "note": sample_note(r["n"]),
+                     "or": r["odds_ratio"], "lo": lo, "hi": hi})
+    title = ("Все отклонения меньше порога практической значимости" if inside_zone(rows)
+             else "Отношения шансов для проверенных утверждений")
+    plot_odds_ratios(rows, title, RESULTS / "figures" / "H2-H4_odds_ratios.png")
+
+
 def main() -> None:
     from stats_lib import observed_vs_expected
 
@@ -138,6 +158,7 @@ def main() -> None:
     tab["p_fdr"] = bh_fdr(tab["p"].tolist())
     (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
     tab.to_csv(RESULTS / "tables" / "primary_results.csv", index=False)
+    plot_claims(tab)
     print(tab.to_string(index=False))
 
 
