@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Примечание о данных: лицензия MIT относится к коду. Данные Wikidata — CC0;
-данные Our World in Data / Human Mortality Database — CC BY (см. условия
-источников); производные таблицы в data/processed и results наследуют
-условия исходных данных.

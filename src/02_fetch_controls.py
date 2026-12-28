@@ -30,7 +30,7 @@ RAW = ROOT / "data" / "raw"
 REFERENCE = ROOT / "data" / "reference"
 PROCESSED = ROOT / "data" / "processed"
 OWID_URL = "https://ourworldindata.org/grapher/births-per-month-annual.csv"
-UA = "zodiac-research-bot (asan3demir@gmail.com)"
+UA = "zodiac-research-bot (https://github.com/ya5an/zodiac-study)"
 
 MONTHS = ["January", "February", "March", "April", "May", "June",
           "July", "August", "September", "October", "November", "December"]

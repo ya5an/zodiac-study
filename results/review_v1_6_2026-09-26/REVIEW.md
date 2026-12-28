@@ -92,6 +92,6 @@ H1/S6 используют прежние исходные QID стран, ко�
 - SHA256 всех отслеживаемых файлов до и после проверки совпадают.
 
 Свидетельства: [run_status.json](run_status.json), [run_context.json](run_context.json),
-[tests.log](tests.log), [manifest.log](manifest.log),
+`tests.log`, `manifest.log`,
 [output_comparison.json](output_comparison.json), [notebook_status.json](notebook_status.json).
 Проверочные скрипты, логи и повторно полученные таблицы сохранены рядом.

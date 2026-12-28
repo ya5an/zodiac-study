@@ -79,9 +79,9 @@ Virgo/Pisces × INSTITUTIONS/ARTS — OR **1.051197**, CI
 в рамках принятой модели однородной ассоциации, а не доказательством её
 применимости ко всем возможным механизмам формирования данных.
 
-Доказательства: [run_status.json](run_status.json), [tests.log](tests.log),
-[manifest.log](manifest.log), [sensitivity.log](sensitivity.log),
+Доказательства: [run_status.json](run_status.json), `tests.log`,
+`manifest.log`, `sensitivity.log`,
 [output_comparison.json](output_comparison.json),
 [external_cache_probe.json](external_cache_probe.json),
-[notebook.log](notebook.log). Повторно полученные таблицы сохранены
+`notebook.log`. Повторно полученные таблицы сохранены
 в `reproduced_tables/`; выполненный отчёт — [03_report_verified.html](03_report_verified.html).

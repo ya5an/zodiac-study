@@ -97,7 +97,7 @@ Q55 настоящими местами рождения, хотя это **34 1
 Воспроизводимость подтверждает соответствие опубликованных результатов коду;
 она не устраняет выявленную ошибку назначения датского контроля.
 
-Логи и результаты: [run_status.json](run_status.json), [tests.log](tests.log),
-[manifest.log](manifest.log), [output_comparison.json](output_comparison.json),
+Логи и результаты: [run_status.json](run_status.json), `tests.log`,
+`manifest.log`, [output_comparison.json](output_comparison.json),
 [notebook_status.json](notebook_status.json). Скрипты повторного прогона и
 сравнения, логи каждого этапа и копии 18 таблиц сохранены рядом.

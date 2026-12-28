@@ -28,7 +28,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-UA = {"User-Agent": "zodiac-research-bot (asan3demir@gmail.com)"}
+UA = {"User-Agent": "zodiac-research-bot (https://github.com/ya5an/zodiac-study)"}
 
 PINNED = {
     "pantheon_person_2020.csv.bz2": (

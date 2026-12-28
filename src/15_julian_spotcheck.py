@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import country_iso3_map, julian_risk_mask, resolve_country
 
-UA = "zodiac-research-bot (asan3demir@gmail.com)"
+UA = "zodiac-research-bot (https://github.com/ya5an/zodiac-study)"
 N_SAMPLE = 80
 SEED = 20260712
 

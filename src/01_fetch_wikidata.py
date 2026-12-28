@@ -18,7 +18,7 @@ import pandas as pd
 import requests
 
 ENDPOINT = "https://qlever.dev/api/wikidata"
-UA = "zodiac-research-bot (https://github.com/ya5an/zodiac-study; asan3demir@gmail.com)"
+UA = "zodiac-research-bot (https://github.com/ya5an/zodiac-study)"
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 INTERIM = ROOT / "data" / "interim"

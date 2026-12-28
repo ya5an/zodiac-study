@@ -1,10 +1,34 @@
 # zodiac-study: эмпирическая проверка связи «знак зодиака → профессия»
 
+**Коротко.** Связан ли знак зодиака с профессией? На 2,6 млн биографий из Wikidata
+практически значимой связи не нашлось.
+
+- Общая связь знака и профессии статистически различима, но очень слаба:
+  V Крамера = 0,007 при заранее заданном пороге 0,05.
+- Все четыре проверенных утверждения (Лев — актёры, Овен — военные, Овен — спортсмены,
+  Рыбы — музыка и искусство) дали отклонения меньше порога практической значимости
+  (отношение шансов 1,10).
+- Сам метод эффекты находит: у спортсменов виден ожидаемый избыток рождений сразу после
+  даты, по которой детей делят на возрастные группы. Он следует за этой датой,
+  а не за границами знаков.
+
+**In English.** Is your zodiac sign linked to your profession? We tested this on
+2.6 million Wikidata biographies, with hypotheses and thresholds written down in advance
+and with controls for birth seasonality. The overall association is statistically
+detectable but negligible (Cramér's V = 0.007 against a preset threshold of 0.05), and all
+four sign–profession claims fall within the preset equivalence range (odds ratio
+1/1.10 to 1.10). The method does detect a real effect: athletes' births cluster right
+after national age-group cutoff dates, not at zodiac boundaries. The results apply to people
+notable enough for Wikidata, not to the general population. The documentation is in
+Russian; this project was made with substantial help from AI (see «Роль ИИ» below).
+
+## Как устроено исследование
 
 Дизайн: гипотезы и пороги зафиксированы до анализа, контроль сезонной рождаемости
 и эффекта относительного возраста (relative age effect, RAE), позитивный
 и отрицательные контроли, поправка на множественные сравнения, открытые данные
-и код. См. `PREREGISTRATION.md`.
+и код. См. `PREREGISTRATION.md`; что именно подтверждает история git, а что нет, —
+в поправке 10.
 
 Граница применимости: выборка — люди, заметные для Wikidata (2 604 152 биографии,
 преимущественно мужчины, западный и современный перекос); выводы не переносятся
@@ -63,8 +87,16 @@ Nobel Prize API (шаги 08, 09) и статьи Википедии (шаг 15)
 
 ### A. Воспроизведение опубликованных результатов (из чистого checkout)
 
+Проверено на Python 3.14.4. Окружение создаётся стандартными средствами Python:
+
 ```bash
-uv venv .venv && uv pip install -p .venv -r requirements.txt
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+Затем по порядку:
+
+```bash
 .venv/bin/python -m pytest tests/            # тесты: знаки, статядро, dedupe, таксономия
 .venv/bin/python src/00_fetch_external.py    # Pantheon, Transfermarkt, Nobel, EveryPolitician (~5 мин)
 .venv/bin/python src/17_data_manifest.py --check  # все входы совпадают с манифестом
@@ -92,6 +124,12 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 Шаг 02 пересобирает `data/processed/seasonal_births.parquet` побайтово так же,
 как в Git; его можно пропустить.
 
+**Если обновился Nobel API.** Его выгрузку нельзя закрепить за версией. Когда данные
+изменятся, шаг 00 предупредит об этом, а `src/17_data_manifest.py --check` завершится
+с ошибкой «ХЕШ НЕ СОВПАДАЕТ» для `data/raw/nobel_laureates.json`. Это ожидаемо, если других
+несовпадений нет. От выгрузки зависят только шаги 08 и 09. Чтобы получить опубликованный отчёт,
+пропустите их: их таблицы уже есть в Git. Остальные расчёты можно продолжать.
+
 ### B. Новый сбор данных (результаты будут отличаться)
 
 Запускайте сбор в чистом checkout. Шаг 01 возобновляет незавершённую
@@ -110,7 +148,56 @@ uv venv .venv && uv pip install -p .venv -r requirements.txt
 
 Результаты: `results/REPORT.md`, таблицы в `results/tables/`, графики в `results/figures/`.
 
-## Лицензия и цитирование
+## Роль ИИ
 
-Код — MIT (`LICENSE`); данные наследуют условия источников (Wikidata CC0,
-OWID/HMD CC BY). Цитирование — `CITATION.cff`.
+Проект сделан с существенным участием ИИ:
+
+- **Код, расчёты и тексты** подготовлены вместе с ИИ-ассистентом. Он указан
+  соавтором в 48 из 51 коммита до версии 1.8 включительно.
+- **Набор из 36 популярных утверждений** собран с помощью ИИ по семи астрологическим
+  сайтам.
+- **Классификация профессий:** 52 из 100 проверенных назначений оценила ИИ-модель.
+  В отчёте её оценки показаны отдельно.
+- **Ревью** в `results/review_*` по большей части выполнены с участием ИИ-агентов. Это внутренняя
+  проверка, а не независимое рецензирование людьми.
+
+## Персональные данные
+
+В `data/processed` лежат 3 195 457 записей о людях из Wikidata: номер записи, дата рождения,
+пол, страна, профессии и, для 2 827 525 человек, имя. Это открытые данные, но среди этих людей
+есть и живые, а у многих нет статьи в Википедии. Даты смерти не собирались.
+
+- Данные нужны только для сводной статистики. Выводов об отдельных людях исследование не делает.
+- В датах и профессиях возможны ошибки источника. Исправлять их лучше в самой Wikidata:
+  здесь хранится снимок от 29 ноября 2026 года, он не обновляется автоматически.
+- О проблеме с записью в этом репозитории можно сообщить
+  [через обращения на GitHub](https://github.com/ya5an/zodiac-study/issues). Они видны всем,
+  поэтому указывайте только номер записи в Wikidata (`Q…`), без лишних личных сведений.
+
+## Лицензия и источники данных
+
+Код — MIT (`LICENSE`). Данные наследуют условия источников (`DATA_LICENSE.md`). Условия OWID, HMD, Pantheon,
+Transfermarkt, EveryPolitician и Nobel Prize API сверены с их страницами 28 декабря 2026 года.
+
+| Источник | Условия | Что лежит в репозитории |
+|---|---|---|
+| Wikidata | CC0 | очищенная выборка: имена, даты рождения, профессии |
+| Our World in Data / Human Mortality Database | CC BY 4.0 | месячная рождаемость |
+| [Pantheon](https://pantheon.world/data/permissions) | CC BY-SA 4.0 | названия профессий и доменов в таксономии и в `dataset_categorized.parquet` |
+| [Transfermarkt](https://huggingface.co/datasets/ngeorgea/transfermarkt-player-scores) (набор на Hugging Face) | CC0 1.0 | только сводные результаты |
+| [EveryPolitician](https://everypolitician.org/) | CC BY-NC 4.0 (некоммерческое использование) | только сводные результаты |
+| [Nobel Prize API](https://www.nobelprize.org/about/developer-zone-2/) | CC0 и [правила сайта](https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/) | сводные результаты и список расхождений дат |
+
+Исходные файлы Pantheon, Transfermarkt, EveryPolitician и Nobel в репозиторий не входят:
+их скачивает `src/00_fetch_external.py`.
+
+Правила Nobel Prize API важнее CC0, если они расходятся: нельзя намеренно искажать данные, вводить
+в заблуждение, порочить людей и создавать впечатление, что проект одобрен Nobel Prize Outreach.
+Это исследование с Nobel Prize Outreach не связано.
+
+Для Pantheon источник просит ссылаться на работу: Yu, A. Z., et al. (2016).
+Pantheon 1.0, a manually verified dataset of globally famous biographies.
+
+## Цитирование
+
+См. `CITATION.cff`.

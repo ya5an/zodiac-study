@@ -26,5 +26,5 @@
 в `~/.local/share/zodiac-study/review-work/`.
 
 Доказательства: [source_changes.json](source_changes.json),
-[verification.json](verification.json), [execution.log](execution.log),
+[verification.json](verification.json), `execution.log`,
 [выполненный ноутбук](02_verified.ipynb), [повторно созданный график](executed_legend.png).

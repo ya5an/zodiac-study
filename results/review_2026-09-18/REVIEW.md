@@ -37,7 +37,7 @@
 ноутбуки: [notebooks_status.json](notebooks_status.json),
 [выполненные файлы](executed_notebooks/). Сетевая сверка 80 дат дала те же
 38 совпадений, 3 расхождения, 30 нераспознанных записей и 9 без статьи:
-[15_julian_spotcheck.log](15_julian_spotcheck.log).
+`15_julian_spotcheck.log`.
 
 | Первичный результат | Воспроизведённое значение | n |
 |---|---:|---:|
@@ -70,7 +70,7 @@
 Практическая проверка: в отдельную папку скопированы только файлы из
 `git ls-files`, причём взято их текущее рабочее содержимое. Запуск шага 05
 завершился `FileNotFoundError: data/raw/country_iso3.parquet` ещё до анализа.
-Лог: [tracked_only_failure.log](tracked_only_failure.log),
+Лог: `tracked_only_failure.log`,
 статус: [tracked_only_probe.json](tracked_only_probe.json).
 
 Исправление: включить необходимые справочники в версионируемый аналитический пакет,
