@@ -122,6 +122,7 @@ def render():
         strict=strict.itertuples(), names=NAMES, subset_names=SUBSETS, robustness=robust.itertuples(),
         africa=robust.set_index("subset").loc["continent_Africa"], scenarios=scenarios,
         contrasts=read("h1_multinomial"), shifts=cal["shifted_zodiacs_h1"], cal=cal, calendar_rows=calendar_rows,
+        japan=read("rae_japan_periods").set_index(["group", "period"]).to_dict("index"),
         rae=read("h_rae").itertuples(), neg=read("negative_controls").set_index("control").to_dict("index"),
         tri=read("triangulation").set_index("test").to_dict("index"), battery=battery, tested=tested,
         significant=significant, selected=selected.itertuples(),

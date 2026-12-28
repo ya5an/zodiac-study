@@ -12,12 +12,18 @@ src/12_seasonality_shape.py) — внутренний бейзлайн от эт
 концентрируется в январских странах, заявление «H3b объясняется RAE» получает
 расчётное подтверждение.
 
+Япония по дням (разведочно, добавлено 2026-12-28 после просмотра результатов):
+школьный год начинается 2 апреля, то есть отсечка проходит внутри Овна.
+Спортсмены и остальные люди из Wikidata сравниваются с ожиданием по месячной
+рождаемости до и после отсечки.
+
 Разложение для H2–H4 и Козерог→инженеры: внешний контроль против внутреннего
 бейзлайна на тех же покрытых стратах и отдельно на непокрытых
 (matched_decomposition).
 
 Выход: results/tables/internal_baseline.csv, results/tables/rae_decomposition.csv,
        results/tables/internal_vs_external_matched.csv,
+       results/tables/rae_japan_periods.csv, results/tables/rae_japan_daily.csv,
        results/figures/H3_Aries_athletes_by_country.png
 """
 
@@ -32,7 +38,7 @@ from statsmodels.stats.contingency_tables import StratifiedTable
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from analysis_prep import control_sign_probs, load_analysis_frame
+from analysis_prep import control_day_probs, control_sign_probs, load_analysis_frame
 from figures import plot_odds_ratios, sample_note
 from stats_lib import bh_fdr, equivalence_verdict, observed_vs_expected, offset_logit_or
 
@@ -46,6 +52,13 @@ PRIMARY_GROUPS = [
 ]
 
 NON_JAN_CUTOFF = {"GBR": 9, "JPN": 4}  # футбольные отсечки не 1 января
+
+JAPAN_PERIODS = [  # (название, первый день, последний день), день = месяц*100 + число
+    ("before_aries", 301, 320),
+    ("aries_before_cutoff", 321, 401),
+    ("aries_after_cutoff", 402, 419),
+    ("aries_total", 321, 419),
+]
 
 
 def mh_internal(df: pd.DataFrame, flag: str, sign: str) -> dict:
@@ -123,6 +136,34 @@ def rae_decomposition(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def japan_by_day(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Япония, март–апрель: наблюдаемое и ожидаемое число рождений по периодам и дням."""
+    g = df[df["iso3"] == "JPN"]
+    g = g.assign(md=g["month"] * 100 + g["day"])
+    periods, daily = [], []
+    for group, part in [("athletes", g[g["h3_sports"]]), ("others", g[~g["h3_sports"]])]:
+        strata = [(grp["md"], control_day_probs("JPN", int(decade)))
+                  for decade, grp in part.groupby("decade")]
+        strata = [(md, p) for md, p in strata if p is not None]
+
+        def compare(lo: int, hi: int) -> dict:
+            return observed_vs_expected([
+                {"n": len(md), "obs": int(md.between(lo, hi).sum()), "p": float(p.loc[lo:hi].sum())}
+                for md, p in strata])
+
+        for name, lo, hi in JAPAN_PERIODS:
+            r = compare(lo, hi)
+            periods.append({"group": group, "period": name, "first_day": lo, "last_day": hi,
+                            "n": r["n"], "obs": r["obs"], "exp": round(r["exp"], 1),
+                            "obs_to_exp": r["obs"] / r["exp"], "or": r["odds_ratio"],
+                            "ci_lo": r["or_ci_lo"], "ci_hi": r["or_ci_hi"], "p": r["p"]})
+        for day in [d for d in strata[0][1].index if 301 <= d <= 430]:
+            r = compare(day, day)
+            daily.append({"group": group, "month": day // 100, "day": day % 100, "obs": r["obs"],
+                          "exp": round(r["exp"], 1), "obs_to_exp": r["obs"] / r["exp"]})
+    return pd.DataFrame(periods), pd.DataFrame(daily)
+
+
 def plot_rae(rae: pd.DataFrame) -> None:
     """OR Овна у спортсменов отдельно для Великобритании, Японии и остальных стран."""
     labels = {"GBR_sep_cutoff": ("Великобритания", "отсечка 1 сентября"),
@@ -168,7 +209,7 @@ def matched_decomposition(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    df = load_analysis_frame(columns=["decade", "sign"])
+    df = load_analysis_frame(columns=["decade", "sign", "month", "day"])
     print(f"аналитическая выборка: {len(df)}")
     tables_dir = ROOT / "results" / "tables"
     tables_dir.mkdir(parents=True, exist_ok=True)
@@ -180,6 +221,11 @@ def main() -> None:
     rae = rae_decomposition(df)
     rae.to_csv(tables_dir / "rae_decomposition.csv", index=False)
     plot_rae(rae)
+
+    periods, daily = japan_by_day(df)
+    periods.to_csv(tables_dir / "rae_japan_periods.csv", index=False)
+    daily.to_csv(tables_dir / "rae_japan_daily.csv", index=False)
+    print(periods.to_string(index=False))
 
     dec = matched_decomposition(battery_mod.build_flags(df))
     dec.to_csv(tables_dir / "internal_vs_external_matched.csv", index=False)

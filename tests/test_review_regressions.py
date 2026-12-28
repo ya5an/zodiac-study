@@ -194,6 +194,31 @@ def test_excluded_days_condition_seasonal_control():
     assert result.sum() == pytest.approx(1.)
 
 
+def test_day_probabilities_add_up_to_sign_probabilities():
+    from analysis_prep import control_day_probs, control_sign_probs
+
+    days = control_day_probs("JPN", 1960)
+    assert days.sum() == pytest.approx(1.)
+    assert days.loc[101] == 0
+    assert days.loc[321:419].sum() == pytest.approx(control_sign_probs("JPN", 1960)["Aries"])
+
+
+def test_japan_periods_match_published_aries_result():
+    tables = Path(__file__).resolve().parents[1] / "results/tables"
+    periods = pd.read_csv(tables / "rae_japan_periods.csv").set_index(["group", "period"])
+    daily = pd.read_csv(tables / "rae_japan_daily.csv")
+    published = pd.read_csv(tables / "rae_decomposition.csv").set_index("subset").loc["JPN_apr_cutoff"]
+    total = periods.loc[("athletes", "aries_total")]
+    assert (total["n"], total["obs"]) == (published["n"], published["obs"])
+    assert total["or"] == pytest.approx(published["or_pooled"])
+    for group in ("athletes", "others"):
+        before, after, whole = (periods.loc[(group, f"aries_{k}"), "obs"]
+                                for k in ("before_cutoff", "after_cutoff", "total"))
+        assert before + after == whole
+        md = daily["month"] * 100 + daily["day"]
+        assert daily.loc[daily["group"].eq(group) & md.between(321, 419), "obs"].sum() == whole
+
+
 def test_v_calibration_uses_cross_product_odds_ratio(monkeypatch):
     diagnostic = importlib.import_module("19_calendar_diagnostics")
     monkeypatch.setattr(diagnostic, "MIN_CATEGORY", 1)

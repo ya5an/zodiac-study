@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from stats_lib import expected_sign_probs, expected_sign_var
+from stats_lib import expected_day_probs, expected_sign_probs, expected_sign_var
 
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
@@ -145,6 +145,18 @@ def control_sign_probs(iso3: str, decade: int,
         return None
     shares = sub.set_index("month")["share_of_year"]
     return expected_sign_probs(shares, exclude_jan1=exclude_jan1, excluded_days=excluded_days)
+
+
+@lru_cache(maxsize=64)
+def control_day_probs(iso3: str, decade: int) -> pd.Series | None:
+    """Вероятности дней года (индекс month*100 + day) при «не рождён 1 января»
+    для страты iso3×decade; None если контроля нет."""
+    s = _seasonal()
+    sub = s[(s["iso3"] == iso3) & (s["decade"] == decade)]
+    if len(sub) != 12:
+        return None
+    tbl = expected_day_probs(sub.set_index("month")["share_of_year"], exclude_jan1=True)
+    return tbl.set_index(tbl["month"] * 100 + tbl["day"])["p_day"]
 
 
 @lru_cache(maxsize=8192)
