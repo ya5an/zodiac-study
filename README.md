@@ -8,36 +8,52 @@
 - Все четыре проверенных утверждения (Лев — актёры, Овен — военные, Овен — спортсмены,
   Рыбы — музыка и искусство) дали отклонения меньше порога практической значимости
   (отношение шансов 1,10).
-- Сам метод эффекты находит: у спортсменов виден ожидаемый избыток рождений сразу после
-  даты, по которой детей делят на возрастные группы. Он следует за этой датой,
-  а не за границами знаков.
+- Метод способен находить настоящие эффекты. Для проверки заранее выбрали известный: дети,
+  родившиеся сразу после даты отсечки, по которой детей делят на возрастные группы, — самые
+  старшие в своей группе, и они чаще пробиваются в профессиональный спорт. Расчёт это
+  показал: в Великобритании футболистов, родившихся в сентябре–ноябре, на 32% больше
+  ожидаемого, в Японии родившихся в апреле–июне — на 44% больше, а хоккеистов в Канаде,
+  родившихся в январе–марте, — на 17%. Отсечки там в разное время года (сентябрь, апрель,
+  январь), поэтому одним знаком зодиака такой избыток не объяснить.
 
 ![Отношения шансов для четырёх утверждений с 95%-ми интервалами. Все интервалы лежат внутри зоны от 1/1,10 до 1,10](results/figures/H2-H4_odds_ratios.png)
 
-*Серая зона — отношение шансов от 1/1,10 до 1,10, порог задан до анализа. Два отклонения
-статистически различимы, но малы. Избыток Овнов среди спортсменов согласуется с датами
-возрастного отбора (см. следующий график). У Рыб при сравнении с другими людьми из Wikidata
-отношение шансов снижается до 1,013, и отличие от 1 уже не установлено.*
+*Серая зона — отношение шансов от 1/1,10 до 1,10, порог задан до анализа. Неравномерность
+рождений в течение года учтена: ожидаемое число рассчитано по месячной рождаемости той же
+страны и десятилетия. Два отклонения статистически различимы, но малы. Избыток Овнов среди
+спортсменов согласуется с датами возрастного отбора (см. следующий график). Причина
+небольшого отклонения у Рыб не установлена.*
 
 ![Отношения шансов для Овна среди спортсменов: Великобритания 0,934, Япония 1,027, остальные страны 1,063](results/figures/H3_Aries_athletes_by_country.png)
 
 *Если бы дело было в знаке, следовало бы ожидать похожего эффекта везде. Но в
 Великобритании, где отсечка 1 сентября, Овнов среди спортсменов меньше ожидаемого, а в
-остальных странах — больше. В Японии отсечка попадает внутрь знака: с 21 марта по 1 апреля
-спортсменов родилось на 28% меньше ожидаемого, а со 2 по 19 апреля — на 24% больше. Для
-знака целиком отличие от 1 не установлено. Интервал для Великобритании немного выходит за
-серую зону. Для остальных стран отсечка 1 января принята условно, без учёта вида спорта и
-эпохи. Это разведочный анализ, проведённый после основного.*
+остальных странах — больше. В Японии отсечка попадает внутрь знака, и для Овна целиком
+отличие от 1 не установлено. Интервал для Великобритании немного выходит за серую зону. Для
+остальных стран отсечка 1 января принята условно, без учёта вида спорта и эпохи. Это
+разведочный анализ, проведённый после основного.*
+
+![Япония по дням: до 2 апреля спортсменов родилось меньше ожидаемого, со 2 апреля — больше; у остальных людей такого скачка нет](results/figures/H3_Japan_athletes_daily.png)
+
+*Япония по дням. С 21 марта по 1 апреля спортсменов родилось на 28% меньше ожидаемого,
+а со 2 по 19 апреля — на 24% больше. Перелом приходится на дату отсечки внутри одного знака,
+а у остальных японцев из Wikidata его нет. Проверка разведочная, добавлена после просмотра
+результатов (поправка 11 в `PREREGISTRATION.md`).*
 
 **In English.** Is your zodiac sign linked to your profession? We tested this on
 2.6 million Wikidata biographies, with hypotheses and thresholds written down in advance
 and with controls for birth seasonality. The overall association is statistically
 detectable but negligible (Cramér's V = 0.007 against a preset threshold of 0.05), and all
 four sign–profession claims fall within the preset equivalence range (odds ratio
-1/1.10 to 1.10). The method does detect a real effect: athletes' births cluster right
-after national age-group cutoff dates, not at zodiac boundaries. The results apply to people
-notable enough for Wikidata, not to the general population. The documentation is in
-Russian; this project was made with substantial help from AI (see «Роль ИИ» below).
+1/1.10 to 1.10). The method can detect real effects. A control check planned in advance
+looked for a known one: children born just after the age-group cutoff date are the oldest in
+their group and reach professional sport more often. Births exceeded expectations by 32% for
+UK footballers in September–November, 44% for Japanese footballers in April–June and 17% for
+Canadian ice hockey players in January–March. The cutoffs fall in different seasons
+(September, April, January), so a single zodiac sign cannot explain the excess. The results
+apply to people notable enough for Wikidata, not to the general population. The
+documentation is in Russian; this project was made with substantial help from AI
+(see «Роль ИИ» below).
 
 ## Как устроено исследование
 

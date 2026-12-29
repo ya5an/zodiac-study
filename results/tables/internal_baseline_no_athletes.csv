@@ -1,3 +1,4 @@
 test,sign,or_with_athletes,p_with_athletes,or_no_athletes,ci_lo_no_athletes,ci_hi_no_athletes,p_no_athletes
 H2_Leo_actors,Leo,1.0195,0.017183790052319625,1.011,0.9944,1.0279,0.19720109720475143
 Leo_politicians,Leo,1.0226,0.0005179287868244398,1.0178,1.0045,1.0313,0.008631291040818945
+H4_Pisces_music_art,Pisces,1.0131,0.06051917420632713,1.0284,1.0141,1.0429,9.116379378104611e-05

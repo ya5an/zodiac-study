@@ -8,12 +8,13 @@ src/12_seasonality_shape.py) — внутренний бейзлайн от эт
 и всем testable-парам exploratory-набора.
 
 Дополнительно: RAE-декомпозиция H3b — избыток Овна у спортсменов отдельно для
-стран с отсечкой 1 января и для GBR (1 сентября) / JPN (1 апреля). Если избыток
+стран с отсечкой 1 января и для GBR (1 сентября) / JPN (2 апреля). Если избыток
 концентрируется в январских странах, заявление «H3b объясняется RAE» получает
 расчётное подтверждение.
 
 Япония по дням (разведочно, добавлено 2026-12-28 после просмотра результатов):
-школьный год начинается 2 апреля, то есть отсечка проходит внутри Овна.
+учебный год начинается 1 апреля, но возрастная группа — это родившиеся со 2 апреля
+по 1 апреля следующего года, поэтому отсечка проходит внутри Овна.
 Спортсмены и остальные люди из Wikidata сравниваются с ожиданием по месячной
 рождаемости до и после отсечки.
 
@@ -24,7 +25,8 @@ src/12_seasonality_shape.py) — внутренний бейзлайн от эт
 Выход: results/tables/internal_baseline.csv, results/tables/rae_decomposition.csv,
        results/tables/internal_vs_external_matched.csv,
        results/tables/rae_japan_periods.csv, results/tables/rae_japan_daily.csv,
-       results/figures/H3_Aries_athletes_by_country.png
+       results/figures/H3_Aries_athletes_by_country.png,
+       results/figures/H3_Japan_athletes_daily.png
 """
 
 import importlib
@@ -39,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import control_day_probs, control_sign_probs, load_analysis_frame
-from figures import plot_odds_ratios, sample_note
+from figures import plot_japan_daily, plot_odds_ratios, sample_note
 from stats_lib import bh_fdr, equivalence_verdict, observed_vs_expected, offset_logit_or
 
 battery_mod = importlib.import_module("10_exploratory_battery")
@@ -167,7 +169,7 @@ def japan_by_day(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 def plot_rae(rae: pd.DataFrame) -> None:
     """OR Овна у спортсменов отдельно для Великобритании, Японии и остальных стран."""
     labels = {"GBR_sep_cutoff": ("Великобритания", "отсечка 1 сентября"),
-              "JPN_apr_cutoff": ("Япония", "отсечка 1 апреля"),
+              "JPN_apr_cutoff": ("Япония", "отсечка 2 апреля"),
               "jan1_cutoff_countries": ("Остальные страны", "условно 1 января")}
     t = rae.set_index("subset")
     rows = [{"label": label, "note": f"{cutoff}, {sample_note(t.at[key, 'n'])}",
@@ -225,6 +227,7 @@ def main() -> None:
     periods, daily = japan_by_day(df)
     periods.to_csv(tables_dir / "rae_japan_periods.csv", index=False)
     daily.to_csv(tables_dir / "rae_japan_daily.csv", index=False)
+    plot_japan_daily(daily, periods, ROOT / "results/figures/H3_Japan_athletes_daily.png")
     print(periods.to_string(index=False))
 
     dec = matched_decomposition(battery_mod.build_flags(df))

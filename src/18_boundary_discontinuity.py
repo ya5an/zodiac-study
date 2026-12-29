@@ -27,7 +27,8 @@ p_fdr 0.012; 23/31 строк набора с OR > 1). Астрологичес�
 
 2. Контаминация внутреннего бейзлайна: спортсмены (25% выборки, избыток
    янв-мар из-за RAE) искажают бейзлайн остальных групп. Пересчёт MH-OR
-   Лев×актёры и Лев×политики с бейзлайном без спортсменов.
+   Лев×актёры и Лев×политики с бейзлайном без спортсменов. Рыбы×музыка/искусство
+   добавлены 2026-12-29 после просмотра результатов (поправка 11).
 
 Выходы: results/tables/boundary_discontinuity.csv, results/tables/boundary_spec_grid.csv,
         results/tables/internal_baseline_no_athletes.csv
@@ -182,12 +183,14 @@ def main() -> None:
     pd.DataFrame(grid).to_csv(RESULTS / "boundary_spec_grid.csv", index=False)
 
     # 2. внутренний бейзлайн без спортсменов
-    print("\n== Внутренний бейзлайн: с спортсменами vs без (Лев) ==")
+    print("\n== Внутренний бейзлайн: со спортсменами vs без ==")
     rows = []
-    for label, flag in [("H2_Leo_actors", "h2_actor"), ("Leo_politicians", "politician")]:
-        full = ib_mod.mh_internal(df, flag, "Leo")
-        clean = ib_mod.mh_internal(df[~df["h3_sports"] | df[flag]], flag, "Leo")
-        rows.append({"test": label, "sign": "Leo",
+    for label, flag, sign in [("H2_Leo_actors", "h2_actor", "Leo"),
+                              ("Leo_politicians", "politician", "Leo"),
+                              ("H4_Pisces_music_art", "h4_music_art", "Pisces")]:
+        full = ib_mod.mh_internal(df, flag, sign)
+        clean = ib_mod.mh_internal(df[~df["h3_sports"] | df[flag]], flag, sign)
+        rows.append({"test": label, "sign": sign,
                      "or_with_athletes": round(full["or_mh"], 4),
                      "p_with_athletes": full["p"],
                      "or_no_athletes": round(clean["or_mh"], 4),

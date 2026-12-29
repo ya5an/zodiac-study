@@ -135,6 +135,7 @@ def render():
         verdicts={"spec_sensitive": "зависит от спецификации", "null_confirmed": "внутри зоны эквивалентности",
                   "effect": "эффект за пределами зоны", "underpowered": "недостаточно данных"},
         no_athletes=read("internal_baseline_no_athletes").itertuples(),
+        pisces=read("internal_baseline_no_athletes").set_index("test").loc["H4_Pisces_music_art"],
     )
 
 

@@ -28,7 +28,7 @@ CONTINENT_NAMES = {"Q46": "Europe", "Q48": "Asia", "Q49": "North America",
 
 RAE_SPECS = [  # (имя, флаг, iso3, месяц отсечки)
     ("soccer_England", "rae_soccer", "GBR", 9),
-    ("soccer_Japan", "rae_soccer", "JPN", 4),
+    ("soccer_Japan", "rae_soccer", "JPN", 4),  # отсечка 2 апреля; квартал — по целым месяцам
     ("hockey_Canada", "rae_hockey", "CAN", 1),
 ]
 
