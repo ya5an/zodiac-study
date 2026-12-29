@@ -4,7 +4,8 @@
 Операционализация зафиксирована здесь ДО запуска. Тест — наблюдаемое vs ожидаемое
 число целевого знака (сезонный контроль, страты iso3×декада), FDR внутри набора.
 
-Выход: results/tables/exploratory_battery.csv
+Выход: results/tables/exploratory_battery.csv,
+       results/figures/H-EXP_popular_claims.png
 """
 
 import sys
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from analysis_prep import load_analysis_frame
+from figures import claim_status, plot_claims_by_sign
 from stats_lib import bh_fdr, observed_vs_expected
 from analysis_prep import control_sign_probs
 
@@ -67,6 +69,41 @@ BATTERY = [
 ]
 
 
+SIGN_NAMES = {
+    "Aries": "Овен", "Taurus": "Телец", "Gemini": "Близнецы", "Cancer": "Рак", "Leo": "Лев",
+    "Virgo": "Дева", "Libra": "Весы", "Scorpio": "Скорпион", "Sagittarius": "Стрелец",
+    "Capricorn": "Козерог", "Aquarius": "Водолей", "Pisces": "Рыбы",
+}
+# Подписи графика: кто на самом деле входит в группу (коды — в BATTERY).
+# У одинаковых групп подпись одна, даже если утверждения о них сформулированы по-разному.
+PLOT_LABELS = {
+    "Aries_1": "бизнесмены", "Aries_2": "спортсмены и тренеры", "Aries_3": "военные",
+    "Taurus_1": "финансисты и банкиры", "Taurus_2": "дизайнеры", "Taurus_3": "повара",
+    "Gemini_1": "журналисты", "Gemini_3": "педагоги",
+    "Cancer_1": "врачи и медсёстры", "Cancer_2": "психологи", "Cancer_3": "педагоги",
+    "Leo_1": "актёры", "Leo_2": "политики",
+    "Virgo_1": "редакторы", "Virgo_3": "врачи и фармацевты",
+    "Libra_1": "юристы", "Libra_2": "дизайнеры", "Libra_3": "дипломаты",
+    "Scorpio_1": "полицейские", "Scorpio_2": "психологи", "Scorpio_3": "хирурги",
+    "Sagittarius_1": "преподаватели вузов",
+    "Capricorn_1": "бизнесмены", "Capricorn_2": "инженеры и архитекторы",
+    "Capricorn_3": "финансисты и банкиры",
+    "Aquarius_1": "ИТ-специалисты", "Aquarius_2": "учёные и изобретатели",
+    "Aquarius_3": "общественные деятели",
+    "Pisces_1": "музыканты и художники", "Pisces_2": "психологи", "Pisces_3": "актёры",
+}
+
+
+def plot_battery(tab: pd.DataFrame, people: int) -> None:
+    tested = tab[tab["testable"].eq(True)]
+    rows = [{"sign": SIGN_NAMES[r.sign], "label": PLOT_LABELS[r.pair], "or": r.odds_ratio,
+             "lo": r.or_ci_lo, "hi": r.or_ci_hi,
+             "status": claim_status(r.or_ci_lo, r.or_ci_hi, r.p_fdr)}
+            for r in tested.itertuples()]
+    plot_claims_by_sign(rows, people, len(tab) - len(tested),
+                        ROOT / "results" / "figures" / "H-EXP_popular_claims.png")
+
+
 def build_flags(df: pd.DataFrame) -> pd.DataFrame:
     tax = pd.read_csv(ROOT / "data" / "processed" / "occupation_taxonomy.csv",
                       dtype={"qid": str})
@@ -102,6 +139,7 @@ def main() -> None:
     df = load_analysis_frame(columns=["decade", "sign"])
     df = build_flags(df)
     rows = []
+    counted = np.zeros(len(df), dtype=bool)  # кто вошёл хотя бы в один тест
     for sign, rank, name, occs, qids in BATTERY:
         if occs is None:
             rows.append({"pair": f"{sign}_{rank}", "profession": name, "sign": sign,
@@ -114,6 +152,7 @@ def main() -> None:
             probs = control_sign_probs(iso3, int(decade))
             if probs is None:
                 continue
+            counted[df.index.get_indexer(grp.index)] = True
             strata.append({"n": len(grp), "obs": int((grp["sign"] == sign).sum()),
                            "p": float(probs[sign])})
         if not strata:
@@ -133,6 +172,7 @@ def main() -> None:
     pvals = tab.loc[tested, "p"].tolist()
     tab.loc[tested, "p_fdr"] = bh_fdr(pvals)
     tab.to_csv(ROOT / "results" / "tables" / "exploratory_battery.csv", index=False)
+    plot_battery(tab, int(counted.sum()))
     show = tab[tested].sort_values("p_fdr")
     print(show[["pair", "profession", "n", "obs", "exp", "odds_ratio", "p",
                 "p_fdr", "low_power"]].to_string(index=False))
@@ -140,7 +180,8 @@ def main() -> None:
     n_sesoi = int(((tab.loc[tested, "p_fdr"] < 0.05)
                    & (tab.loc[tested, "odds_ratio"] >= 1.10)).sum())
     print(f"\nтестируемых пар: {int(tested.sum())} из {len(tab)}; "
-          f"FDR<0.05: {n_sig}; из них с OR>=SESOI 1.10: {n_sesoi}")
+          f"FDR<0.05: {n_sig}; из них с OR>=SESOI 1.10: {n_sesoi}; "
+          f"разных людей в тестах: {int(counted.sum())}")
 
 
 if __name__ == "__main__":

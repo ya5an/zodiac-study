@@ -219,6 +219,26 @@ def test_japan_periods_match_published_aries_result():
         assert daily.loc[daily["group"].eq(group) & md.between(321, 419), "obs"].sum() == whole
 
 
+def test_popular_claims_chart_covers_published_table():
+    from figures import claim_status, percent
+
+    tab = pd.read_csv(battery.ROOT / "results/tables/exploratory_battery.csv")
+    tested = tab[tab["testable"].eq(True)]
+    assert set(tested["pair"]) == set(battery.PLOT_LABELS)
+    # Одна и та же группа людей должна называться на графике одинаково.
+    names = {}
+    for sign, rank, _, occs, qids in battery.BATTERY:
+        if occs is not None:
+            group = (frozenset(occs), frozenset(qids))
+            names.setdefault(group, set()).add(battery.PLOT_LABELS[f"{sign}_{rank}"])
+    assert all(len(labels) == 1 for labels in names.values())
+    status = [claim_status(r.or_ci_lo, r.or_ci_hi, r.p_fdr) for r in tested.itertuples()]
+    different = tested[[s == "different" for s in status]]
+    # Легенда называет эту группу «реже ожидаемого, а не чаще».
+    assert (different["odds_ratio"] < 1).all()
+    assert [percent(v) for v in (1.0006, 0.9978, 1.045, 0.8936)] == ["0%", "0%", "+5%", "−11%"]
+
+
 def test_v_calibration_uses_cross_product_odds_ratio(monkeypatch):
     diagnostic = importlib.import_module("19_calendar_diagnostics")
     monkeypatch.setattr(diagnostic, "MIN_CATEGORY", 1)
